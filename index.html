@@ -179,6 +179,9 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
 .ph-close{margin-top:8px;background:#1b2230;border:1px solid #2a3140;color:#cfd9e8;border-radius:9px;
   padding:11px;font-family:inherit;font-size:13px}
 
+.rep-grid .row.board{font-size:12.5px;color:#6b5b47;padding:6px 0}
+.rep-grid .row.board.me{color:#3d1c5c;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -1790,7 +1793,20 @@ var MOW = (function () {
       mission.met = mdef ? mdef.test(s, rep) : false;
       if (mission.met) { earn += mission.bonus; }
     }
+    // زمايل + ليدر بورد اليوم
+    var cr = mulberry32((s.seed || 1) + s.day * 101);
+    var mates = [
+      { n: 'هشام', score: 62 + Math.floor(cr() * 30) },
+      { n: 'نيرة', score: 66 + Math.floor(cr() * 28) },
+      { n: 'أ. سامح', score: 70 + Math.floor(cr() * 25) }
+    ];
+    var board = mates.concat([{ n: 'أنت', score: score, me: true }]).sort(function (a, b) { return b.score - a.score; });
+    rep.board = board;
+    rep.rank = 1 + board.findIndex(function (x) { return x.me; });
+    rep.prevScore = s.prevScore || null;
+    s.prevScore = score;
     rep.mission = mission;
+    if (rep.final && s.sat >= 90) { earn += 200; rep.weekBonus = 200; }
     rep.earn = earn;
     s.money += earn;
     s.dayDone = true;
@@ -2095,6 +2111,34 @@ if (typeof module !== 'undefined') module.exports = MOW;
       mm.querySelector('span').textContent = 'مهمة اليوم: ' + rep.mission.text;
       mm.querySelector('b').textContent = rep.mission.met ? 'تمت +' + toAr(rep.mission.bonus) + ' ج' : 'فايتة';
       g.appendChild(mm);
+    }
+    if (rep.board) {
+      var hb = document.createElement('div');
+      hb.className = 'row between';
+      hb.innerHTML = '<span>ترتيبك النهاردة</span><b>' + toAr(rep.rank) + ' من ' + toAr(rep.board.length) + '</b>';
+      g.appendChild(hb);
+      rep.board.forEach(function (m) {
+        var r2 = document.createElement('div');
+        r2.className = 'row between board' + (m.me ? ' me' : '');
+        r2.innerHTML = '<span></span><b></b>';
+        r2.querySelector('span').textContent = (m.me ? '★ ' : '') + m.n;
+        r2.querySelector('b').textContent = toAr(m.score);
+        g.appendChild(r2);
+      });
+    }
+    if (rep.prevScore != null) {
+      var cmpr = document.createElement('div');
+      cmpr.className = 'row between';
+      cmpr.innerHTML = '<span>مقارنة بأمس</span><b></b>';
+      var d = rep.score - rep.prevScore;
+      cmpr.querySelector('b').textContent = (d > 0 ? '↑ +' : d < 0 ? '↓ −' : '=') + toAr(Math.abs(d));
+      g.appendChild(cmpr);
+    }
+    if (rep.weekBonus) {
+      var wb = document.createElement('div');
+      wb.className = 'row between';
+      wb.innerHTML = '<span>بونص الأسبوع (رضا ٩٠+)</span><b>+' + toAr(rep.weekBonus) + ' ج</b>';
+      g.appendChild(wb);
     }
     $('rep-note').textContent = rep.best > 0 ? 'أحسن مكالمة النهاردة: +' + toAr(rep.best) + ' رضا · أسوأها: ' + signed(rep.worst) + ' رضا' : '';
     var cont = $('btn-continue'), again = $('btn-again');
