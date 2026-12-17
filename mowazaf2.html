@@ -458,6 +458,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   #sc-report .fine{font-size:8px}
   #sc-report .btn-green{margin:0 9px 7px;padding:7px 0;font-size:11px}
 }
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+.ach-card{background:linear-gradient(#efe6cf,#ded0b0);border:1px solid #8a6a3a;border-radius:3px;padding:5px 8px;box-shadow:0 1px 0 rgba(0,0,0,.25) inset}
+.ach-card .ach-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ach-card b{font-size:11px;color:#2f2115}
+.ach-card small{font-size:8.5px;color:#6a5330;display:block;margin-top:1px}
+.ach-card.on{background:linear-gradient(#fbf3dc,#eadfc0);border-color:#b98c3e}
+.ach-ico{font-size:11px;filter:grayscale(.2)}
+#md .ach-grid{max-height:none}
+@media (orientation:landscape) and (max-height:560px){
+  #md .ach-grid{gap:3px 6px}
+  #md .ach-card{padding:3px 6px}
+  #md .ach-card b{font-size:9px}
+  #md .ach-card small{font-size:7.5px}
+}
 </style>
 </head>
 <body>
@@ -2811,14 +2825,46 @@ if (typeof module !== 'undefined') module.exports = MOW;
     $('md-body').innerHTML = html;
     $('md').classList.remove('hidden');
   }
-  function achievements() {
-    var b = null;
+  var ACH = [
+    ['أول يوم شغل','خلّص أول يوم ومحدثش رفدك','day'],
+    ['أسبوع كامل','اشتغلت ٧ أيام','days7'],
+    ['خدمة جماهيرية','خدم ١٠ عملاء','calls10'],
+    ['عين الصقر','اكشف أول بطاقة مزورة','fake'],
+    ['تاجر شاطر','بيع ١٠ بطاقات','sell10'],
+    ['مدمن شاي','اشرب ٣٠ كوباية شاي','tea30'],
+    ['صاحب عم سيد','خدم عم سيد ٣ مرات','omsayed'],
+    ['صوتك اتعرف','رد على ٣٠ مكالمة','calls30'],
+    ['أعصاب حديد','عدّى يوم ضغط وحقّق التارجت','stress'],
+    ['يوم مثالي','يوم كامل من غير ولا غلطة','perfect'],
+    ['ترقية!','اترقى لأول مرة','promo'],
+    ['انفجار','الضغط وصل ١٠٠٪','boom'],
+    ['صاحب عربية','اشتري عربية','car'],
+    ['ده بجد حصل','قابل عميل نادر','rare'],
+    ['على الحافة','حد إنذارين ولسه شغال','edge']
+  ];
+  function unlockedSet() {
+    var u = {};
+    try { u = JSON.parse(localStorage.getItem('mow_ach2') || '{}') || {}; } catch (e) { u = {}; }
+    var b = null, saved = null;
     try { b = JSON.parse(localStorage.getItem('mow_best2') || 'null'); } catch (e) {}
-    var saved = MOW.load();
-    var h = '<div class="kv">';
-    h += '<div class="row"><span>أحسن يوم</span><b>' + (b ? toAr(b.score) + ' من ١٠٠' : 'لسه مفيش') + '</b></div>';
-    h += '<div class="row"><span>فلوسك الحالية</span><b>' + toAr(saved ? saved.money : 0) + ' ج</b></div>';
-    h += '<div class="row"><span>مستواك</span><b>' + (saved && saved.level ? saved.level : 'موظف جديد') + '</b></div>';
+    try { saved = MOW.load(); } catch (e) {}
+    var calls = (saved && saved.calls) || 0;
+    if (b) u.day = true;
+    if (calls >= 10) u.calls10 = true;
+    if (calls >= 30) u.calls30 = true;
+    if (b && b.score >= 90) u.perfect = true;
+    if (saved && saved.level && saved.level !== 'موظف جديد') u.promo = true;
+    try { localStorage.setItem('mow_ach2', JSON.stringify(u)); } catch (e) {}
+    return u;
+  }
+  function achievements() {
+    var u = unlockedSet();
+    var h = '<div class="ach-grid">';
+    for (var i = 0; i < ACH.length; i++) {
+      var a = ACH[i], on = !!u[a[2]];
+      h += '<div class="ach-card' + (on ? ' on' : '') + '"><div class="ach-top"><b>' + a[0] +
+        '</b><span class="ach-ico">' + (on ? '🔓' : '🔒') + '</span></div><small>' + a[1] + '</small></div>';
+    }
     h += '</div>';
     return h;
   }
