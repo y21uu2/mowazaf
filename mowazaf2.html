@@ -293,6 +293,36 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .badge-seal{width:26px;height:26px;font-size:13px}
   .badge-lines{height:14px}
 }
+
+/* شاشة العقد زي الأصل (هيدر أزرق + تابين + كارت سماعة + رجوع) */
+.paper-head.blue{background:linear-gradient(180deg,#3f74c4,#24488a);border-bottom-color:#17305c}
+.ct-tabs{display:flex;gap:3px;padding:4px 6px 0;background:#e4d3ae;border-bottom:1px solid #6b4d26}
+.ct-tabs button{font-family:inherit;font-size:10.5px;font-weight:700;color:#4a3118;background:linear-gradient(180deg,#efe2c2,#dcc9a2);
+  border:1px solid #8a6a3a;border-bottom:0;border-radius:3px 3px 0 0;padding:5px 12px}
+.ct-tabs button.on{background:linear-gradient(180deg,#fffdf5,#f6ecd2);color:#2c1f0c}
+.ct-card{display:flex;gap:8px;align-items:flex-start;background:linear-gradient(180deg,#fffdf6,#f0e5cb);
+  border:1px solid #a98a5c;border-radius:4px;padding:8px;margin-bottom:8px}
+.ct-ico{width:34px;height:34px;border-radius:4px;background:linear-gradient(180deg,#3f74c4,#24488a);color:#fff;
+  display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.ct-desc{font-size:10px;line-height:1.7;color:#3b2a12}
+.ct-actions{display:flex;gap:8px;align-items:center;padding:6px 10px 10px}
+.ct-actions .btn-green{margin:0;width:auto;flex:1}
+.ct-actions .btn-ghost{margin:0;flex:0 0 auto;background:linear-gradient(180deg,#efe2c2,#dcc9a2);border:1px solid #8a6a3a;
+  border-radius:4px;padding:10px 14px;font-size:11px;font-weight:700;color:#4a3118;text-decoration:none}
+/* المذكرة: قايمة أزرار على الجنب زي الأصل */
+.memo-wrap{display:flex;gap:8px;align-items:stretch;width:100%;height:100%;padding:6px}
+.memo-side{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;width:84px}
+.side-btn{font-family:inherit;font-size:10px;font-weight:800;color:#f7e9cf;background:linear-gradient(180deg,#8a5a30,#5f3a1c);
+  border:1px solid #35200f;border-radius:4px;box-shadow:0 3px 0 #2a1809;padding:9px 4px}
+.memo-wrap .paper-card{margin:0;flex:1;max-height:100%}
+@media (orientation:landscape) and (max-height:560px){
+  .memo-side{width:74px;gap:4px}
+  .side-btn{font-size:9px;padding:6px 3px}
+  .ct-desc{font-size:8.5px;line-height:1.55}
+  .ct-tabs button{font-size:9px;padding:4px 9px}
+  .ct-actions{padding:4px 8px 7px}
+  .ct-actions .btn-ghost{font-size:10px;padding:7px 10px}
+}
 </style>
 </head>
 <body>
@@ -354,34 +384,50 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   <!-- ٣. كارت الموظف -->
   <section class="screen" id="sc-contract">
     <div class="paper-card">
-      <div class="paper-head">كارت الموظف — نور تليكوم</div>
+      <div class="paper-head blue"><span id="ct-title">أول يوم — مسار خدمة العملاء (كول سنتر)</span></div>
+      <div class="ct-tabs" id="ct-tabs">
+        <button class="on" data-t="start">البداية</button>
+        <button data-t="emp">الموظف</button>
+      </div>
       <div class="paper-body">
-        <div class="badge"><span class="badge-seal">☎</span><span class="badge-lines"></span></div>
-        <label class="lbl" for="ct-name">اسمك على الكارنيه</label>
-        <input id="ct-name" class="inp" maxlength="18" placeholder="اكتب اسمك" autocomplete="off">
         <div class="seg" id="ct-gender">
           <button class="on" data-g="m">موظف</button>
           <button data-g="f">موظفة</button>
         </div>
+        <label class="lbl" for="ct-name">اسمك على الكارنيه</label>
+        <input id="ct-name" class="inp" maxlength="18" placeholder="اكتب اسمك" autocomplete="off">
+        <div class="ct-card">
+          <div class="ct-ico">🎧</div>
+          <div class="ct-desc" id="ct-desc">شغل الكول سنتر مش مجرد رد على مكالمات: العميل بيتصل زعلان، وانت أول صوت بيسمعه. اسمع المشكلة للآخر، دوّر على بياناته في السيستم اللي على يمينك، وبعدين اختار الرد اللي يهدّي العميل ويحلّ المشكلة. كل رد بيفرق في رضا العميل وتقييم المدير.</div>
+        </div>
         <div class="kv" id="ct-rows"></div>
-        <p class="fine">التوقيع على العقد معناه إنك استلمت السماعة والخط، وإن أي كلام وحش للعميل بيتخصم من البونص.</p>
       </div>
-      <button class="btn-green" id="ct-go">وقّع العقد وابدأ</button>
+      <div class="ct-actions">
+        <button class="btn-ghost" id="ct-back">رجوع</button>
+        <button class="btn-green" id="ct-go">وقّع العقد وابدأ</button>
+      </div>
     </div>
   </section>
 
-  <!-- ٤. المذكرة الداخلية -->
   <section class="screen" id="sc-memo">
-    <div class="paper-card">
-      <div class="paper-head">مذكرة داخلية</div>
-      <div class="paper-body">
-        <div class="memo-meta"><span>من: إدارة نور تليكوم</span><span>إلى: <b id="mm-to">—</b></span></div>
-        <div class="stamp" id="mm-day">اليوم ١</div>
-        <p class="memo-text" id="mm-text">—</p>
-        <div class="kv" id="mm-rows"></div>
-        <p class="quote" id="mm-quote">—</p>
+    <div class="memo-wrap">
+      <div class="memo-side">
+        <button class="side-btn" id="sb-shop">المحل</button>
+        <button class="side-btn" id="sb-file">ملفي</button>
+        <button class="side-btn" id="sb-ach">الإنجازات</button>
+        <button class="side-btn" id="sb-friends">الزملاء</button>
       </div>
-      <button class="btn-green" id="mm-go">ابدأ الوردية</button>
+      <div class="paper-card">
+        <div class="paper-head">مذكرة داخلية</div>
+        <div class="paper-body">
+          <div class="memo-meta"><span>من: إدارة نور تليكوم</span><span>إلى: <b id="mm-to">—</b></span></div>
+          <div class="stamp" id="mm-day">اليوم ١</div>
+          <p class="memo-text" id="mm-text">—</p>
+          <div class="kv" id="mm-rows"></div>
+          <p class="quote" id="mm-quote">—</p>
+        </div>
+        <button class="btn-green" id="mm-go">ابدأ الوردية</button>
+      </div>
     </div>
   </section>
 
@@ -2237,6 +2283,19 @@ if (typeof module !== 'undefined') module.exports = MOW;
   /* ---------- العقد ---------- */
   function openContract(m) {
     mode = m || 'cc';
+    var ctt = $('ct-title');
+    if (ctt) ctt.textContent = 'أول يوم — ' + (mode === 'branch' ? 'مسار الفرع (شباك)' : 'مسار خدمة العملاء (كول سنتر)');
+    var cttabs = $('ct-tabs');
+    if (cttabs) {
+      var tbs = cttabs.querySelectorAll('button');
+      for (var q = 0; q < tbs.length; q++) {
+        tbs[q].onclick = function () {
+          var all = cttabs.querySelectorAll('button');
+          for (var z = 0; z < all.length; z++) all[z].classList.remove('on');
+          this.classList.add('on');
+        };
+      }
+    }
     var e = emp();
     $('ct-name').value = e.n || '';
     var gs = $('ct-gender').querySelectorAll('button');
@@ -2523,6 +2582,17 @@ if (typeof module !== 'undefined') module.exports = MOW;
       openMemo();
     };
     $('mm-go').onclick = function () { thread = []; threadIdx = -1; show('sc-shift'); renderCall(); };
+    var ctb = $('ct-back'); if (ctb) ctb.onclick = function () { home(); };
+    ['sb-shop','sb-file','sb-ach','sb-friends'].forEach(function (id) {
+      var b = $(id); if (!b) return;
+      b.onclick = function () {
+        if (id === 'sb-ach') { modal('الإنجازات', achievements()); return; }
+        modal(id === 'sb-shop' ? 'المحل' : id === 'sb-file' ? 'ملفي' : 'الزملاء',
+          id === 'sb-shop' ? '<div class="kv"><div class="row"><span>الفرع</span><b>طنطا — شارع البحر</b></div><div class="row"><span>المدير</span><b>أ. سامي</b></div><div class="row"><span>الوردية</span><b>٩ الصبح — ٥ العصر</b></div></div>'
+          : id === 'sb-file' ? achievements()
+          : '<div class="kv"><div class="row"><span>هشام</span><b>موظف أول</b></div><div class="row"><span>نيرة</span><b>موظفة</b></div><div class="row"><span>أ. سامح</span><b>موظف</b></div></div>');
+      };
+    });
     var ed = $('end-day');
     if (ed) ed.onclick = function () {
       var c = MOW.current(s);
