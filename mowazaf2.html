@@ -1,0 +1,2446 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1a0e">
+<title>موظف — محاكي موظف ويز</title>
+<link rel="manifest" href="manifest.json">
+<style>/* موظف ويز — نسخة ٢: ستايل من الصفر على شكل الأصل */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --wood1:#6b4526; --wood2:#4a2f1a; --wood3:#3a2413;
+  --paper:#f6ecd2; --paper2:#ecdcb8; --ink:#2c1f0c; --ink2:#5a4423;
+  --purple:#6d3fa0; --purple2:#4a2a72; --purple3:#33184e;
+  --blue:#2f5fa8; --blue2:#1d3f75;
+  --gold:#e8b33c; --green:#2f6b3f; --green2:#1c4626; --red:#8c2f2f;
+}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;
+  background:#2a1a0d; color:#f3e6cd; overflow:hidden;
+}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.screen{display:none;flex:1;flex-direction:column;min-height:0;overflow:hidden;position:relative}
+.screen.on{display:flex}
+.hidden{display:none !important}
+
+/* الخشب */
+body,#sc-home,#sc-welcome{
+  background:
+    repeating-linear-gradient(180deg,rgba(0,0,0,.20) 0 2px,rgba(255,255,255,.02) 2px 6px,rgba(0,0,0,0) 6px 46px),
+    repeating-linear-gradient(90deg,#6b4526 0 120px,#5d3c20 120px 128px,#71492a 128px 240px,#63401f 240px 248px),
+    #5d3c20;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,225,170,.10),rgba(0,0,0,.55) 85%)}
+
+/* أزرار */
+.btn-wood{
+  font-family:inherit;font-size:14px;font-weight:800;color:#f7e9cf;cursor:pointer;
+  background:linear-gradient(180deg,#8a5a30,#5f3a1c);border:1px solid #35200f;border-radius:5px;
+  box-shadow:0 3px 0 #2a1809;padding:10px 12px;
+}
+.btn-wood:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1809}
+.btn-wood.red{background:linear-gradient(180deg,#a33b3b,#6d2424);box-shadow:0 3px 0 #431313}
+.btn-wood.wide{width:100%;padding:14px;font-size:16px}
+.btn-green{
+  font-family:inherit;font-size:15px;font-weight:800;color:#f4ffe9;cursor:pointer;
+  background:linear-gradient(180deg,#3d8a4f,#256036);border:1px solid #17401f;border-radius:5px;
+  box-shadow:0 4px 0 #123018;padding:14px;margin:10px 12px 12px;width:calc(100% - 24px);
+}
+.btn-green:active{transform:translateY(2px);box-shadow:0 2px 0 #123018}
+.btn-ghost{font-family:inherit;font-size:13px;color:#5a4423;background:none;border:0;text-decoration:underline;padding:6px;margin:0 12px 10px}
+
+/* ١. الترحيب */
+#sc-welcome{align-items:center;justify-content:center;padding:20px}
+.welcome-inner{text-align:center;display:flex;flex-direction:column;gap:14px;width:100%;max-width:420px}
+.logo-big h1{font-size:44px;margin:6px 0 0;color:#fff6df;letter-spacing:1px;
+  text-shadow:0 3px 0 #2b1a0c,0 0 1px #000,2px 0 0 #2b1a0c,-2px 0 0 #2b1a0c,0 2px 0 #2b1a0c,0 -2px 0 #2b1a0c}
+.logo-big .en{margin:2px 0 0;color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.5px}
+.logo-big .tag{margin:6px 0 0;color:#e6d2ab;font-size:12px}
+.seal-lg{width:74px;height:74px;border-radius:50%;margin:0 auto;
+  background:radial-gradient(circle at 35% 30%,#8b5cc0,#4a2a72 70%);border:3px solid #2f1750;
+  box-shadow:0 4px 10px rgba(0,0,0,.5);display:grid;place-items:center;font-size:32px;color:#f7ecd6}
+.w-note{color:#d8c09a;font-size:11.5px;margin:0}
+
+/* ٢. البداية */
+#sc-home{padding:8px 8px 10px;overflow-y:auto}
+.papers{position:relative;padding:14px 6px 6px;text-align:center;margin-bottom:6px}
+.sheet{position:absolute;background:linear-gradient(180deg,#f8efd8,#eadcbb);border:1px solid #8a6a3a;
+  box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.sheet.a{left:6%;right:6%;top:6px;height:78%;transform:rotate(-2deg)}
+.sheet.b{left:10%;right:4%;top:14px;height:76%;transform:rotate(2.5deg);background:linear-gradient(180deg,#f3e7cc,#e3d3ae)}
+.sheet.c{left:4%;right:10%;top:22px;height:72%;transform:rotate(-1deg);background:linear-gradient(180deg,#f6ecd2,#e8d9b7)}
+.title-block{position:relative;padding:16px 10px 20px}
+.title-block h1{font-size:38px;margin:4px 0 0;color:#2b1a0c;letter-spacing:1px;
+  text-shadow:0 2px 0 #fff7e2,1px 0 0 #fff7e2,-1px 0 0 #fff7e2}
+.title-block .en{margin:2px 0 0;color:#8a5a1e;font-weight:900;font-size:13px}
+.title-block .tag{margin:6px 0 0;color:#6a5330;font-size:11.5px}
+.seal{width:44px;height:44px;border-radius:50%;margin:0 auto;
+  background:radial-gradient(circle at 35% 30%,#8b5cc0,#4a2a72 70%);border:2px solid #2f1750;
+  display:grid;place-items:center;font-size:20px;color:#f7ecd6}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:2}
+.path-card{background:linear-gradient(180deg,#f7efd9,#efe1c0);border:1px solid #6b4d26;border-radius:5px;
+  box-shadow:0 4px 0 #3d2712,0 8px 14px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
+.path-head{color:#fdf7e8;font-size:11.5px;font-weight:800;text-align:center;padding:7px 4px;border-bottom:1px solid rgba(0,0,0,.25)}
+.path-head.blue{background:linear-gradient(180deg,#3f74c4,#24488a)}
+.path-head.purple{background:linear-gradient(180deg,#7a5a9e,#4a2a72)}
+.path-body{padding:9px 8px 6px;flex:1}
+.path-ico{font-size:24px;text-align:center;margin-bottom:6px}
+.path-body p{margin:0;font-size:10.5px;line-height:1.75;color:#3b2a12}
+.path-note{font-size:9.5px;color:#7a5a2a;padding:0 8px 6px;text-align:center}
+.path-btn{font-family:inherit;font-size:12px;font-weight:800;color:#fdf7e8;cursor:pointer;
+  background:linear-gradient(180deg,#7a5a9e,#4a2a72);border:0;border-top:1px solid #33184e;padding:10px 4px}
+.path-btn:active{filter:brightness(.9)}
+.bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;position:relative;z-index:2}
+
+/* ورق عام */
+.paper-card{background:linear-gradient(180deg,#f7efd9,#efe1c0);border:1px solid #6b4d26;border-radius:5px;
+  box-shadow:0 5px 0 #3d2712,0 10px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;
+  overflow:hidden;margin:auto 8px;max-height:calc(100% - 16px)}
+.paper-head{background:linear-gradient(180deg,#7a5a9e,#4a2a72);color:#f7ecd6;font-weight:800;font-size:13.5px;
+  padding:9px 12px;border-bottom:2px solid #33184e;text-align:center;flex:0 0 auto}
+.paper-head small{display:block;font-weight:600;font-size:10.5px;opacity:.85;margin-top:2px}
+.paper-body{padding:10px 12px 4px;color:var(--ink);overflow-y:auto;min-height:0}
+#sc-contract,#sc-memo,#sc-report{justify-content:center;padding:8px}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin:0 0 5px}
+.inp{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border:1px solid #6b4d26;border-radius:4px;
+  background:#fffdf5;color:var(--ink);margin-bottom:9px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.seg button{font-family:inherit;font-size:13px;font-weight:700;padding:9px;border-radius:4px;border:1px solid #6b4d26;
+  background:linear-gradient(180deg,#f7eed6,#ecdcb8);color:#4a3118}
+.seg button.on{background:linear-gradient(180deg,#7a5a9e,#4a2a72);border-color:#33184e;color:#fdf6e6}
+.badge{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,#fffdf6,#f0e5cb);
+  border:1px solid #a98a5c;border-radius:4px;padding:8px;margin-bottom:10px}
+.badge-seal{width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#7a5a9e,#4a2a72);
+  color:#fff;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.badge-lines{flex:1;height:20px;background:repeating-linear-gradient(180deg,#c9b48a 0 2px,transparent 2px 9px)}
+.kv .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(107,77,38,.2)}
+.kv .row span{color:#6a5330}
+.kv .row b{color:var(--ink)}
+.fine{font-size:11px;line-height:1.75;color:#6a5330;margin:8px 0 4px}
+.memo-meta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11px;color:#6a5330;margin-bottom:7px}
+.memo-meta b{color:var(--ink)}
+.stamp{display:inline-block;background:#4a2a72;color:#f7ecd6;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:3px;margin-bottom:8px}
+.memo-text{font-size:13px;line-height:1.8;margin:0 0 8px;color:var(--ink)}
+.quote{font-size:11.5px;line-height:1.75;color:#7a5a2a;border-top:1px dashed #b39a6c;padding-top:7px;margin:7px 0 2px}
+.msg-box{background:#f2e9ff;border:1px solid #a98cd0;border-right:3px solid #5a2a83;border-radius:4px;
+  color:#3a2158;font-size:12px;line-height:1.75;padding:8px;margin:8px 0 2px}
+
+/* ٥. الوردية */
+#sc-shift{padding:0}
+.status{display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#241708,#1a1006);
+  border-bottom:1px solid #000;padding:6px 8px;flex:0 0 auto}
+.status span{font-size:10.5px;font-weight:700;color:#e2cfae;background:rgba(255,255,255,.06);
+  border:1px solid #4a3118;border-radius:3px;padding:3px 7px;white-space:nowrap}
+.status .st-cash{color:#ffd86a;border-color:#7a5a1e;background:rgba(255,216,106,.08)}
+.status .ic{margin-inline-start:auto;background:linear-gradient(180deg,#8a5a30,#5f3a1c);border:1px solid #35200f;
+  border-radius:4px;color:#f7e9cf;font-size:13px;padding:4px 8px}
+.meters{display:flex;gap:8px;padding:5px 8px;background:#1f1307;border-bottom:1px solid #000;flex:0 0 auto}
+.mtr{flex:1;display:flex;align-items:center;gap:5px;font-size:9.5px;color:#c8b190}
+.mtr .track{flex:1;height:6px;background:#0e0904;border:1px solid #3a2814;border-radius:3px;overflow:hidden}
+.mtr .track i{display:block;height:100%;width:70%;background:linear-gradient(90deg,#2f6b3f,#4f9a5f)}
+.mtr .track.mgr i{background:linear-gradient(90deg,#8a6a1e,#e8b33c)}
+.mtr b{color:#e8d6b4;font-size:10px}
+.flavor{background:linear-gradient(180deg,#7a5a9e,#4a2a72);color:#f2e6d2;font-size:10.5px;font-weight:700;
+  padding:5px 10px;border-bottom:1px solid #33184e;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work{flex:1;display:flex;flex-direction:column;gap:6px;padding:6px 8px 0;min-height:0}
+.pane-call{background:linear-gradient(180deg,#f7efd9,#efe1c0);border:1px solid #6b4d26;border-radius:4px;
+  box-shadow:0 3px 0 #3d2712;display:flex;flex-direction:column;min-height:0;flex:0 0 auto;overflow:hidden}
+.caller{display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,#241708,#170e05);
+  border-bottom:1px solid #000;padding:6px 8px;flex:0 0 auto}
+.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(180deg,#8a5a30,#5f3a1c);
+  display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:12px;color:#f3e2c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font-size:9.5px;color:#bda780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{font-family:inherit;font-size:10px;font-weight:700;color:#f6e9d2;background:linear-gradient(180deg,#8a5a30,#5f3a1c);
+  border:1px solid #35200f;border-radius:4px;padding:6px 8px;white-space:nowrap}
+.thread{padding:6px;overflow-y:auto;flex:1;min-height:52px;max-height:26vh}
+.tbub{background:#fffdf6;border:1px solid #c2a877;border-radius:4px;padding:6px 8px;margin-bottom:5px}
+.tbub small{display:block;font-size:9px;color:#8a7450;margin-top:3px}
+.tbub .tline{font-size:12px;line-height:1.65;color:#2c1f0c}
+.pane-sys{background:linear-gradient(180deg,#f7efd9,#ece0c2);border:1px solid #6b4d26;border-radius:4px;
+  box-shadow:0 3px 0 #3d2712;display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.sys-head{background:linear-gradient(180deg,#7a5a9e,#4a2a72);color:#f7ecd6;font-size:10.5px;font-weight:800;
+  padding:5px 9px;border-bottom:1px solid #33184e;flex:0 0 auto}
+.sys-tabs{display:flex;gap:2px;background:#e4d3ae;border-bottom:1px solid #6b4d26;padding:3px 3px 0;flex:0 0 auto;overflow-x:auto}
+.sys-tabs button{font-family:inherit;font-size:9.5px;font-weight:700;color:#4a3118;background:linear-gradient(180deg,#efe2c2,#dcc9a2);
+  border:1px solid #8a6a3a;border-bottom:0;border-radius:3px 3px 0 0;padding:5px 7px;white-space:nowrap}
+.sys-tabs button.on{background:linear-gradient(180deg,#fffdf5,#f6ecd2);color:#2c1f0c}
+.sys-body{overflow-y:auto;padding:6px 9px;flex:1;min-height:40px}
+.sys-body .srow{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;padding:3px 0;
+  border-bottom:1px solid rgba(107,77,38,.18);color:#3b2a12}
+.sys-body .srow b{color:#2c1f0c;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sys-body .snote{font-size:10px;color:#6a5330;line-height:1.6;padding:3px 0}
+.opts{display:flex;flex-direction:column;gap:5px;padding:6px 8px 8px;flex:0 0 auto}
+.opt{display:flex;align-items:center;gap:7px;text-align:right;font-family:inherit;font-size:11.5px;line-height:1.5;
+  color:#2c1f0c;background:linear-gradient(180deg,#f7eed6,#ecdcb8);border:1px solid #6b4d26;border-radius:4px;
+  box-shadow:0 3px 0 #4a3118;padding:8px}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 #4a3118}
+.opt .num{flex:0 0 auto;width:20px;height:20px;border-radius:3px;background:linear-gradient(180deg,#8a6a45,#6b4f33);
+  color:#f6e9d2;font-size:11px;font-weight:800;display:grid;place-items:center}
+.after{padding:6px 8px 10px}
+.deltas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.deltas i{font-style:normal;font-size:11px;font-weight:800;padding:4px 8px;border-radius:3px;background:rgba(0,0,0,.35)}
+.deltas i.up{color:#9ce0a4}.deltas i.dn{color:#f0a0a0}
+.modal{position:fixed;inset:0;background:rgba(10,6,2,.72);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal .paper-card{margin:0;width:100%;max-width:420px;max-height:80vh}
+@media (max-height:680px){
+  .thread{max-height:18vh}
+  .path-body p{font-size:10px}
+  .title-block h1{font-size:32px}
+}
+.tline .w.on{background:rgba(232,179,60,.45);border-radius:2px;box-shadow:0 0 0 1px rgba(232,179,60,.25)}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ١. شاشة الترحيب -->
+  <section class="screen on" id="sc-welcome">
+    <div class="wood"></div>
+    <div class="welcome-inner">
+      <div class="logo-big">
+        <div class="seal-lg">☎</div>
+        <h1>موظف ويز</h1>
+        <p class="en">WEZ Employee Simulator</p>
+        <p class="tag">محاكي موظف كول سنتر مصري</p>
+      </div>
+      <button class="btn-wood wide" id="w-start">ابدأ الشغل</button>
+      <p class="w-note">اضغط في أي مكان للدخول</p>
+    </div>
+  </section>
+
+  <!-- ٢. شاشة البداية: المسارين -->
+  <section class="screen" id="sc-home">
+    <div class="papers">
+      <div class="sheet a"></div><div class="sheet b"></div><div class="sheet c"></div>
+      <div class="title-block">
+        <div class="seal">☎</div>
+        <h1>موظف ويز</h1>
+        <p class="en">Employee Simulator</p>
+        <p class="tag">«نور تليكوم» — محاكي موظف كول سنتر مصري</p>
+      </div>
+    </div>
+    <div class="paths">
+      <div class="path-card">
+        <div class="path-head blue">مسار خدمة العملاء</div>
+        <div class="path-body">
+          <div class="path-ico">🎧</div>
+          <p>سماعة وطابور مكالمات. اقرا شخصية العميل، دوّر على الدليل في السيستم، وصلّح المشكلة على الهوا.</p>
+        </div>
+        <div class="path-note" id="note-cc">لسه مبأتش المسار ده</div>
+        <button class="path-btn" data-mode="cc">ابدأ المسار</button>
+      </div>
+      <div class="path-card">
+        <div class="path-head purple">مسار الفرع</div>
+        <div class="path-body">
+          <div class="path-ico">🖥️</div>
+          <p>شباك في فرع نور تليكوم: بطاقات، توكيلات، فلوس، وكشف تزوير.</p>
+        </div>
+        <div class="path-note" id="note-br">لسه مبأتش المسار ده</div>
+        <button class="path-btn" data-mode="branch">ابدأ المسار</button>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <button class="btn-wood red" id="h-exit">خروج</button>
+      <button class="btn-wood" id="h-ach">الإنجازات</button>
+      <button class="btn-wood" id="h-set">الإعدادات</button>
+    </div>
+  </section>
+
+  <!-- ٣. كارت الموظف -->
+  <section class="screen" id="sc-contract">
+    <div class="paper-card">
+      <div class="paper-head">كارت الموظف — نور تليكوم</div>
+      <div class="paper-body">
+        <div class="badge"><span class="badge-seal">☎</span><span class="badge-lines"></span></div>
+        <label class="lbl" for="ct-name">اسمك على الكارنيه</label>
+        <input id="ct-name" class="inp" maxlength="18" placeholder="اكتب اسمك" autocomplete="off">
+        <div class="seg" id="ct-gender">
+          <button class="on" data-g="m">موظف</button>
+          <button data-g="f">موظفة</button>
+        </div>
+        <div class="kv" id="ct-rows"></div>
+        <p class="fine">التوقيع على العقد معناه إنك استلمت السماعة والخط، وإن أي كلام وحش للعميل بيتخصم من البونص.</p>
+      </div>
+      <button class="btn-green" id="ct-go">وقّع العقد وابدأ</button>
+    </div>
+  </section>
+
+  <!-- ٤. المذكرة الداخلية -->
+  <section class="screen" id="sc-memo">
+    <div class="paper-card">
+      <div class="paper-head">مذكرة داخلية</div>
+      <div class="paper-body">
+        <div class="memo-meta"><span>من: إدارة نور تليكوم</span><span>إلى: <b id="mm-to">—</b></span></div>
+        <div class="stamp" id="mm-day">اليوم ١</div>
+        <p class="memo-text" id="mm-text">—</p>
+        <div class="kv" id="mm-rows"></div>
+        <p class="quote" id="mm-quote">—</p>
+      </div>
+      <button class="btn-green" id="mm-go">ابدأ الوردية</button>
+    </div>
+  </section>
+
+  <!-- ٥. الوردية: المكالمة + السيستم الثابت -->
+  <section class="screen" id="sc-shift">
+    <div class="status">
+      <span class="st-day" id="st-day">اليوم ١</span>
+      <span class="st-calls" id="st-calls">١ من ٦</span>
+      <span class="st-cash" id="st-cash">+٠ ج</span>
+      <button class="ic" id="st-sound">🔊</button>
+    </div>
+    <div class="meters">
+      <div class="mtr"><span>رضا العملاء</span><div class="track"><i id="bar-sat"></i></div><b id="v-sat">٧٠</b></div>
+      <div class="mtr"><span>تقييم المدير</span><div class="track mgr"><i id="bar-mgr"></i></div><b id="v-mgr">٧٠</b></div>
+    </div>
+    <div class="flavor" id="flavor">—</div>
+
+    <div class="work">
+      <div class="pane-call">
+        <div class="caller">
+          <div class="ava" id="ava">☎</div>
+          <div class="who"><b id="c-name">—</b><span id="c-line">—</span></div>
+          <button class="mini" id="c-hear">🔊 اسمع</button>
+        </div>
+        <div class="thread" id="thread"></div>
+      </div>
+
+      <div class="pane-sys">
+        <div class="sys-head">السيستم — بيانات العميل</div>
+        <div class="sys-tabs" id="sys-tabs">
+          <button class="on" data-tab="data">البيانات</button>
+          <button data-tab="line">الخط والباقة</button>
+          <button data-tab="use">الاستهلاك</button>
+          <button data-tab="bill">الفواتير</button>
+          <button data-tab="comp">الشكوى</button>
+        </div>
+        <div class="sys-body" id="sys-body"></div>
+      </div>
+    </div>
+
+    <div class="opts" id="opts"></div>
+    <div class="after hidden" id="after">
+      <div class="deltas" id="deltas"></div>
+      <button class="btn-wood wide" id="btn-next">المكالمة اللي بعدها</button>
+    </div>
+  </section>
+
+  <!-- ٦. تقرير اليوم -->
+  <section class="screen" id="sc-report">
+    <div class="paper-card">
+      <div class="paper-head"><span id="rp-title">تقرير اليوم ١</span><small id="rp-sub">—</small></div>
+      <div class="paper-body">
+        <div class="kv" id="rp-rows"></div>
+        <div class="msg-box" id="rp-msg">—</div>
+        <p class="fine" id="rp-note"></p>
+      </div>
+      <button class="btn-green" id="rp-next">ابدأ اليوم اللي بعده</button>
+      <button class="btn-ghost hidden" id="rp-again">ابدأ الأسبوع من الأول</button>
+    </div>
+  </section>
+
+  <!-- منبثقات -->
+  <div class="modal hidden" id="md">
+    <div class="paper-card">
+      <div class="paper-head"><span id="md-title">—</span></div>
+      <div class="paper-body" id="md-body"></div>
+      <button class="btn-green" id="md-close">قافل</button>
+    </div>
+  </div>
+</div>
+<script>/* بيانات اللعبة: العملاء، الردود، الأحداث، كلام المدير */
+var CUSTOMERS = [
+{ id:'c1', n:'أم خميس', tag:'خط أرضي', tier:1, said:'النت عندي واقف من امبارح بالليل، وأنا بدفع كل شهر بانتظام!', opts:[
+  {t:'حاضر يا مدام، هعمل تشخيص للخط دلوقتي وأقولك المشكلة فين بالظبط', s:9, m:5, c:12, r:'أيوه كده، ارتاحلي صوتك يا ابني.'},
+  {t:'اقفلي الراوتر عشر ثواني وافتحيه تاني وقوليلي حصل إيه', s:5, m:4, c:8, r:'عملتها… رجع النت! يا سلام عليك.'},
+  {t:'النت واقف عند الكل يا مدام، مفيش حاجة في إيدي أعملها', s:-9, m:-5, c:-5, r:'يعني أنا بدفع ليه أصلاً؟!'},
+  {t:'مدام أنا مشغول شوية، كلميني بعد ساعة', s:-13, m:-9, c:-8, r:'لأ يا محترم، أنا بقالي يومين مستنية!'}
+]},
+{ id:'c2', n:'محمود عبد العال', tag:'واتساب', tier:1, said:'الفاتورة الشهر ده ٤٨٠ جنيه، وأنا مشترك في باقة بـ٢٥٠ بس. إيه الحكاية؟', opts:[
+  {t:'هبعتلك الفاتورة مفصلة بند بند، ونراجعها مع بعض دلوقتي', s:8, m:5, c:10, r:'تمام، ابعت وأنا معاك.'},
+  {t:'لو فيها مبلغ زيادة هنعملك خصم في فاتورة الشهر الجاي', s:6, m:1, c:-15, r:'خصم؟ يعني اعترفتوا إنها غلط.'},
+  {t:'الفاتورة صح يا فندم، النظام بيحسب لوحده ومش بيغلط', s:-11, m:-4, c:0, r:'يعني أنا الكداب يعني؟'},
+  {t:'ادفع المبلغ دلوقتي وأنا هوصّل شكوتك للقسم المختص', s:-7, m:-6, c:-5, r:'أدفع وأشكي؟ إيه الكلام ده!'}
+]},
+{ id:'c3', n:'سيدة عبد الحميد', tag:'موبايل', tier:1, said:'الراوتر الجديد اللي طلبته من أسبوعين لسه مجاش، وأنا شغالة من البيت!', opts:[
+  {t:'أنا آسف على التأخير، هتتبع الشحنة دلوقتي وأبعتلك رقم التتبع', s:9, m:6, c:11, r:'كده مطمنة، شكراً يا ابني.'},
+  {t:'الشحن متأخر في المخزن، بس هعملك أولوية في الطلب', s:5, m:3, c:4, r:'أولوية يعني امتى بالظبط؟'},
+  {t:'الشركة الشاحنة مسؤولة، مش إحنا', s:-10, m:-7, c:-6, r:'وأنا هروح للشركة الشاحنة يعني؟'},
+  {t:'اتفضلي كلمي خدمة العملاء تاني بعد يومين', s:-12, m:-8, c:-7, r:'أنا بكلم خدمة العملاء دلوقتي!'}
+]},
+{ id:'c4', n:'كريم شوقي', tag:'موبايل', tier:1, said:'نسيت باسورد حسابي ومش عارف أدخل أدفع الفاتورة.', opts:[
+  {t:'هنبعتلك كود تحقق على رقمك ونسيبك تحدد باسورد جديد في ثانية', s:9, m:6, c:9, r:'أهو ده الكلام، دخلت خلاص.'},
+  {t:'هنعملك إعادة تعيين بس لازم تروح الفرع ببطاقتك', s:3, m:4, c:2, r:'فرع؟ أنا في الشغل طول اليوم.'},
+  {t:'الباسورد مش بيتحفظ عندنا يا فندم، مش بنقدر نساعد', s:-8, m:-5, c:-4, r:'طيب أدفع إزاي؟'},
+  {t:'أنا هديك باسورد مؤقت دلوقتي على التليفون', s:-4, m:-9, c:0, r:'مؤقت على التليفون؟ ده آمن؟'}
+]},
+{ id:'c5', n:'الحاج فتحي', tag:'خط أرضي', tier:1, said:'أنا عايز أعرف الباقة بتاعتي فيها إيه بالظبط، أنا بقالي ٦ سنين معاكم.', opts:[
+  {t:'حاضر يا حاج، هقولك كل حاجة بالتفصيل وبلهجة سهلة', s:9, m:5, c:8, r:'الله يطمنك، أخيراً حد فهمني.'},
+  {t:'هبعتلك رسالة فيها كل تفاصيل الباقة وتقدر تسألني بعدها', s:6, m:4, c:6, r:'ابعت ابعت، وأنا هقراها بالراحة.'},
+  {t:'كل حاجة موجودة في التطبيق يا حاج، حمّله وهتلاقيها', s:-9, m:-4, c:-5, r:'تطبيق؟ أنا عندي تليفون بزرار يا ابني!'},
+  {t:'الباقة زي ما هي من ٢٠١٩، مفيش تغيير', s:-6, m:-5, c:-3, r:'يعني أنا بدفع زيادة من ٧ سنين؟'}
+]},
+{ id:'c6', n:'نورا مصطفى', tag:'واتساب', tier:1, said:'النت بيفصل كل شوية وقت المحاضرات الأونلاين، خسرت محاضرة كاملة.', opts:[
+  {t:'هشوف مستوى الإشارة على الخط وأظبط إعدادات الراوتر معاكي خطوة خطوة', s:9, m:6, c:12, r:'ما شاء الله، بقت ثابتة فعلاً.'},
+  {t:'ممكن تكون المشكلة من الراوتر، بنقترح ترقية بخصم ٢٠٪', s:2, m:5, c:40, r:'ترقية بفلوس؟ أنا مش طالبة ده.'},
+  {t:'الضغط على الشبكة عالي في المنطقة دي، مفيش حل', s:-9, m:-6, c:-5, r:'وأنا أدفع ليه؟'},
+  {t:'بصي يا مدام، اقفلي الكاميرا في المحاضرة وهتوفر نت', s:-6, m:-3, c:0, r:'أقفل الكاميرا؟ ده حل؟'}
+]},
+{ id:'c7', n:'أبو شنب', tag:'خط أرضي', tier:1, said:'أنا همشي من الشركة بتاعتكم، الخط كله بيسقط كل يوم. فسخوا العقد.', opts:[
+  {t:'قبل أي حاجة، خليني أفهم المشكلة وأحلها، وبعدها لو لسه عايز تفكسك أنا معاك', s:10, m:7, c:14, r:'كلام محترم… يلا شوفلي حل الأول.'},
+  {t:'تحت أمرك يا فندم، هوصّلك لقسم الفسخ حالاً', s:-3, m:-3, c:-40, r:'أهو ده اللي أنا عايزه بالظبط.'},
+  {t:'متستعجلش يا فندم، الفسخ فيه غرامة ٣٠٠ جنيه', s:-8, m:-4, c:-5, r:'غرامة؟ ده أنا هشتم!'},
+  {t:'الخط بيسقط عند الكل، الصبر مطلوب', s:-11, m:-7, c:-8, r:'صبر؟ أنا صبرت سنة!'}
+]}
+];
+CUSTOMERS.push(
+{ id:'c8', n:'عبد السميع', tag:'خط أرضي', tier:2, said:'إنتو مبعتوش الفني، وأنا قعدت في البيت يوم كامل مستنيه. عايز تعويض.', opts:[
+  {t:'حقك عليّا، هحجزلك الفني بكرة الصبح ٩ بالظبط وأبعتلك تأكيد', s:9, m:6, c:10, r:'لو جيت في الميعاد أنا راضي.'},
+  {t:'هحولك لقسم التعويضات وهم هيتصرفوا', s:4, m:3, c:0, r:'تحويل تاني؟ بقالي ساعة بتحولني.'},
+  {t:'مفيش تعويض عن الوقت يا فندم، ده مش من سياسة الشركة', s:-10, m:-5, c:0, r:'فلوسي مش وقت؟'},
+  {t:'هعملك خصم ٥٠٪ على شهر كامل مقابل إنك متشكيش', s:5, m:-6, c:-60, r:'مقابل إني أسكت؟ طب خد الـ٥٠٪ وسيبني.'}
+]},
+{ id:'c9', n:'مصطفى التهامي', tag:'موبايل', tier:2, said:'أنا عايز أكلم رئيس الشركة. مش المدير، الرئيس. أنا عارف إنه موجود دلوقتي.', opts:[
+  {t:'مفيش وصول مباشر للرئيس، بس أنا هسجل مشكلتك بالحرف وهتوصل لمكتبه', s:8, m:7, c:6, r:'طيب… سجلها كويس.'},
+  {t:'الرئيس مشغول جداً يا فندم، أنا مش هقدر أوصلك', s:-8, m:-3, c:-4, r:'يعني مفيش حد كبير في الشركة دي؟'},
+  {t:'هو في اجتماع بس أنا هديك رقم سكرتيرته', s:2, m:-4, c:0, r:'رقم سكرتيرة؟ أنا عايز الرئيس!'},
+  {t:'أنا مسؤول قسم كامل وأقدر أقرر مكانه، قولي مشكلتك وأنا هحلها', s:7, m:5, c:8, r:'يا رب تكون قد كلامك.'}
+]},
+{ id:'c10', n:'أم يوسف', tag:'خط أرضي', tier:2, said:'أنا عايزة أشتكي على التلاجة. التلاجة مش بتبرّد خالص.', opts:[
+  {t:'أنا في خدمة النت يا مدام، بس هديك رقم خدمة الأجهزة وأنا معاكي لحد ما يردوا', s:9, m:8, c:5, r:'ربنا يكرمك، أنا مش عارفة أتصرف.'},
+  {t:'التلاجة مش من اختصاصنا يا مدام، معلش', s:-9, m:-4, c:-5, r:'أنا حلفت إنكم بتبيعوا أجهزة!'},
+  {t:'هبعتلك فني نت يبصلها، يمكن المشكلة في الكهربا', s:0, m:-7, c:0, r:'فني نت للتلاجة؟ إنت بتهزّر؟'},
+  {t:'معلش يا مدام، اقفلي وقفلي التلاجة ٢٤ ساعة وشوفي', s:2, m:1, c:0, r:'أقفلها ٢٤ ساعة؟ والأكل يروح فين؟'}
+]},
+{ id:'c11', n:'باسم', tag:'واتساب', tier:2, said:'النت بتاعي بيسخّن التليفون. حرفياً سخن أوي. أنا حاسس إنه بيطبخ جوه.', opts:[
+  {t:'ممكن يكون من الشاحن أو تطبيق شغال في الخلفية، هساعدك تفحصهم واحدة واحدة', s:9, m:5, c:8, r:'أهو ده الكلام المفيد.'},
+  {t:'ده عادي، النت مش بيسخّن يا فندم', s:-8, m:-5, c:-4, r:'عادي؟ إيدي بتحرق!'},
+  {t:'شيل الكارت وحطه في تليفون تاني وشوف', s:4, m:3, c:2, r:'ماشي، هجرب وأرد عليك.'},
+  {t:'لو سخن أوي اطفيه، ده خطر', s:6, m:4, c:0, r:'طيب وبعدين؟ أنا بدفع نت مش بستخدمو.'}
+]},
+{ id:'c12', n:'سيد القهوجي', tag:'خط أرضي', tier:2, said:'أنا عايز أعرف ليه الخط بيتقطع الساعة ٢ بالليل بالظبط كل يوم؟ إنتو بتقفلوه؟', opts:[
+  {t:'مش بنقفله، بس في صيانة مجدولة في منطقتك. هبعتلك جدولها', s:8, m:6, c:6, r:'لو ده حقيقي يبقى تمام.'},
+  {t:'مفيش حاجة اسمها كده، أنت بتتخيل', s:-11, m:-8, c:-6, r:'بتتخيل؟! أنا صاحي كل ليلة!'},
+  {t:'ممكن حد من الجيران بيفصل الخط، راجع التوصيلات', s:5, m:4, c:3, r:'جيران؟ طب ما يمكن.'},
+  {t:'هبعتلك فني يفحص الخط بكرة، لو فيه عيب بنتحمله', s:7, m:6, c:4, r:'كده كلام محترم.'}
+]},
+{ id:'c13', n:'هبة', tag:'موبايل', tier:2, said:'أنا طلبت ترقية الباقة من التطبيق، اتخصم الفلوس، والباقة زي ما هي.', opts:[
+  {t:'هشوف الطلب على حسابك، ولو الخصم تم من غير تفعيل هرجّعلك المبلغ فوراً', s:10, m:7, c:8, r:'كده أنا مطمنة.'},
+  {t:'الخصم بياخد ٤٨ ساعة للتفعيل، استني', s:2, m:2, c:0, r:'٤٨ ساعة وفلوسي راحت؟'},
+  {t:'الطلب مش موجود عندي في النظام، أتأكدي إنك أكدتي الدفع', s:-9, m:-6, c:-4, r:'أنا عندي رسالة الخصم قدامي!'},
+  {t:'هرجّعلك المبلغ بس لازم تيجي الفرع ببطاقة الرقم القومي', s:3, m:2, c:-10, r:'الفرع؟ أنا خصمت من التطبيق!'}
+]},
+{ id:'c14', n:'طفل', tag:'موبايل', tier:2, said:'ألو؟ بابا مش هنا. أنا عايز ألعب بالنت بس بابا مقفله.', opts:[
+  {t:'أهلاً يا بطل، هتكلم مع بابا لما يرجع، ومتقفلش النت لوحدك عشان تسمع كلامه', s:7, m:8, c:4, r:'ماشي… بس أنا زعلان.'},
+  {t:'اقفل السكة يا حبيبي، ده رقم شغل', s:-2, m:2, c:0, r:'مش هقفل! أنا بكلم حد.'},
+  {t:'هكلمك أنا يا بطل، عايز تلعب إيه؟', s:6, m:-7, c:0, r:'عايز ألعب ماين كرافت!'},
+  {t:'هبعتلك كود يفتح النت على تليفون بابا', s:-6, m:-9, c:0, r:'كويس! بابا هيزعل؟'}
+]},
+{ id:'c15', n:'عم صابر', tag:'خط أرضي', tier:2, said:'أنا بقالي ٤٠ دقيقة بسمع موسيقى وأنا مستني حد يرد. إنتو بتعذبوني.', opts:[
+  {t:'أنا آسف على الانتظار يا عم صابر، أنا معاك دلوقتي وهديك وقتك كله', s:9, m:6, c:6, r:'كتر خيرك، بس الموسيقى دي تتعوض.'},
+  {t:'الضغط عالي النهاردة يا عم، معلش', s:-3, m:0, c:0, r:'وأنا مش زحمة؟'},
+  {t:'هشيل الموسيقى من النظام، وعد مني', s:6, m:2, c:0, r:'وعد؟ أنا هسمعها تاني بكرة.'},
+  {t:'٤٠ دقيقة؟ أنا شايف في النظام دقيقتين', s:-10, m:-5, c:-4, r:'إنت بتكذبني يا ابني؟'}
+]}
+);
+CUSTOMERS.push(
+{ id:'c16', n:'حسن', tag:'موبايل', tier:3, said:'أنا بكلمك من سنة ٢٠٤٠. إنتو لسه بتستخدموا راوتر؟ إحنا بنستخدم النت في دماغنا.', opts:[
+  {t:'حاضر يا فندم، أنا معاك، تحب أساعدك في إيه بالظبط النهاردة؟', s:8, m:6, c:4, r:'أخيراً حد مصدقني.'},
+  {t:'إنت بتهزر معايا يا فندم؟', s:-9, m:-4, c:-4, r:'أنا جاي من المستقبل عشان أشتكي! قلة أدب.'},
+  {t:'طيب ما دام عندكم نت في الدماغ، إحنا مش هنفعك', s:-12, m:-6, c:-6, r:'هسجّلها في التاريخ.'},
+  {t:'هحولك للقسم التقني المتقدم، هما متخصصين في الحالات دي', s:5, m:3, c:0, r:'تمام، بس متحولنيش تاني.'}
+]},
+{ id:'c17', n:'رانيا', tag:'واتساب', tier:3, said:'أنا من شركة تانية، وعايزة أعرف أسعار باقاتكم بالتفصيل عشان «مقارنة» بس.', opts:[
+  {t:'الأسعار المعلنة على الموقع متاحة للكل، بس بيانات العملاء مش هقدر أشاركها', s:8, m:9, c:4, r:'يعني مش هتساعديني؟ تمام، سجّلتها.'},
+  {t:'تحت أمرك، هبعتلك كل حاجة بالتفصيل', s:6, m:-10, c:0, r:'شكراً، هبعت مديري يقولك شكراً.'},
+  {t:'إنتي من المنافس؟ أنا هقفل السكة في وشك', s:-4, m:5, c:0, r:'براحتك، أنا كنت بكلمك رسمي.'},
+  {t:'مش هقدر أساعدك، لكن أقدر أوصلك بقسم الشركات لو حابة تعاون', s:6, m:6, c:2, r:'تمام، ابعتلي الإيميل.'}
+]},
+{ id:'c18', n:'جمال', tag:'خط أرضي', tier:3, said:'إنت اسمك إيه؟ عايز رقم مديرك. إنت مش عارف تشتغل، وأنا هشكيك فيه.', opts:[
+  {t:'اسمي آدم يا فندم، وأنا تحت أمرك. قولي إيه اللي حصل وأنا هحله قبل أي شكوى', s:9, m:7, c:6, r:'طيب… أهو الكلام ده كنت قوله من الأول.'},
+  {t:'مديري اسمه أ. سامح، رقمه مش هديه لك', s:-4, m:2, c:0, r:'هوصل له بطريقة تانية.'},
+  {t:'أنا بقالي ٨ ساعات شغل يا فندم، متضغطش عليّا', s:-8, m:-7, c:-6, r:'مش مشكلتي إنت شغال فين.'},
+  {t:'تحب أوصلك بمديري دلوقتي؟', s:5, m:-4, c:0, r:'أيوه، وأنا هقول كل حاجة.'}
+]},
+{ id:'c19', n:'سامية', tag:'موبايل', tier:3, said:'أنا مش زعلانة، أنا بس حابة أفهم… إنتو ليه بتاخدوا فلوس وبتدّوا نت بطيء؟ ده سؤال فلسفي.', opts:[
+  {t:'سؤال جميل، وأنا هجاوبك بصراحة: السرعة بتتأثر بعدد المستخدمين، وأنا أقدر أحسّنها ليكي', s:9, m:7, c:8, r:'شكراً على الصراحة، أول مرة حد يجاوبني.'},
+  {t:'السياسة بتاعتنا كده يا مدام', s:-7, m:-3, c:0, r:'سياسة… كلمة بتخلي الواحد يزعل أكتر.'},
+  {t:'بطيء؟ إحنا أسرع شركة في مصر', s:-9, m:-5, c:0, r:'الأرقام بتقول حاجة تانية.'},
+  {t:'مش عارف أقولك إيه بصراحة، أنا موظف بس', s:2, m:-2, c:0, r:'على الأقل إنت صادق.'}
+]},
+{ id:'c20', n:'كابتن فيفو', tag:'واتساب', tier:3, said:'أنا عندي ٢٠٠ ألف متابع. لو عملتوا لي اشتراك سنة ببلاش، هعمل فيديو عنكم.', opts:[
+  {t:'ما فيش اشتراك ببلاش، بس عندنا برنامج شراكة رسمي أقدر أقدملك تفاصيله', s:7, m:8, c:0, r:'طيب ابعت التفاصيل، ممكن نتعاون.'},
+  {t:'٢٠٠ ألف؟ هعملك سنة ببلاش وزيادة', s:6, m:-10, c:-360, r:'أهو ده الكلام! هعمل الفيديو.'},
+  {t:'ما تعملش فيديو، إحنا مش محتاجين', s:-8, m:-4, c:0, r:'هعمله عنكم بطريقة تانية.'},
+  {t:'هحولك للتسويق، أنا خدمة عملاء', s:4, m:3, c:0, r:'تحويل… زي كل مرة.'}
+]},
+{ id:'c21', n:'فؤاد', tag:'خط أرضي', tier:3, said:'أنا عايز أشتكي على مراتي. هي اللي قافلة الراوتر بالليل عشان أنام بدري.', opts:[
+  {t:'معلش يا فندم، ده موضوع بيتي مش مشكلة خط، بس لو تحب أساعدك نظبط مواعيد الاستخدام', s:8, m:7, c:3, r:'هههه، خلاص أنا هتكلم معاها بنفسي.'},
+  {t:'ما تقفلش عليها هي كمان', s:2, m:-5, c:0, r:'هعملها! ده حل حلو.'},
+  {t:'ده مش اختصاصنا يا فندم، ومش من حقي أسمع ده', s:-4, m:3, c:0, r:'طيب، آسف إني ضايقتك.'},
+  {t:'هحولك لمحامي الشركة', s:-6, m:-4, c:0, r:'محامي؟! أنا عايز راوتر شغال!'}
+]},
+{ id:'c22', n:'عبده', tag:'موبايل', tier:3, said:'الراوتر عندي بيوشوش. بجد. لما أسيب البيت فاضي بسمع صوت جواه.', opts:[
+  {t:'هحاول أفهم معاك: الصوت ممكن يكون من مروحة الراوتر. هبعتلك فني يستبدله', s:9, m:6, c:10, r:'أهو ده، طمنتني. كنت فاكر البيت مسكون.'},
+  {t:'روح لدكتور يا فندم', s:-14, m:-10, c:-10, r:'دكتور؟! أنا هشتكيك للنيابة.'},
+  {t:'الراوتر مش بيتكلم، ده مستحيل تقنياً', s:-7, m:-3, c:0, r:'مستحيل؟ طب تعالى اسمع بنفسك.'},
+  {t:'اقفله وافتحه تاني ولو الصوت رجع كلمني', s:5, m:4, c:2, r:'ماشي، هجرب الليلة.'}
+]}
+);
+var EVENTS = [
+{ id:'e1', kind:'event', n:'عميل بيزعّق', tag:'⚠ مكالمة مفاجئة', said:'(بيزعّق بأعلى صوته) أنا هدمر الشركة دي! إنتو نصبين! حسبي الله!', opts:[
+  {t:'أنا سامعك يا فندم، وأنا مش هقفل السكة. خد نفس، وأنا معاك لحد ما نحل', s:10, m:8, c:6, r:'… خلاص، أنا هديت. بس بجد حرام اللي بيحصل ده.'},
+  {t:'لو مش هتهدى هقفل السكة في وشك', s:-12, m:-6, c:-8, r:'اقفل! أنا هروح النيابة!'},
+  {t:'أنا زيك بالظبط، أنا كمان مبسوط من الشغل هنا', s:-6, m:-9, c:0, r:'إنت بتتريق عليّا؟'},
+  {t:'هوصلك بمديري حالاً، ده مستواك', s:3, m:-5, c:0, r:'أيوه، مدير أحسن منك.'}
+]},
+{ id:'e2', kind:'event', n:'أ. سامح — المدير', tag:'⚠ المدير دخل على الخط', said:'آدم، أنا معاك على السكة. سامع كل حاجة. قولي للعميل إيه الحل اللي هتقدر تنفذه؟', opts:[
+  {t:'الحل اللي أقدر أنفذه دلوقتي: استبدال الجهاز بكرة، وأنا شخصياً أتابع الطلب', s:9, m:9, c:8, r:'(المدير) كويس. ده كلام موظف بيفهم.'},
+  {t:'أنا لسه بجمع المعلومات يا أ. سامح، محتاج دقيقتين', s:5, m:5, c:2, r:'(المدير) خد وقتك، بس متخليهوش يستنى كتير.'},
+  {t:'العميل غلطان أصلاً يا أ. سامح', s:-8, m:-10, c:-5, r:'(المدير) إحنا مش بنقول كده على السكة.'},
+  {t:'مش عارف، أنا محتاج مساعدتك', s:0, m:-3, c:0, r:'(المدير) خلاص أنا هتكلم أنا.'}
+]},
+{ id:'e3', kind:'event', n:'السيستم وقع', tag:'⚠ مفيش بيانات', said:'العميل بيقول إنه دفع أونلاين والفلوس اتخصمت. النظام واقع ومش شايف أي بيانات.', opts:[
+  {t:'هخد رقم العملية ورقمك، وهتوصلك رسالة تأكيد أول ما النظام يرجع', s:9, m:7, c:6, r:'طالما فيه رقم مرجعي، أنا مطمن.'},
+  {t:'النظام واقع، كلمني بعد ساعة', s:-10, m:-6, c:-6, r:'أكلمك تاني؟! إنت بتهرج؟'},
+  {t:'الفلوس مش عندنا، دي مشكلة البنك', s:-9, m:-5, c:-4, r:'بنك؟ أنا دفعت على موقعكم!'},
+  {t:'متقلقش، خصم الفلوس ممكن يكون معلق ومش هيتسجل', s:2, m:-6, c:0, r:'ممكن؟ أنا عايز متأكد.'}
+]},
+{ id:'e4', kind:'event', n:'عميل زعلان', tag:'⚠ تهديد بالسوشيال', said:'أنا هكتب بوست على الفيسبوك عن الشركة دي وهعمله شير في كل جروب. هتشوفوا.', opts:[
+  {t:'حقك تعبر عن مشكلتك، وأنا عايز أحلها قبل ما توصل للبوست. قولي إيه اللي حصل', s:9, m:8, c:6, r:'طيب… اسمع، الموضوع بدأ من يومين.'},
+  {t:'اعمل اللي إنت عايزه، ده مش هيأثر فينا', s:-13, m:-9, c:-8, r:'خلاص، البوست نزل.'},
+  {t:'ممنوع تهديد الشركة، أنا هقفل السكة', s:-8, m:-4, c:-4, r:'شوفتوا الأدب ده؟ كله هيبقى في البوست.'},
+  {t:'هعملك خصم ٣ شهور مقابل متكتبش حاجة', s:5, m:-8, c:-150, r:'خلاص… بس أنا كنت عايز أحل مشكلتي.'}
+]},
+{ id:'e5', kind:'event', n:'مكالمة آخر الشيفت', tag:'⚠ قبل القفل بـ٣٠ ثانية', said:'العميل عايز يفتح خط جديد دلوقتي حالاً، والفرع قافل، والسستم على وشك يقفل.', opts:[
+  {t:'هجهزلك كل البيانات دلوقتي وهكمّل الطلب في أول دقيقة بكرة الصبح', s:9, m:7, c:8, r:'ماشي، بس ابعتلي رسالة بكرة.'},
+  {t:'مش هينفع، الشيفت خلص', s:-9, m:-6, c:-6, r:'يعني أستنى يوم كامل؟'},
+  {t:'هخلي الشيفت يمدد ٥ دقايق وأخلصه معاك', s:8, m:5, c:4, r:'شكراً، ده اللي كنت عايزه.'},
+  {t:'افتح من التطبيق وهو هيشتغل لوحده', s:-3, m:-2, c:0, r:'جربت، بيقولي روح الفرع.'}
+]}
+];
+
+var DAYS = [
+ { n:1, calls:5, secs:20, brief:'أول يوم ليك. خد نفسك، وكلّم العميل زي ما بتحب حد يكلمك.' },
+ { n:2, calls:6, secs:18, brief:'العملاء بقوا يعرفوك. متوعدش بحاجة مش هتعملها.' },
+ { n:3, calls:6, secs:17, brief:'النهاردة في مكالمات غريبة. سامح بيسمع. خليك محترم وذكي.' },
+ { n:4, calls:7, secs:15, brief:'الشيفت طويل، والضغط عالي. خد قراراتك بسرعة وبأدب.' },
+ { n:5, calls:7, secs:13, brief:'آخر يوم في الأسبوع. اللي هيحصل النهاردة هيتحسب في التقييم النهائي.' }
+];
+
+var MSG = {
+ hi:[ 'آدم، رقمك النهاردة أحسن من نص الفريق. كمّل كده وأنا هبعت اسمك للترقية.',
+      'شغل نضيف. العميل اللي بيتكلم معاك بيقفل السكة وهو راضي، وده اللي بيهم.',
+      'أنا سامع مكالمتين النهاردة. بجد، برافو. متغيّرش أسلوبك.',
+      'التقييم عالي النهاردة. الشركة محتاجة موظفين زيك.',
+      'آخر يوم وانت ثابت. تقريرك النهائي هيبقى أحلى تقرير شفته الشهر ده.' ],
+ mid:[ 'يوم عادي، مش وحش. في مكالمات كنت محتاج فيها صبر أكتر.',
+       'رقمك في النص. تقدر تبقى أحسن لو سمعت العميل للآخر قبل ما ترد.',
+       'شغلك مقبول، بس في ردود كانت سريعة زيادة. خد ثانية قبل ما تختار.',
+       'لو كملت كده، هتقفل الشهر على خير. حاول ترفع الرضا شوية.',
+       'مش بطال. بس أنا عارف إنك تقدر تعمل أحسن من كده.' ],
+ lo:[ 'آدم، النهاردة كان فيه شكاوى. أنا مش عايز أسمع اسمك في شكوى تانية.',
+      'الرقم واطي. العميل مش عدوك، العميل هو الشغل.',
+      'في مكالمة قفلتها في وش عميل. ده مش بيحصل هنا تاني.',
+      'أنا هحطك تحت متابعة الأسبوع الجاي لو الأرقام دي كمّلت.',
+      'التقييم ضعيف. محتاج تراجع أسلوبك من أول وجديد.' ]
+};
+
+var FINALE = {
+ hi:'آدم، خلصت الأسبوع بأحسن تقرير في القسم. الشركة عرضت عليك عقد دائم وترقية لمسؤول فريق. أنا فخور بيك بجد.',
+ mid:'آدم، الأسبوع خلص وانت موظف شغال ومحترم. في حاجات تتحسن، بس أنا هجددلك العقد. كمّل وانت هتوصل.',
+ lo:'آدم، الأسبوع ده كان صعب عليك. أنا هديك فرصة أخيرة، بس لازم تتغير. العميل أول حاجة، وبعدها أي حاجة.'
+};
+
+/* مسار الفرع: حالات الشباك */
+var BRANCH = [
+{ id:'b1', n:'أمينة حسن', tag:'بطاقة رقم قومي', tier:1, said:'البطاقة بتاعتي خلصت الشهر اللي فات، وأنا محتاجة أجددها ضروري عشان الشغل.', opts:[
+  {t:'أهلاً يا مدام، هقولك الورق المطلوب خطوة خطوة وأحجزلك ميعاد التصوير', s:9, m:6, c:10, r:'كده مطمنة، شكراً يا ابني.'},
+  {t:'السيستم واقع النهاردة، ارجعي بكرة', s:-10, m:-6, c:-6, r:'بكرة؟ أنا مش فاضية أضيع يوم!'},
+  {t:'هاتي اللي معاكي وأنا هخلصها في دقيقتين بسرعة', s:2, m:-8, c:0, r:'سرعة؟ إنت مش بتبص على الورق أصلاً.'},
+  {t:'روحي الشباك اللي جانبنا، هما بيعملوا ده', s:-6, m:-4, c:0, r:'الشباك اللي جانبكم بيقولوا روحوا لكم.'}
+]},
+{ id:'b2', n:'شاب — توكيل', tag:'توكيل', tier:1, said:'أنا جايب توكيل من والدي عشان أسحب فلوسه من البنك. هو تعبان ومش قادر ييجي.', opts:[
+  {t:'لازم أتأكد من التوكيل الرسمي ورقم قومي الطرفين، وبعدها نمشيها صح', s:9, m:8, c:8, r:'أهو ده الكلام، أنا معايا كل حاجة.'},
+  {t:'تمام، سيبه عليّا وأنا هخلصها', s:4, m:-10, c:0, r:'خلاص؟ من غير ما تبص على الورق؟'},
+  {t:'محتاج شهادة ميلاد بس وكفاية', s:-4, m:-7, c:0, r:'شهادة ميلاد؟ ده مش اللي مطلوب.'},
+  {t:'مفيش توكيل بيتنفذ هنا، خالص', s:-8, m:-3, c:0, r:'يعني أرجّع والدي وهو تعبان؟'}
+]},
+{ id:'b3', n:'سيدة — إمضاء', tag:'توكيل / إمضاء', tier:2, said:'أنا هوقّع بدل جوزي، هو مسافر. بص، هو بيوقّع كده بالظبط، أنا متعوّدة.', opts:[
+  {t:'معلش يا مدام، مينفعش توقيعي بدل حد. لو معاكي توكيل رسمي نمشيها فوراً', s:7, m:9, c:4, r:'طيب… أنا هجيب توكيل.'},
+  {t:'ماشي، وقّعي هنا وسيبك من الكلام', s:6, m:-12, c:0, r:'أيوه كده، إنت شاب فاهم.'},
+  {t:'هخليك توقّعي بس مش هسجل حاجة', s:3, m:-8, c:0, r:'يعني الورقة هتمشي من غير اسم؟'},
+  {t:'أنا هبلغ المشرف على المحاولة دي', s:-3, m:6, c:0, r:'محاولة؟! أنا مش حرامي.'}
+]},
+{ id:'b4', n:'عم سيد — زميل', tag:'موقف زمالة', tier:2, said:'يا ابني مرّر المعاملة دي بسرعة وانا هظبطك، صاحبها من طرفي. محدش هيسأل.', opts:[
+  {t:'معلش يا عم سيد، مش هينفع. ولو حاولت تاني هضطر أقول للمدير', s:8, m:9, c:0, r:'طب خلاص يا ابني، متزعلش… بس متقولش لحد.'},
+  {t:'تمام يا عم سيد، سيبه عليّا', s:5, m:-14, c:20, r:'أهو ده الشغل! هتشوف حاجة حلوة.'},
+  {t:'هعديها المرة دي بس مش هتتكرر', s:2, m:-9, c:10, r:'مرة واحدة كفاية… دلوقتي.'},
+  {t:'هسجّل المعاملة باسمك أنا؟ لأ خلاص', s:-2, m:4, c:0, r:'إنت بتهددني يا ابن الأصول؟'}
+]},
+{ id:'b5', n:'راجل مستعجل', tag:'تحويل فلوس', tier:2, said:'أنا عايز أحوّل ٣٥ ألف جنيه حالاً لرقم غريب، حد كلمني وقالي ابني في مشكلة.', opts:[
+  {t:'قبل أي تحويل، خليني أسألك كام سؤال. النصب بالطريقة دي كتير اليومين دول', s:9, m:8, c:6, r:'طيب اسأل… أنا مش مركز أصلاً.'},
+  {t:'حوّلت على طول يا فندم، خلصت', s:4, m:-10, c:0, r:'شكراً… أنا مش عارف أعمل إيه.'},
+  {t:'مش هحوّل حاجة، امشي', s:-9, m:-4, c:0, r:'إنت بتهزر؟ ده ابني!'},
+  {t:'هتصل بالشرطة دلوقتي حالاً', s:2, m:3, c:0, r:'شرطة؟ أنا محتاج فلوس مش محضر.'}
+]},
+{ id:'b6', n:'الحاج عبده', tag:'ورق وأوراق', tier:1, said:'أنا مش شايف كويس، والورقة دي أنا مش فاهم فيها حاجة. تقدر تقرالي إيه المكتوب؟', opts:[
+  {t:'حاضر يا حاج، هقراها بالراحة وأشرحلك كل بند قبل ما توقّع', s:9, m:7, c:6, r:'ربنا يكرمك، أنا كنت خايف أوقّع على حاجة غلط.'},
+  {t:'اقراها في البيت يا حاج، مش وقتي', s:-11, m:-7, c:-6, r:'أنا مش شايف يا ابني، قلتلك.'},
+  {t:'خليني أنادي حد من أهلك يقراها لك', s:6, m:5, c:2, r:'مفيش حد معايا… أنا لوحدي.'},
+  {t:'أنا هملّيها لك وأمضي، شكلها تمام', s:-6, m:-9, c:0, r:'تمضي إنت؟ ده اسمي أنا!'}
+]},
+{ id:'b7', n:'شاب — إثبات', tag:'بطاقة منتهية', tier:2, said:'بطاقتي منتهية، بس أنا هو أنا. شوف وشي، مفيش حد شبهي غيري.', opts:[
+  {t:'شكلك تمام، بس النظام محتاج إثبات ساري. هقبل جواز سفر أو رخصة', s:8, m:8, c:4, r:'معايا الرخصة، أهي.'},
+  {t:'خلاص يا عم، شكلك محترم، خلصتها', s:5, m:-11, c:0, r:'تسلم يا كبير.'},
+  {t:'مفيش حاجة تتعمل، امشي', s:-10, m:-4, c:0, r:'مفيش حاجة؟ ده أنا محتاج الخدمة دي!'},
+  {t:'هتعملي حاجة على الجانب ونخلص', s:-2, m:-14, c:30, r:'حاجة على الجانب؟ ده أنت خطر.'}
+]},
+{ id:'b8', n:'سيدة — صورة توكيل', tag:'توكيل', tier:3, said:'التوكيل الأصلي مش معايا، بس عندي صورة على الموبايل، ولونها واضح جداً.', opts:[
+  {t:'الصورة مش كفاية يا مدام، بس أقدر أحجزلك ميعاد تجيبي فيه الأصل بكرة', s:7, m:8, c:4, r:'طيب، أنا هجيب الأصل.'},
+  {t:'الصورة واضحة، نمشيها', s:6, m:-12, c:0, r:'أهو ده الكلام.'},
+  {t:'مستحيل تتعمل، ولو جبتي الأصل مش هتتعمل', s:-9, m:-3, c:0, r:'ليه؟ إنت بتعاندني؟'},
+  {t:'الأصل لازم، وأنا مش مسؤول عن حجز مواعيد', s:-2, m:2, c:0, r:'طيب… وأنا أعمل إيه؟'}
+]},
+{ id:'b9', n:'الحاج رمضان', tag:'قرض صغير', tier:2, said:'أنا عايز قرض صغير للزرع، بس أنا مش فاهم حاجة في الورق والشروط دي.', opts:[
+  {t:'هشرحلك القسط والفوايد والمدة قبل أي توقيع، واسألني زي ما تحب', s:9, m:7, c:6, r:'كده أنا فاهم. ربنا يبارك.'},
+  {t:'وقّع هنا وخلصنا، كل حاجة في الورقة', s:2, m:-9, c:0, r:'أنا مش قاري حاجة… خلاص.'},
+  {t:'القروض مش هنا، اسأل في بنك تاني', s:-7, m:-3, c:0, r:'إنت بتحوّلني على طول.'},
+  {t:'هعملك قرض أكبر من اللي طلبته، فيه فايدة أحسن', s:-5, m:-7, c:15, r:'أنا مش طالب ده، أنا عايز حاجة صغيرة.'}
+]},
+{ id:'b10', n:'راجل بدلة', tag:'كشف حساب', tier:3, said:'أنا محاسب في شركة، وعايز كشف حساب شركة تانية. اعملها وأنا هعرف أظبطك.', opts:[
+  {t:'مينفعش أطلع بيانات شركة تانية. لو معاك توكيل رسمي من الشركة دي، أنا تحت أمرك', s:6, m:10, c:0, r:'ماشي… خلاص.'},
+  {t:'هطلعه بس ماتقولش لحد', s:3, m:-14, c:25, r:'بينّا بينّا… تمام.'},
+  {t:'أنا هبلغ الأمن حالاً', s:-6, m:5, c:0, r:'أمن؟ خلاص يا عم، بهزر.'},
+  {t:'مش من اختصاصي، اسأل حد تاني', s:-4, m:0, c:0, r:'كل حد بيحوّلني.'}
+]},
+{ id:'b11', n:'طالب', tag:'شهادة', tier:1, said:'أنا محتاج شهادة ميلاد مميكنة للمنحة، ومفيش معايا غير صورة قديمة من ٢٠١٩.', opts:[
+  {t:'هنطلب لك نسخة جديدة من السجل، وده بياخد ٣ أيام وأقولك خطواتك بالظبط', s:8, m:6, c:6, r:'تمام، هعمل كده.'},
+  {t:'الصورة القديمة كفاية، خلصتها', s:3, m:-8, c:0, r:'بجد؟ ده كويس!'},
+  {t:'مفيش حاجة تتعمل، الشهادات بتيجي من مكان تاني', s:-9, m:-5, c:0, r:'يعني أضيع المنحة؟'},
+  {t:'هبعتلك الشهادة على الواتس، متقلقش', s:-5, m:-9, c:0, r:'على الواتس؟ ده بياخد نسخة رسمية؟'}
+]},
+{ id:'b12', n:'راجل غضبان', tag:'شكوى شباك', tier:3, said:'أنا واقف من ساعة وربع في الطابور، وكل مرة حد يقولي الورق ناقص. ده مش شغل.', opts:[
+  {t:'أنا آسف على الانتظار يا فندم، خليني أشوف الورق بنفسي وأقولك الناقص بالظبط', s:9, m:8, c:6, r:'لو كده يبقى أنا آسف على الصوت.'},
+  {t:'كل الناس واقفة، مفيش حد مميز', s:-12, m:-8, c:-6, r:'أنا مش مميز؟ طب بص على وشي كويس.'},
+  {t:'مش مشكلتي إن الطابور طويل', s:-10, m:-9, c:-4, r:'مشكلتك إنك هنا.'},
+  {t:'هكلم المدير يجي يكلمك', s:0, m:-3, c:0, r:'جيب المدير، أنا مش خايف.'}
+]}
+];
+
+/* التليفون الداخلي: شات، بنك، تقويم، ألبوم */
+var PHONE = {
+  chat: function (s) {
+    var good = s.sat >= 75, bad = s.sat < 50;
+    var msgs = [];
+    msgs.push({ who: 'هشام (زميل)', side: 'other', t: 'يا آدم، إنت نمت امبارح ولا إيه؟ الشيفت النهاردة طويل.', time: '٩:٠٢' });
+    msgs.push({ who: 'أنا', side: 'me', t: good ? 'الحمد لله، اليوم ماشي تمام.' : bad ? 'تعبان… النهاردة يوم صعب.' : 'ماشي حالها يا هشام.', time: '٩:٠٥' });
+    if (s.day >= 2) msgs.push({ who: 'نيرة (زميلة)', side: 'other', t: 'سمعت إن في شكاوى على القسم. خد بالك من المدير النهاردة.', time: '٩:١٤' });
+    if (s.day >= 3) msgs.push({ who: 'أ. سامح (المدير)', side: 'other', t: good ? 'آدم، شغلك واضح في التقرير. كمّل.' : 'آدم، عايز أشوف تحسن في التقييم بكرة.', time: '٩:٢٠' });
+    if (s.day >= 4) msgs.push({ who: 'هشام (زميل)', side: 'other', t: 'فيه اجتماع الساعة ٤، متتأخرش عشان سامح بيعصب.', time: '٩:٢٦' });
+    msgs.push({ who: 'أنا', side: 'me', t: 'تمام، هخلص الشيفت وأجهز التقرير.', time: '٩:٣٠' });
+    return msgs;
+  },
+  bank: function (s) {
+    var rent = 2500, food = 60 * s.day, transport = 20 * s.day, net = 3800, phone = 250;
+    return [
+      { label: 'المرتب الأساسي (٣٨٠٠ ج)', v: '+' + net, cls: 'pos' },
+      { label: 'اللي كسبته من الشغل', v: '+' + s.money, cls: 'pos' },
+      { label: 'إيجار الشقة (الشهر)', v: '−' + rent, cls: 'neg' },
+      { label: 'أكل ومواصلات (' + s.day + ' أيام)', v: '−' + (food + transport), cls: 'neg' },
+      { label: 'رصيد التليفون', v: '−' + phone, cls: 'neg' },
+      { label: 'المتبقي في الحساب', v: (net + s.money - rent - food - transport - phone) + '', cls: 'pos' }
+    ];
+  },
+  shop: [
+    { id: 'coffee', n: 'قهوة تركي', p: 25, d: 'تركيز أعلى: +٣ رضا في المكالمة الجاية' },
+    { id: 'headset', n: 'سماعة أحسن', p: 180, d: 'دوشة أقل: +٣ تقييم مدير في المكالمة الجاية' },
+    { id: 'snack', n: 'ساندوتش فول', p: 15, d: 'طاقة: +١ في الرضا والمدير' }
+  ],
+  cal: [
+    { d: 1, items: ['٩:٠٠ — تدريب الموظفين الجدد', '٤:٠٠ — تسليم تقرير اليوم'] },
+    { d: 2, items: ['١١:٠٠ — مراجعة جودة المكالمات', '٤:٠٠ — اجتماع فريق خدمة العملاء'] },
+    { d: 3, items: ['١٠:٣٠ — تدقيق على شكاوى الأسبوع', '٥:٠٠ — وردية مسائية اختيارية'] },
+    { d: 4, items: ['١٢:٠٠ — مقابلة ترقية (لو تقييمك عالي)', '٤:٠٠ — اجتماع مع أ. سامح'] },
+    { d: 5, items: ['٩:٣٠ — تقييم الأسبوع', '٣:٠٠ — إعلان نتيجة الترقية'] }
+  ],
+  album: function (s) {
+    var a = [{ i: '☎', b: 'أول مكالمة', t: 'كابينة ٣ — أول عميل رديت عليه' }];
+    if (s.day >= 2) a.push({ i: '📄', b: 'أول توكيل', t: 'شباك الفرع — ورق وتوقيعات' });
+    if (s.sat >= 70) a.push({ i: '🏅', b: 'تقييم حلو', t: 'رضا العملاء فوق ٧٠' });
+    if (s.day >= 4) a.push({ i: '👔', b: 'قبل المقابلة', t: 'أ. سامح قال لي «جهز نفسك»' });
+    a.push({ i: '🌙', b: 'آخر الشيفت', t: 'الأنوار بتطفي والكراسي بتترتب' });
+    return a;
+  }
+};
+
+/* دفعة محتوى إضافية — كول سنتر */
+CUSTOMERS.push(
+{ id:'c23', n:'منى الشاذلي', tag:'موبايل', tier:1, said:'حسابي اتقفل، ووصلتني رسالة إن حد حاول يدخل عليه من رقم غريب. أنا خايفة.', opts:[
+  {t:'هديكي خطوات تأمين الحساب دلوقتي وأقفل أي دخول غريب', s:9, m:6, c:8, r:'كده أنا هادية، شكراً.'},
+  {t:'ده عادي، ناس كتير بتاخد الرسالة دي', s:-9, m:-5, c:-4, r:'عادي؟ أنا فلوسي جوه!'},
+  {t:'مش هقدر أساعدك، كلمي قسم الأمن', s:-7, m:-4, c:-3, r:'تحويل تاني؟'},
+  {t:'أنا هعمل لك حساب جديد بدل ده، أسهل', s:2, m:-6, c:0, r:'حساب جديد؟ وأرقامي وسجلّي؟'}
+]},
+{ id:'c24', n:'مصطفى كامل', tag:'خط أرضي', tier:1, said:'الفاتورة بتيجي باسم واحد تاني، وأنا مش عارفه. ده اسم جاري اللي مات من ٣ سنين.', opts:[
+  {t:'هصلّح بيانات الحساب وأحوّل الفاتورة باسمك الصح من النهاردة', s:9, m:7, c:10, r:'أخيراً، بقالي سنة بقول كده.'},
+  {t:'الاسم على النظام صح يا فندم، مش مشكلتنا', s:-10, m:-5, c:-4, r:'صح؟ الراجل متوفي!'},
+  {t:'هبعتلك فني يبص على العداد', s:0, m:-6, c:0, r:'فني ليه؟ ده اسم على ورق!'},
+  {t:'ابعت شكوى مكتوبة للفرع', s:-4, m:2, c:0, r:'شكوى مكتوبة عشان اسم؟'}
+]},
+{ id:'c25', n:'أم هدى', tag:'خط أرضي', tier:2, said:'أنا عايزة ألغي خدمة الكولر تيون، أنا بقالي سنتين بدفع عليها ومش بستخدمها.', opts:[
+  {t:'حاضر يا مدام، هشوف الاشتراك وألغيه وأقولك هيترجعلك مبلغ ولا لأ', s:9, m:7, c:6, r:'كتر خيرك، ده اللي كنت عايزاه.'},
+  {t:'الإلغاء فيه غرامة ١٥٠ جنيه يا مدام', s:-8, m:-4, c:0, r:'غرامة على حاجة مش بستخدمها؟'},
+  {t:'هعملك خصم ٥٠٪ وتفضل الخدمة', s:4, m:-5, c:-30, r:'أنا مش عايزة الخدمة أصلاً!'},
+  {t:'الكولر تيون مش عندنا، ده قسم تاني', s:-9, m:-6, c:-4, r:'إنتو اللي بتبعتوا الفاتورة!'}
+]},
+{ id:'c26', n:'أحمد سليم', tag:'موبايل', tier:2, said:'كل ما تمطر، الخط بيقطع. مش عارف ده صدفة ولا إنتو بتستغلوا الجو.', opts:[
+  {t:'مش صدفة ولا استغلال، ده عيب في الكابل الخارجي. هبعتلك فني يفحصه', s:9, m:7, c:8, r:'تسلم، أنا كنت فاكركم بتهزروا.'},
+  {t:'الجو مش مشكلتنا يا فندم', s:-10, m:-6, c:-5, r:'مش مشكلتكم؟ وأنا أدفع ليه؟'},
+  {t:'جرب تحط الراوتر في مكان جاف', s:3, m:2, c:0, r:'هجرب، بس مش مقتنع.'},
+  {t:'ده طبيعي في الشتا', s:-7, m:-4, c:-3, r:'طبيعي إن النت يقف؟'}
+]},
+{ id:'c27', n:'عم صابر الكوفي', tag:'خط أرضي', tier:2, said:'أنا صاحب كافيه، والنت بيقف كل ما الزباين يزيدوا. خسرت زباين بسببه.', opts:[
+  {t:'أنا هعملك ترقية لباقة الأعمال اللي بتستحمل الضغط، بنفس السعر ٣ شهور', s:9, m:6, c:15, r:'كده تمام، الكافيه بيقف على النت.'},
+  {t:'النت بيقف عند الكل وقت الزحمة', s:-9, m:-5, c:-4, r:'يعني أستحمل الخسارة؟'},
+  {t:'اشترى راوتر أقوى من عندنا', s:4, m:4, c:40, r:'بكام؟ لو هيحل المشكلة.'},
+  {t:'مش من اختصاصي، أنا خدمة عملاء أفراد', s:-6, m:-3, c:-2, r:'وأنا زبون مش فرد؟'}
+]},
+{ id:'c28', n:'د. شريف', tag:'موبايل', tier:2, said:'أنا عندي عيادة، ومحتاج نت ثابت للفايلات الطبية. أي انقطاع بيوقف الشغل.', opts:[
+  {t:'هظبطلك خط أعمال بضمان وقت تشغيل وأرقام دعم مباشرة', s:9, m:7, c:20, r:'ده اللي محتاجه بالظبط.'},
+  {t:'الخط العادي كفاية يا دكتور', s:-8, m:-5, c:0, r:'كفاية؟ امبارح وقف ساعتين.'},
+  {t:'هبعتلك فني يشوف الخط الأول', s:5, m:4, c:4, r:'ماشي، بس محتاج حل مش زيارة.'},
+  {t:'العيادات مش أولوية عندنا', s:-12, m:-9, c:-6, r:'مش أولوية؟ ده مرضى!'}
+]},
+{ id:'c29', n:'م. هاني', tag:'واتساب', tier:1, said:'محتاج فاتورة ضريبية للشركة، الفاتورة العادية مش بتنفع في المحاسبة.', opts:[
+  {t:'هبعتلك الفاتورة الضريبية على الإيميل وبتفاصيل الرقم الضريبي', s:9, m:7, c:8, r:'تمام، وصلت.'},
+  {t:'الفاتورة الضريبية بتيجي من الفرع بس', s:-3, m:-2, c:0, r:'الفرع؟ أنا في مدينة تانية.'},
+  {t:'مفيش فاتورة ضريبية للخطوط الفردية', s:-9, m:-6, c:-4, r:'ده كلام مش صحيح.'},
+  {t:'هعملك خصم بدل الفاتورة', s:-4, m:-5, c:-20, r:'أنا عايز فاتورة مش خصم.'}
+]},
+{ id:'c30', n:'سماح', tag:'موبايل', tier:2, said:'أنا نقلت شقة جديدة في نفس المنطقة، عايزة أنقل الخط والعنوان يتغير في الفاتورة.', opts:[
+  {t:'هنقل الخدمة ونحدّث العنوان، وبعتلك تأكيد بالتفاصيل والميعاد', s:9, m:7, c:8, r:'شكراً، كده أنا مرتاحة.'},
+  {t:'النقل بيتكلف ٢٠٠ جنيه وبياخد شهر', s:0, m:-4, c:0, r:'شهر؟ أنا قافلة النت القديم!'},
+  {t:'انقلي بنفسك من التطبيق', s:-6, m:-4, c:0, r:'جربت، بيقولي كلمنا.'},
+  {t:'هعملك خط جديد بدل النقل', s:3, m:2, c:25, r:'خط جديد؟ وأنا أدفع تاني؟'}
+]},
+{ id:'c31', n:'كريم مسافر', tag:'موبايل', tier:1, said:'أنا مسافر تركيا بكرة، عايز أعرف التجوال هيشتغل ولا هقعد من غير نت.', opts:[
+  {t:'هفعّلك باقة تجوال وأقولك السعر والاستخدام بالظبط قبل السفر', s:9, m:6, c:12, r:'تمام، أنا مرتاح كده.'},
+  {t:'التجوال بيتفعل لوحده لما توصل', s:2, m:0, c:0, r:'لوحده؟ ولو ما اشتغلش؟'},
+  {t:'التجوال مش متاح في تركيا', s:-8, m:-5, c:-4, r:'مش متاح؟ ده بلد سياحي!'},
+  {t:'هتشتري شريحة من هناك، أرخص', s:3, m:1, c:0, r:'طيب، بس ده مش شغلكم.'}
+]},
+{ id:'c32', n:'حاتم', tag:'خط أرضي', tier:3, said:'الواي فاي بتاعكم واصل عند جيراني، وأنا مشتركش. عايز أعرف ليه؟', opts:[
+  {t:'هبص على إعدادات الشبكة وأقفل الوصول، ولو الجهاز قديم هنستبدله', s:9, m:7, c:10, r:'كده تمام، شكراً.'},
+  {t:'ده طبيعي، الإشارة بتوصل لأبعد من الشقة', s:-8, m:-5, c:-3, r:'طبيعي إنهم يستخدموه ببلاش؟'},
+  {t:'قولهم يقفلوه من عندهم', s:2, m:-2, c:0, r:'أنا مش مسؤول عن جيراني.'},
+  {t:'ده مش مشكلة أمنية، متقلقش', s:-6, m:-4, c:-2, r:'وأنا اللي بدفع!'}
+]}
+);
+
+/* دفعة محتوى إضافية — الفرع */
+BRANCH.push(
+{ id:'b13', n:'أم مجدي', tag:'جواز سفر', tier:1, said:'أنا عايزة أجدد جواز السفر هنا. مش ده الشباك بتاعه؟', opts:[
+  {t:'مش هنا يا مدام، بس هديكي العنوان والمستندات المطلوبة بالظبط', s:9, m:8, c:4, r:'ربنا يكرمك، أنا مش عارفة حاجة.'},
+  {t:'مش هنا، اسألي هناك', s:-8, m:-4, c:-3, r:'هناك فين؟'},
+  {t:'هنعملك هنا بس الميعاد بعد شهرين', s:-6, m:-7, c:0, r:'شهرين؟ أنا مسافرة الشهر ده!'},
+  {t:'هبعتك لزميلي وهو هيفهمك', s:4, m:3, c:0, r:'طيب، شكراً.'}
+]},
+{ id:'b14', n:'شاب — كارت', tag:'دفع بكارت', tier:3, said:'ادفع بالكارت ده، هو بتاع صاحبي، وأنا مش عايز اسمي في أي ورق.', opts:[
+  {t:'لازم الكارت يكون باسم اللي بيدفع، ومش هقبل من غير إثبات', s:5, m:10, c:0, r:'طيب خلاص… مش مشكلة.'},
+  {t:'ماشي، ادفع وخلاص', s:4, m:-14, c:0, r:'أهو ده الكلام.'},
+  {t:'هسجّل العملية باسمي أنا', s:-4, m:-12, c:0, r:'باسمك؟ ده أحسن كده.'},
+  {t:'هبلغ الأمن حالاً', s:-8, m:6, c:0, r:'أمن؟ أنا لسه بقولك حاجة!'}
+]},
+{ id:'b15', n:'وليد', tag:'فتح حساب', tier:2, said:'أنا عايز أفتح حساب لوالدتي. هي مسنة وفي البيت، مش قادرة تيجي.', opts:[
+  {t:'ممكن بتوكيل رسمي منها، وهقولك خطوات التوكيل بالظبط', s:9, m:8, c:6, r:'تمام، هجيبه.'},
+  {t:'لازم تيجي بنفسها، مفيش استثناء', s:-6, m:0, c:0, r:'هي مش قادرة تقف على رجليها!'},
+  {t:'هفتحه باسمك انت وخلاص', s:-4, m:-10, c:0, r:'باسمي؟ ده مش صح.'},
+  {t:'هبعت موظف للبيت، الخدمة دي متاحة', s:6, m:5, c:4, r:'بجد؟ ده هيسهل علينا كتير.'}
+]},
+{ id:'b16', n:'محمود', tag:'إيصال دفع', tier:1, said:'أنا دفعت القسط الشهر ده مرتين بالغلط، وعايز إيصال وإرجاع للمبلغ الزيادة.', opts:[
+  {t:'هشوف سجل الدفع وأرجعلك المبلغ الزيادة على نفس الكارت', s:9, m:7, c:8, r:'كده تمام، شكراً.'},
+  {t:'الإرجاع بياخد ٣٠ يوم عمل', s:3, m:2, c:0, r:'٣٠ يوم؟ ده مبلغ كبير.'},
+  {t:'النظام مش شايف غير دفعة واحدة', s:-8, m:-5, c:-4, r:'أنا معايا إيصالين!'},
+  {t:'هعملك رصيد في الخدمة بدل الإرجاع', s:4, m:-3, c:-10, r:'أنا عايز فلوسي مش رصيد.'}
+]}
+);
+
+/* دفعة ٢ — كول سنتر */
+CUSTOMERS.push(
+{ id:'c33', n:'راندا', tag:'موبايل', tier:1, said:'الخط بتاعي اتسرق مع الموبايل. عايزة أوقفه حالاً عشان محدش يستخدمه.', opts:[
+  {t:'هوقفه دلوقتي فوراً وأطلّعلك خط بديل بنفس الرقم في ٢٤ ساعة', s:9, m:8, c:10, r:'الحمد لله، كده أنا مطمنة.'},
+  {t:'لازم تروحي الفرع ببطاقتك', s:-8, m:-4, c:-4, r:'الفرع؟ والخط شغال في إيد الحرامي!'},
+  {t:'هوقفه بكرة الصبح', s:-10, m:-6, c:-5, r:'بكرة؟!'},
+  {t:'مفيش حاجة تتعمل، الخط بيتوقف لوحده', s:-12, m:-9, c:-6, r:'بيتوقف لوحده؟ ده رقمي!'}
+]},
+{ id:'c34', n:'أستاذ جابر', tag:'خط أرضي', tier:2, said:'أنا بستلم رسايل إعلانات كل يوم ٣ مرات. أنا مش طالبها وبتزعجني.', opts:[
+  {t:'هوقف الرسايل التسويقية على رقمك نهائي من النهاردة', s:9, m:6, c:4, r:'كتر خيرك، دي كانت بتزعجني.'},
+  {t:'دي رسايل من الشركة ومش بنوقفها', s:-9, m:-5, c:-3, r:'يعني أنا مش صاحب الرقم؟'},
+  {t:'هحطك في قائمة عدم الإزعاج، بياخد أسبوع', s:6, m:4, c:2, r:'أسبوع كمان؟ طيب.'},
+  {t:'امسح الرسالة وخلاص', s:-6, m:-3, c:0, r:'أمسحها كل يوم يعني؟'}
+]},
+{ id:'c35', n:'إيمان', tag:'واتساب', tier:2, said:'أنا عايزة أحط رقابة أبوية على موبايل بنتي، ومش عارفة أعملها إزاي.', opts:[
+  {t:'هعملك إعداد الرقابة خطوة خطوة على التطبيق، وتقدري تحددي المواعيد', s:9, m:7, c:6, r:'شكراً، ده كان محتاجه.'},
+  {t:'الرقابة الأبوية مش من خدماتنا', s:-8, m:-5, c:-4, r:'طب إنتو بتعملوا إيه؟'},
+  {t:'هبعتلك رابط تحمّل تطبيق تاني', s:2, m:1, c:0, r:'تطبيق تاني؟ مش مضمون.'},
+  {t:'اقفلي النت خلاص بالليل', s:4, m:2, c:0, r:'ده حل بس قاسي شوية.'}
+]},
+{ id:'c36', n:'شادي', tag:'موبايل', tier:1, said:'الكارت بتاعي باظ، عايز بدل فاقد بنفس الرقم ومن غير ما أفقد الواتساب.', opts:[
+  {t:'هطلّعلك بدل فاقد وتحافظ على نفس الرقم، والواتساب هيتفعل تاني بعد ساعة', s:9, m:7, c:8, r:'تمام، ده اللي كنت خايف منه.'},
+  {t:'البدل بياخد أسبوع والرقم بيتغير', s:-9, m:-5, c:-5, r:'الرقم بيتغير؟ ده كله مربوط بيه!'},
+  {t:'روح لأي محل واشتري كارت جديد', s:-7, m:-4, c:-3, r:'كارت جديد يعني رقم جديد.'},
+  {t:'هبعتلك واحد بالبريد', s:2, m:0, c:0, r:'بالبريد؟ امتى؟'}
+]},
+{ id:'c37', n:'عم مجدي', tag:'خط أرضي', tier:3, said:'أنا مشترك في باقة فيها تليفزيون، وأنا مش عندي تليفزيون أصلاً. ليه بيدفع؟', opts:[
+  {t:'هشيل الجزء ده من الباقة وأحوّلك لباقة أرخص بنفس السرعة', s:9, m:7, c:8, r:'كده كلام عاقل.'},
+  {t:'الباقة كلها واحدة يا حاج، مفيش تفصيل', s:-9, m:-5, c:-4, r:'واحدة؟ طب ليه مكتوب تليفزيون؟'},
+  {t:'هبعتلك رسيفر مجاناً', s:4, m:2, c:-40, r:'رسيفر؟ أنا قلت مش عندي تليفزيون!'},
+  {t:'ده عرض قديم، مفيش تغيير', s:-7, m:-4, c:-3, r:'قديم وأنا بدفع ليه؟'}
+]},
+{ id:'c38', n:'هند', tag:'موبايل', tier:2, said:'فاتورة الشهر ده ١٤٠٠ جنيه وأنا مسافرة برة أسبوع. ده كله تجوال؟', opts:[
+  {t:'هفصّللك الاستخدام بند بند، ولو فيه خطأ هنرجّعه، وهقولك إزاي تتجنبي ده تاني', s:9, m:8, c:10, r:'أيوه كده، أنا عايزة أفهم.'},
+  {t:'التجوال غالي، ده معروف', s:-10, m:-6, c:-4, r:'معروف؟ ١٤٠٠ جنيه!'},
+  {t:'هعملك خصم ٢٠٪ وخلاص', s:4, m:-4, c:-60, r:'خصم من غير ما تفهمني؟'},
+  {t:'مفيش استرجاع للاستخدام الدولي', s:-8, m:-5, c:-4, r:'استخدام إيه؟ أنا كنت بستخدم واتساب بس.'}
+]},
+{ id:'c39', n:'م. عمرو', tag:'واتساب', tier:2, said:'أنا عندي شركة صغيرة بـ١٥ خط. محتاج حساب موحّد وفاتورة واحدة ومدير حساب.', opts:[
+  {t:'هحوّلك لقسم الأعمال بملف كامل، وهما هيبعتوا عرض بأسعار الحساب الموحّد', s:8, m:7, c:6, r:'تمام، بس عايز حد يتابع معايا.'},
+  {t:'الأفراد بس هنا', s:-8, m:-5, c:-4, r:'طب إحنا ١٥ خط!'},
+  {t:'هعملهم باسمك الشخصي، مش فارقة', s:0, m:-7, c:0, r:'مش فارقة؟ ده حساب شركة.'},
+  {t:'هبعتلك عرضي أنا شخصياً وأنا هتابع', s:7, m:5, c:4, r:'لو إنت هتابع، أنا موافق.'}
+]},
+{ id:'c40', n:'سلمى', tag:'خط أرضي', tier:1, said:'النت في الشقة الجديدة بيقطع في أوضة النوم بس. باقي الشقة تمام.', opts:[
+  {t:'محتاجة مقوي إشارة أو راوتر ميش، وهقولك أرخص حل يناسب شقتك', s:9, m:6, c:10, r:'شكراً، ده كان الحل.'},
+  {t:'الإشارة بتبعد، مفيش حل', s:-9, m:-6, c:-4, r:'مفيش حل؟!'},
+  {t:'حرّكي الراوتر لأوضة تانية', s:5, m:3, c:0, r:'هجرب، بس السلك قصير.'},
+  {t:'هبعتلك فني بفلوس', s:3, m:2, c:20, r:'بفلوس؟ مش ده شغلكم؟'}
+]},
+{ id:'c41', n:'أبو أحمد', tag:'خط أرضي', tier:3, said:'النت واقف من ٣ أيام، وأنا شغال من البيت. عايز أعرف هتعوضوني إزاي.', opts:[
+  {t:'حقك عليّا، هخصم أيام الانقطاع من الفاتورة وأبعتلك فني النهاردة', s:10, m:8, c:6, r:'كده أنا راضي، بس لو اتأخر تاني مش هرضى.'},
+  {t:'التعويض بيتعمل بعد ما الفني ييجي', s:2, m:0, c:0, r:'يعني ٣ أيام وأستنى كمان.'},
+  {t:'مفيش تعويض عن الانقطاع', s:-12, m:-8, c:-6, r:'مفيش؟ طب أنا هروح جهاز حماية المستهلك.'},
+  {t:'هعملك شهر ببلاش وخلاص', s:6, m:-5, c:-120, r:'شهر؟ ماشي… بس مش ده المهم.'}
+]},
+{ id:'c42', n:'نهى', tag:'موبايل', tier:2, said:'أنا عايزة ألغي الباقة وأرجع للقديمة. الجديدة أغلى ومفيش فرق في السرعة.', opts:[
+  {t:'هقارنلك الاستخدام الفعلي وأقولك أنهي باقة أوفر ليكي، ولو القديمة أحسن هرجّعك', s:9, m:7, c:4, r:'كده أنا هثق في كلامك.'},
+  {t:'مفيش رجوع للباقة القديمة', s:-8, m:-5, c:-4, r:'ليه؟ أنا مش حر.'},
+  {t:'الفرق في السرعة بس مش ملحوظ', s:-6, m:-3, c:0, r:'يعني بدفع زيادة على حاجة مش ملحوظة؟'},
+  {t:'هعملك خصم ٣ شهور وتفضل على الجديدة', s:5, m:-3, c:-45, r:'طيب… بس أنا مش مقتنعة.'}
+]}
+);
+
+/* دفعة ٢ — الفرع */
+BRANCH.push(
+{ id:'b17', n:'ست نادية', tag:'توكيل إداري', tier:2, said:'أنا عايزة أعمل توكيل لابني عشان يقدر يخلص ورق البيت. هو مسافر ومش هيرجع.', opts:[
+  {t:'التوكيل بيتعمل من مكتب توثيق، وهقولك المستندات وترتيبها بالظبط', s:9, m:8, c:4, r:'تمام، ربنا يكرمك.'},
+  {t:'التوكيل بيتم من غير حضور الطرف التاني', s:-6, m:-8, c:0, r:'من غير حضوره؟ ده صحيح؟'},
+  {t:'هعملك توكيل بسيط على ورق الشباك ده', s:2, m:-12, c:0, r:'ورق الشباك؟ ده مش رسمي!'},
+  {t:'مش هنا، أنا مش عارف حاجة عن التوكيلات', s:-9, m:-4, c:-3, r:'إنت في شباك الخدمات!'}
+]},
+{ id:'b18', n:'شاب — توقيع', tag:'مستندات', tier:3, said:'أنا جبت الورق كله موقّع من صاحبه، بس هو مشي برة البلد ومش هيرجع. تمام كده؟', opts:[
+  {t:'لازم إمضاء أمام الموظف أو توكيل رسمي، مش هقدر أمشيها بالورق ده', s:5, m:9, c:0, r:'طيب، فهمت.'},
+  {t:'تمام، الورق موقّع خلاص', s:4, m:-13, c:0, r:'أهو ده الكلام.'},
+  {t:'هسأل المدير وأرد عليك بكرة', s:2, m:2, c:0, r:'بكرة؟ أنا محتاج النهاردة.'},
+  {t:'هعملك استثناء المرة دي بس', s:3, m:-9, c:0, r:'تسلم، إنت ابن حلال.'}
+]},
+{ id:'b19', n:'عم صلاح', tag:'شكوى موظف', tier:2, said:'الموظف اللي قبلك كان بيزعّق عليّا. أنا عجوز بس مش غلطان.', opts:[
+  {t:'أنا آسف جداً على اللي حصل، وهبلغ المشرف، وتحت أمرك دلوقتي', s:9, m:8, c:6, r:'كده أنا مطمن، شكراً يا ابني.'},
+  {t:'مش أنا اللي كنت هنا', s:-9, m:-5, c:-4, r:'يعني أمشي وأرجع تاني؟'},
+  {t:'أنا هتكلم معاه بعدين', s:0, m:-3, c:0, r:'بعدين؟ أنا زعلان دلوقتي.'},
+  {t:'هو كان بيعمل شغله، مفيش مشكلة', s:-11, m:-8, c:-5, r:'شغله إنه يزعّق؟'}
+]},
+{ id:'b20', n:'سيدة — مبلغ كبير', tag:'سحب وإيداع', tier:3, said:'أنا عايزة أسحب ١٥٠ ألف من الحساب حالاً. مش عايزة أسئلة كتير.', opts:[
+  {t:'المبلغ كبير، فمحتاجة إثبات هوية وأسباب السحب، وده لحمايتك انت', s:7, m:9, c:0, r:'طيب… معايا البطاقة.'},
+  {t:'تمام، هجهزلك المبلغ', s:5, m:-12, c:0, r:'أهو ده الكلام.'},
+  {t:'مفيش سحب بالمبلغ ده من الشباك', s:-8, m:-3, c:0, r:'ليه؟ دي فلوسي!'},
+  {t:'هسحبلك على دفعات صغيرة عشان مفيش ورق', s:-4, m:-10, c:0, r:'على دفعات؟ ده تهريب.'}
+]}
+);
+
+/* دفعة ٣ — كول سنتر (لهجات وأعمار مختلفة) */
+CUSTOMERS.push(
+{ id:'c43', n:'عم رجب', tag:'خط أرضي', tier:1, d:'saidi', said:'يا ابني النت عندنا في البلد ضعيف، وأنا عايز أشغّل الكاميرات بتاعة المحل.', opts:[
+  {t:'هشوف أقصى سرعة متاحة عندك في العنوان وأقولك أنسب باقة للكاميرات', s:9, m:7, c:8, r:'تسلم يا ابني، كده أنا فاهم.'},
+  {t:'النت في البلد ضعيف عند الكل', s:-9, m:-5, c:-4, r:'عند الكل؟ طب أنا أعمل إيه؟'},
+  {t:'الكاميرات مش شغلنا', s:-6, m:-3, c:0, r:'أنا عارف، بس محتاج نت يشيلها.'},
+  {t:'هبعتلك فني بعد أسبوع', s:0, m:-4, c:0, r:'أسبوع؟ المحل هيتسرق.'}
+]},
+{ id:'c44', n:'أمينة إسكندراني', tag:'موبايل', tier:2, d:'alex', said:'يا بيه الفاتورة طلعت فوق ما توقعت، وأنا مش بستخدم غير واتساب وفيس بوك بس.', opts:[
+  {t:'هفصّللك الاستخدام وأشوف لو فيه خدمة مش محتاجاها ونشيلها', s:9, m:7, c:8, r:'أيوه كده، أنا مش فاهمة حاجة.'},
+  {t:'الاستخدام هو الاستخدام يا مدام', s:-9, m:-5, c:-3, r:'يعني أنا اللي غلطانة؟'},
+  {t:'هعملك خصم صغير وخلاص', s:4, m:-3, c:-40, r:'خصم من غير ما تفهمني ليه.'},
+  {t:'الواتساب بياكل باقة لوحده', s:5, m:3, c:2, r:'بجد؟ طب أعمل إيه؟'}
+]},
+{ id:'c45', n:'فلاح من الدلتا', tag:'خط أرضي', tier:1, d:'rural', said:'أنا عايز أركّب النت في الأرض عشان أشوف المية والرشاشات من الموبايل.', opts:[
+  {t:'هقولك المسافة والتغطية عند الأرض وأقرب حل لتوصيل خط هناك', s:9, m:6, c:8, r:'طيب، لو ينفع يبقى تمام.'},
+  {t:'مفيش تغطية في الأراضي', s:-8, m:-5, c:-4, r:'مفيش خالص؟'},
+  {t:'هبعتلك فني يبص، بس هيتكلف', s:6, m:4, c:10, r:'التكلفة مش مشكلة لو شغال.'},
+  {t:'ده مش من شغلنا', s:-7, m:-3, c:0, r:'طب مين شغله؟'}
+]},
+{ id:'c46', n:'أستاذ نبيل', tag:'واتساب', tier:2, said:'أنا مدرس وبدي أونلاين. النت بيفصل في نص الحصة والطلبة بتشتكي.', opts:[
+  {t:'هحسّن استقرار الخط وأشوف الباقة اللي بتستحمل البث، وممكن أرفعلك السرعة بنفس السعر', s:9, m:7, c:8, r:'لو كده يبقى أنا مرتاح.'},
+  {t:'البث بيحتاج نت أحسن، اشتري باقة أعلى', s:3, m:2, c:30, r:'أنا بدفع أصلاً.'},
+  {t:'ده من التطبيق اللي بتستخدمه', s:-8, m:-4, c:-3, r:'من التطبيق؟ كل الطلبة بتشتكي.'},
+  {t:'مفيش حل للبث المباشر', s:-9, m:-5, c:-4, r:'مفيش حل؟ ده شغلي!'}
+]},
+{ id:'c47', n:'سيد الشاب', tag:'موبايل', tier:3, d:'alex', said:'أنا مشترك في باقة ٦٠ جيجا، وبعد أسبوع بيقولي خلصت. أنا مش بلعب ولا بنزّل حاجة.', opts:[
+  {t:'هفتح سجل الاستخدام وأقولك أنهي تطبيق بيسحب، ونقفل التحديث التلقائي', s:9, m:8, c:8, r:'أهو ده الكلام اللي ينفع.'},
+  {t:'الاستخدام مسجل عندنا صح', s:-10, m:-6, c:-4, r:'صح؟ وأنا بستخدم إيه؟'},
+  {t:'هتشتري باقة زيادة أحسن', s:2, m:-4, c:40, r:'أدفع زيادة وأنا مش فاهم؟'},
+  {t:'ممكن حد تاني بيدخل على خطك', s:4, m:3, c:0, r:'مين ده؟ خايفني.'}
+]},
+{ id:'c48', n:'مريم', tag:'موبايل', tier:1, said:'أنا عايزة أعرف الفرق بين الباقات، بس بشرح بسيط من غير كلام كتير.', opts:[
+  {t:'هقارنلك ٣ باقات على حسب استخدامك اليومي في جدول صغير', s:9, m:6, c:6, r:'كده سهل، شكراً.'},
+  {t:'كل الباقات حلوة، اختاري أي واحدة', s:-8, m:-5, c:0, r:'ده مش جواب.'},
+  {t:'اقريها على الموقع وقرري', s:-7, m:-4, c:-3, r:'أنا بكلمك عشان أفهم.'},
+  {t:'خدي الأغلى، هي الأفضل', s:2, m:-5, c:25, r:'الأغلى مش دايماً الأنسب.'}
+]},
+{ id:'c49', n:'عم شعبان', tag:'خط أرضي', tier:3, said:'أنا بقالي ٢٠ سنة معاكم، والنهاردة أول مرة أحس إنكم مش محترميني.', opts:[
+  {t:'٢٠ سنة مش رقم صغير يا عم شعبان، قولي إيه اللي حصل وأنا هظبطه بنفسي', s:10, m:8, c:6, r:'ربنا يكرمك، أنا زعلان بجد.'},
+  {t:'إحنا بنحترم كل العملاء', s:-9, m:-5, c:-4, r:'كلام بس.'},
+  {t:'ممكن يكون سوء تفاهم', s:-4, m:-2, c:0, r:'سوء تفاهم؟!'},
+  {t:'هحولك للمدير', s:2, m:-2, c:0, r:'أيوه، مدير أحسن.'}
+]},
+{ id:'c50', n:'إسلام', tag:'واتساب', tier:2, said:'أنا اشتريت راوتر من عندكم من أسبوع وبيسخن وبيفصل. عايز أرجعه.', opts:[
+  {t:'لو فيه عيب صناعة، الإرجاع أو الاستبدال حقك في أول ١٤ يوم، وأنا هبدأ الإجراء دلوقتي', s:9, m:8, c:6, r:'تمام، كده أنا عارف حقوقي.'},
+  {t:'الراوتر مش بيرجع بعد الفتح', s:-9, m:-6, c:-4, r:'أسبوع واحد بس!'},
+  {t:'هبعتلك فني يبص عليه الأول', s:6, m:5, c:4, r:'ماشي، بس مستعجل.'},
+  {t:'ده بسبب الحرارة في البيت', s:-7, m:-4, c:-3, r:'حرارة؟ ده بيسخن لوحده.'}
+]},
+{ id:'c51', n:'أ. هالة', tag:'خط أرضي', tier:3, said:'أنا مسؤولة في شركة، وعايزة أعرف ليه الفاتورة زادت ٣٠٪ من غير إشعار.', opts:[
+  {t:'هبعتلك تفصيل الزيادة بسببها إيه، ولو مش قانوني هنرجعها فوراً', s:9, m:9, c:8, r:'كده أنا هثق.'},
+  {t:'الأسعار بتزيد، ده السوق', s:-10, m:-7, c:-4, r:'من غير إشعار؟' },
+  {t:'مفيش زيادة، ده استخدام أكتر', s:-8, m:-5, c:-4, r:'أنا شايفة الفاتورة.'},
+  {t:'هحولك للمحاسبة', s:0, m:0, c:0, r:'محاسبة؟ طيب.'}
+]},
+{ id:'c52', n:'طفل تاني', tag:'موبايل', tier:2, said:'أنا عايز أفتح نت لبلاي ستيشن بس ماما قالتلي مش هينفع من غير كلامها.', opts:[
+  {t:'تمام يا بطل، خلي ماما تكلمنا وإحنا هنظبط كل حاجة معاها', s:7, m:8, c:0, r:'ماشي، هقولها.'},
+  {t:'هفتحلك النت دلوقتي ومتقولش لحد', s:-8, m:-12, c:0, r:'بجد؟ تسلم!'},
+  {t:'اقفل السكة، ده رقم شغل', s:-3, m:1, c:0, r:'طيب…'},
+  {t:'مينفعش من غير موافقة ولي الأمر', s:6, m:5, c:0, r:'أنا فاهم، هكلمها.'}
+]},
+{ id:'c53', n:'عماد', tag:'موبايل', tier:1, d:'saidi', said:'أنا عايز أشتري خط جديد وأنا معايا بطاقتي بس، هل ينفع؟', opts:[
+  {t:'ينفع يا فندم، بطاقة الرقم القومي كفاية وهطلّعلك الخط في ٥ دقايق', s:9, m:6, c:8, r:'تسلم، جاي حالاً.'},
+  {t:'لازم جواز سفر أو رخصة', s:-7, m:-4, c:-4, r:'أنا معايا بطاقتي!'},
+  {t:'الخطوط خلصت النهاردة', s:-9, m:-5, c:-4, r:'خلصت؟ كلها؟'},
+  {t:'هتحتاج تدفع ١٠٠ جنيه تأمين زيادة', s:-3, m:-6, c:0, r:'تأمين؟ ليه؟'}
+]},
+{ id:'c54', n:'نهى', tag:'خط أرضي', tier:2, said:'ابني بيلعب أونلاين وبيزعّق، وأنا عايزة أعرف لو النت هو السبب في البطء.', opts:[
+  {t:'هشوف سرعة الخط الحقيقية دلوقتي وأقولك إن كان فيه مشكلة أو الأجهزة بس', s:9, m:7, c:6, r:'كده أنا فاهمة.'},
+  {t:'النت تمام، المشكلة في ابنك', s:-8, m:-4, c:-3, r:'ده مش رد!'},
+  {t:'اللعب بياخد باقة كبيرة، ارفعي الباقة', s:3, m:-3, c:30, r:'أرفع الباقة عشان اللعب؟'},
+  {t:'اقفلي النت عليه', s:2, m:0, c:0, r:'حل مؤقت.'}
+]}
+);
+
+/* دفعة ٤ — كول سنتر */
+CUSTOMERS.push(
+{ id:'c55', n:'أ. سمير', tag:'واتساب', tier:3, said:'أنا محامي، وعايز كشف مكالمات خطي بالتفصيل الشهر اللي فات. عندي قضية.', opts:[
+  {t:'كشف المكالمات بيطلب بطلب رسمي من النيابة أو بموافقتك وإثبات هوية، وهقولك الخطوات', s:8, m:9, c:4, r:'كده صح، أنا عارف الإجراء.'},
+  {t:'هبعتلك الكشف على الواتس حالاً', s:3, m:-13, c:0, r:'على الواتس؟ ده مخالف.'},
+  {t:'مفيش كشوف مكالمات للعملاء', s:-9, m:-4, c:-3, r:'مفيش؟ ده حقي القانوني.'},
+  {t:'هبعتك للقسم القانوني', s:5, m:5, c:0, r:'تمام، شكراً.'}
+]},
+{ id:'c56', n:'شيماء', tag:'موبايل', tier:1, said:'أنا لسه مشتركة جديد، وعايزة أعرف إزاي أدفع الفاتورة وأنا مش عندي كارت.', opts:[
+  {t:'في ٣ طرق من غير كارت: فوري، فودافون كاش، أو من الفرع، وهشرحلك أسهلهم', s:9, m:7, c:6, r:'كده تمام، شكراً.'},
+  {t:'لازم كارت، مفيش طريقة تانية', s:-9, m:-6, c:-4, r:'طب أنا مش عندي كارت!'},
+  {t:'روحي الفرع وهم هيفهموك', s:2, m:1, c:0, r:'الفرع بعيد عني.'},
+  {t:'هبعتلك لينك دفع على الواتس', s:5, m:4, c:4, r:'لينك؟ أأمن؟'}
+]},
+{ id:'c57', n:'أ. فؤاد', tag:'خط أرضي', tier:3, said:'أنا عندي محلين، وعايز أعرف ليه خط المحل التاني بيقطع كل يوم الساعة ٧ بالليل.', opts:[
+  {t:'هبص على سجل الخط وسجل الانقطاعات وأقولك السبب بالظبط، ولو حاجة عندنا هنصلحها', s:9, m:8, c:6, r:'تمام، أنا مستني.'},
+  {t:'٧ بالليل وقت ذروة، طبيعي', s:-9, m:-5, c:-4, r:'طبيعي كل يوم بالظبط؟'},
+  {t:'هبعتلك فني بفلوس', s:2, m:-3, c:20, r:'بفلوس؟ الخط عندكم!'},
+  {t:'المحل التاني في منطقة قديمة، الأسلاك تعبانة', s:5, m:3, c:0, r:'يعني أعمل إيه؟'}
+]},
+{ id:'c58', n:'سلمى', tag:'واتساب', tier:2, said:'أنا طلبت خط جديد أونلاين من ٥ أيام ودفعت، والخط لسه مجاش ولا حد كلمني.', opts:[
+  {t:'هتتبع الطلب حالاً وأقولك هو فين، ولو متأخر هعمله أولوية في التوصيل', s:9, m:7, c:8, r:'تمام، أنا مستنية.'},
+  {t:'الطلبات بتاخد ١٠ أيام', s:-7, m:-4, c:-3, r:'١٠ أيام؟ ومحدش قال!'},
+  {t:'الطلب مش موجود في النظام', s:-9, m:-6, c:-4, r:'أنا دفعت!'},
+  {t:'هبعتلك خط مؤقت لحد ما يوصل', s:6, m:5, c:2, r:'حلو، ده حل.'}
+]},
+{ id:'c59', n:'أبو تركي', tag:'خط أرضي', tier:2, d:'saidi', said:'يا ابني أنا عايز ألغي الاشتراك وأنا مش عارف أروح فين، وأنا كبير في السن.', opts:[
+  {t:'أنا هعمل الإلغاء معاك على التليفون خطوة خطوة، ومش محتاج تروح أي مكان', s:9, m:8, c:6, r:'ربنا يكرمك، إنت ابن حلال.'},
+  {t:'لازم تيجي الفرع بنفسك', s:-9, m:-5, c:-4, r:'أنا قلتلك كبير في السن.'},
+  {t:'الإلغاء فيه غرامة ٣٠٠ جنيه', s:-6, m:-4, c:0, r:'غرامة؟ ليه؟'},
+  {t:'هبعتلك مندوب للبيت', s:6, m:4, c:0, r:'لو ينفع يبقى تمام.'}
+]},
+{ id:'c60', n:'مصطفى', tag:'موبايل', tier:3, said:'أنا بقالي أسبوع بكلّم خدمة العملاء وكل واحد يقولي حاجة. أنا زهقت.', opts:[
+  {t:'أنا آسف على اللف ده، وأنا هفتح الملف من أوله وأحله النهاردة من غير تحويل', s:10, m:8, c:6, r:'لو حليتها النهاردة أنا هسامح.'},
+  {t:'كل موظف ليه شغله يا فندم', s:-10, m:-6, c:-4, r:'يعني أنا اللي غلطان إني بكلمكم؟'},
+  {t:'هحولك للمشرف', s:0, m:-3, c:0, r:'تحويل تاني!'},
+  {t:'ابعت شكوى مكتوبة', s:-7, m:-3, c:0, r:'شكوى على الشكاوى؟'}
+]},
+{ id:'c61', n:'كريمة', tag:'موبايل', tier:1, said:'أنا عايزة أعرف إزاي أعرف استهلاكي اليومي من غير ما أدخل التطبيق.', opts:[
+  {t:'هفعّلك رسالة استهلاك يومية مجانية، وهشرحلك تقراها إزاي', s:9, m:6, c:6, r:'تمام، ده أسهل عليّا.'},
+  {t:'كل حاجة في التطبيق بس', s:-8, m:-5, c:-3, r:'أنا مش عارفة أستخدمه.'},
+  {t:'مفيش رسايل استهلاك', s:-6, m:-4, c:0, r:'مفيش؟ طب أعرف منين؟'},
+  {t:'هبعتلك رسالة كل ساعة، بفلوس', s:0, m:-4, c:15, r:'كل ساعة وبفلوس؟ لأ.'}
+]},
+{ id:'c62', n:'أ. عادل', tag:'خط أرضي', tier:2, said:'أنا عندي مكتب محاسبة، ومحتاج نت ثابت وفاتورة واحدة لكل الخطوط.', opts:[
+  {t:'هجمعلك الخطوط على حساب واحد بفاتورة موحدة وأظبط الأولوية للمكتب', s:9, m:7, c:10, r:'تمام، ده اللي محتاجه.'},
+  {t:'كل خط بحسابه، مفيش دمج', s:-8, m:-4, c:-3, r:'طب أنا ٦ خطوط!'},
+  {t:'هبعتك لقسم الشركات', s:3, m:3, c:0, r:'طيب، بس عايز متابعة.'},
+  {t:'الدمج بيتكلف ٥٠٠ جنيه', s:2, m:-5, c:0, r:'٥٠٠ جنيه لدمج فاتورة؟'}
+]},
+{ id:'c63', n:'رامي', tag:'واتساب', tier:3, said:'الراوتر بيفصل كل ١٠ دقايق، وأنا شغال من البيت ومش قادر أكمّل اجتماع.', opts:[
+  {t:'هشخّص الخط عن بعد دلوقتي، ولو العيب في الراوتر هبعتلك بديل النهاردة', s:9, m:8, c:8, r:'تمام، مستعجل جداً.'},
+  {t:'اقفله وافتحه كل ما يفصل', s:-9, m:-5, c:-3, r:'كل ١٠ دقايق؟!'},
+  {t:'المشكلة في الكهربا عندك', s:-7, m:-4, c:-3, r:'الكهربا تمام.'},
+  {t:'هبعتلك فني بكرة', s:4, m:2, c:0, r:'بكرة؟ عندي اجتماع النهاردة.'}
+]},
+{ id:'c64', n:'أم سيف', tag:'موبايل', tier:2, said:'ابني عنده ١٢ سنة وبيصرف ٣٠٠ جنيه نت زيادة كل شهر. عايزة أتحكم.', opts:[
+  {t:'هحطلك سقف استهلاك على خطه ومفتاح أبوي، وهشرحلك تتحكمي إزاي', s:9, m:7, c:6, r:'كده أنا مرتاحة.'},
+  {t:'الطفل مسؤول عن نفسه', s:-8, m:-4, c:-3, r:'ده طفل!'},
+  {t:'هتشتري باقة أكبر عشان ميقفش', s:2, m:-3, c:40, r:'أكبر؟ أنا عايزة أقل!'},
+  {t:'امنعيه من النت بالليل', s:4, m:2, c:0, r:'حل بس مش كفاية.'}
+]},
+{ id:'c65', n:'حسن', tag:'خط أرضي', tier:1, said:'أنا نقلت من شقة لشقة في نفس العمارة، والنت لسه شغال بس بطيء جداً.', opts:[
+  {t:'هشوف الخط بعد النقل وأعيد ضبط السرعة على العنوان الجديد', s:9, m:6, c:6, r:'شكراً، كده تمام.'},
+  {t:'النقل بيفصل الخدمة، لازم اشتراك جديد', s:-8, m:-5, c:-4, r:'اشتراك جديد؟!'},
+  {t:'الخط بيتظبط لوحده بعد أسبوع', s:-6, m:-4, c:0, r:'أسبوع بسرعة بطيئة؟'},
+  {t:'هبعتلك فني يفحص', s:5, m:4, c:0, r:'ماشي، مستني.'}
+]},
+{ id:'c66', n:'أ. مدحت', tag:'واتساب', tier:3, said:'أنا عايز أشتكي على موظف في الفرع، اسمه مكتوب في الإيصال. هو أساء لي.', opts:[
+  {t:'أنا آسف على ده، هفتح شكوى رسمية بالاسم وهتوصل للمشرف ومتابعها معاك', s:9, m:9, c:4, r:'كده أنا مطمن إن فيه رقابة.'},
+  {t:'الموظفين مش شغلي هنا', s:-9, m:-5, c:-4, r:'طب مين شغله؟'},
+  {t:'هو كان بيعمل شغله', s:-10, m:-7, c:-4, r:'شغله إنه يهينّي؟'},
+  {t:'هبعتلك رقم مدير الفرع', s:5, m:4, c:0, r:'تمام، ابعت.'}
+]}
+);
+
+/* دفعة ٤ — الفرع */
+BRANCH.push(
+{ id:'b21', n:'أستاذة وفاء', tag:'توكيل مدرسة', tier:1, said:'أنا محتاجة توكيل عشان أقدر أستلم ورق بنتي من المدرسة، وأنا مش عارفة أبدأ منين.', opts:[
+  {t:'هقولك صيغة التوكيل والورق المطلوب، وخطوات التصديق بالترتيب', s:9, m:7, c:4, r:'تمام، شكراً على الوضوح.'},
+  {t:'مفيش توكيل للمدارس، ده كلام فاضي', s:-9, m:-5, c:-3, r:'إنت متأكد؟'},
+  {t:'هعملك ورق من عندنا وهيمشي', s:2, m:-9, c:0, r:'ورق من عندكم؟ ده رسمي؟'},
+  {t:'روحي المدرسة وهما هيعملوها', s:-3, m:0, c:0, r:'المدرسة قالتلي هاتي توكيل.'}
+]},
+{ id:'b22', n:'شاب — فيزا', tag:'دفع بكارت', tier:3, said:'الكارت بتاع بابا، وأنا عارف الرقم السري. عايز أدفع فاتورة كبيرة.', opts:[
+  {t:'الكارت لازم يكون باسم اللي بيدفع أو معاه توكيل، ومش هقبل من غير كده', s:6, m:10, c:0, r:'طيب… خلاص.'},
+  {t:'ادفع طالما معاك الرقم السري', s:4, m:-14, c:0, r:'أهو ده الكلام!'},
+  {t:'هسجّل العملية باسم بابا', s:-4, m:-12, c:0, r:'باسم بابا؟ ماشي.'},
+  {t:'هبلغ الأمن', s:-8, m:6, c:0, r:'أمن؟!'}
+]},
+{ id:'b23', n:'ست فاطمة', tag:'معاش', tier:2, said:'أنا جاية أقبض المعاش، بس البطاقة بتاعت الصرف مش معايا، ضاعت.', opts:[
+  {t:'ممكن تصرفي ببطاقة الرقم القومي مع إقرار فقدان، وهقولك الخطوات', s:9, m:8, c:4, r:'ربنا يكرمك، كنت خايفة.'},
+  {t:'مفيش صرف من غير البطاقة', s:-9, m:-5, c:-4, r:'أنا مش معايا فلوس!'},
+  {t:'هاتي محضر فقدان وأنا هشوف', s:5, m:4, c:0, r:'محضر؟ ده بياخد وقت.'},
+  {t:'هصرفلك على مسؤوليتي', s:2, m:-10, c:0, r:'على مسؤوليتك؟ ده خطر عليك.'}
+]},
+{ id:'b24', n:'أ. جمال', tag:'استعلام رسمي', tier:2, said:'أنا عايز أعرف مواعيد العمل الرسمية وإجازات الفرع، ومين المسؤول عن الشكاوى.', opts:[
+  {t:'هقولك المواعيد والإجازات وأسماء المسؤولين وأرقامهم الرسمية', s:9, m:6, c:2, r:'تمام، كده أنا عارف أتعامل مع مين.'},
+  {t:'المواعيد على الباب', s:-7, m:-4, c:-3, r:'أنا بسألك.'},
+  {t:'مش عارف، أنا موظف شباك', s:-6, m:-3, c:0, r:'طب مين يعرف؟'},
+  {t:'هبعتلك كل حاجة على الواتس', s:5, m:3, c:0, r:'تمام، ابعت.'}
+]}
+);
+
+/* دفعة ٥ — كول سنتر */
+CUSTOMERS.push(
+{ id:'c67', n:'أ. سامية', tag:'خط أرضي', tier:2, said:'الفني كان المفروض ييجي امبارح الساعة ١١، وأنا استنيت لـ٤ ومجاش ولا اتصل.', opts:[
+  {t:'أنا آسف على تضييع وقتك، هحجزلك ميعاد جديد وأخلي الفني يتصل قبل ما ييجي', s:9, m:7, c:6, r:'تمام، بس لو اتأخر تاني هزعل.'},
+  {t:'الفنيين عندهم زحمة، معلش', s:-9, m:-5, c:-4, r:'وأنا مش زحمة؟'},
+  {t:'هبعتلك واحد بكرة بدون ميعاد محدد', s:-2, m:-2, c:0, r:'بدون ميعاد؟ تاني؟'},
+  {t:'هعملك خصم على الشهر', s:6, m:2, c:-40, r:'خصم حلو، بس أنا عايزة الفني.'}
+]},
+{ id:'c68', n:'محمود', tag:'موبايل', tier:1, said:'أنا عايز خط تاني لمراتي، بس بنفس الفاتورة، ينفع؟', opts:[
+  {t:'ينفع، هضيفه على حسابك كخط إضافي بخصم، وهقولك التفاصيل', s:9, m:6, c:10, r:'تمام، ده أسهل.'},
+  {t:'كل خط لازم حساب لوحده', s:-8, m:-4, c:-3, r:'طب ده كله حساب واحد!'},
+  {t:'الخط الإضافي بياخد شهر', s:-4, m:-2, c:0, r:'شهر؟ ليه؟'},
+  {t:'هعملك عرض خاص على خطين', s:7, m:5, c:20, r:'حلو، قولي.'}
+]},
+{ id:'c69', n:'أ. نيفين', tag:'واتساب', tier:3, said:'أنا راجعة من السفر ولقيت فاتورة ٢٢٠٠ جنيه. أنا كنت مقفلة الداتا أصلاً.', opts:[
+  {t:'هفتح سجل التجوال بالتفصيل، ولو الداتا كانت مقفلة فعلاً يبقى فيه خطأ وهنرجعه', s:9, m:9, c:8, r:'كده أنا هثق فيكم.'},
+  {t:'التجوال بيشتغل حتى لو قافلة، ده معروف', s:-10, m:-6, c:-4, r:'معروف؟ ومحدش قاللي!'},
+  {t:'هعملك خصم ١٠٪', s:2, m:-4, c:-200, r:'١٠٪؟ ده مش حل.'},
+  {t:'الفاتورة صح، ادفعي', s:-12, m:-8, c:-6, r:'أنا هشتكي لجهاز حماية المستهلك.'}
+]},
+{ id:'c70', n:'أبو يوسف', tag:'خط أرضي', tier:2, said:'أنا عندي محل موبايلات، وعايز أعرف إزاي أبقى موزع ليكم.', opts:[
+  {t:'هبعتلك شروط التوزيع وبيانات القسم التجاري، وهما هيتواصلوا معاك', s:8, m:7, c:6, r:'تمام، أنا جاهز.'},
+  {t:'التوزيع مش من هنا', s:-7, m:-4, c:-3, r:'طب من فين؟'},
+  {t:'هبعتلك الأرقام بس، وانت كلمهم', s:4, m:3, c:0, r:'طيب، شكراً.'},
+  {t:'مفيش توزيع في منطقتك', s:-6, m:-3, c:0, r:'ليه؟ فيه محلات كتير.'}
+]},
+{ id:'c71', n:'شاب بيسأل عن شغل', tag:'موبايل', tier:1, said:'أنا خريج جديد، عايز أشتغل في الكول سنتر عندكم. أعمل إيه؟', opts:[
+  {t:'هبعتلك لينك التقديم ونصايح للمقابلة، وربنا يوفقك', s:9, m:5, c:0, r:'شكراً، ده لطف.'},
+  {t:'ده رقم خدمة عملاء مش توظيف', s:-6, m:-3, c:0, r:'معلش، أنا مش عارف.'},
+  {t:'ابعت السي في على الإيميل بس', s:4, m:2, c:0, r:'تمام، هبعته.'},
+  {t:'إحنا مش بنوظف دلوقتي', s:-4, m:-2, c:0, r:'طيب، شكراً.'}
+]},
+{ id:'c72', n:'أ. هاني', tag:'خط أرضي', tier:3, said:'أنا بستلم مكالمات من رقم غريب كل ليلة ٣ الفجر، وبيقولوا اسمي. ده مرعب.', opts:[
+  {t:'ده مضايقة، وأنا هسجّل البلاغ وأقدر أحجب الرقم وأحطلك حماية إضافية', s:9, m:8, c:4, r:'ربنا يكرمك، أنا مش قادر أنام.'},
+  {t:'مش رقمنا، مفيش حاجة نعملها', s:-9, m:-5, c:-4, r:'مفيش حاجة؟ ده رقمكم!'},
+  {t:'غيّر رقمك', s:0, m:-3, c:0, r:'أغيّر رقمي بسبب حد؟'},
+  {t:'هبعتلك إعدادات حجب الرقم', s:6, m:4, c:2, r:'تمام، هجرب.'}
+]},
+{ id:'c73', n:'أم كريم', tag:'موبايل', tier:2, said:'أنا عايزة أنقل رقمي لشركة تانية، بس خايفة أفقد الواتساب والفواتير.', opts:[
+  {t:'نقل الرقم بيحافظ على الواتساب، وهشرحلك الخطوات والمدة بالظبط', s:9, m:6, c:4, r:'تمام، كده أنا مطمنة.'},
+  {t:'النقل بيلغي كل حاجة', s:-9, m:-5, c:-4, r:'بيلغي؟ خلاص مش هنقل.'},
+  {t:'هعملك عرض يخليك تفضلي عندنا', s:7, m:4, c:-30, r:'عرض إيه؟'},
+  {t:'النقل صعب ومعقد، متعمليهوش', s:-6, m:-4, c:0, r:'صعب ليه؟'}
+]},
+{ id:'c74', n:'عم فتحي', tag:'خط أرضي', tier:1, said:'أنا عايز فاتورة ورق، أنا مش بعرف أقرا من الموبايل خالص.', opts:[
+  {t:'هفعّلك الفاتورة الورقية توصلك على العنوان كل شهر', s:9, m:6, c:4, r:'كده تمام، شكراً يا ابني.'},
+  {t:'الفاتورة بقت إلكترونية بس', s:-8, m:-5, c:-3, r:'وأنا مش بعرف أستخدم الموبايل!'},
+  {t:'هبعتلك صورة على الواتس', s:2, m:1, c:0, r:'الواتساب؟ ده على الموبايل برضه.'},
+  {t:'اطبعها من الفرع', s:3, m:2, c:0, r:'الفرع بعيد.'}
+]},
+{ id:'c75', n:'نادية', tag:'واتساب', tier:3, said:'فيه رقم بيبعتلي رسايل تهديد. أنا عايزة أعرف إنتو تقدرولوا تعملوا إيه.', opts:[
+  {t:'ده موضوع أمني، وأنا هحفظلك الرسايل والرقم وأديك خطوات الإبلاغ الرسمي', s:9, m:9, c:4, r:'شكراً، أنا محتاجة حد يساعدني.'},
+  {t:'ده مش شغلنا، روحي القسم', s:-11, m:-8, c:-5, r:'أنا خايفة!'},
+  {t:'احجبي الرقم وخلاص', s:5, m:3, c:0, r:'هحجبه، بس ده مش حل.'},
+  {t:'هحولك للشرطة', s:0, m:0, c:0, r:'طب أنا عايزة أتكلم مع حد الأول.'}
+]},
+{ id:'c76', n:'أ. طارق', tag:'خط أرضي', tier:2, said:'أنا عندي مصنع صغير، والخط الأرضي بيسقط لما الماكينات تشتغل. ده بيكلفني.', opts:[
+  {t:'هحولك لخط أعمال بشielding وضمان تشغيل، وهبعت مهندس يبص على المكان', s:8, m:8, c:10, r:'تمام، ده حل مهني.'},
+  {t:'الكهربا عندك بتأثر، مش شغلنا', s:-8, m:-5, c:-3, r:'يعني أستحمل الخسارة؟'},
+  {t:'هبعتلك فني يشوف الخط', s:5, m:4, c:4, r:'ماشي، بس محتاج حل.'},
+  {t:'مفيش حل، الخط الأرضي ضعيف في المصانع', s:-7, m:-4, c:-3, r:'طيب ليه بتبيعوه؟'}
+]},
+{ id:'c77', n:'سارة', tag:'موبايل', tier:1, said:'أنا مسافرة بكرة وعايزة أعرف إزاي أوقف التجوال قبل ما أروح عشان مفيش مفاجآت.', opts:[
+  {t:'هوقفلك التجوال دلوقتي، وهقولك إزاي تفعليه لما تحتاجيه', s:9, m:6, c:6, r:'تمام، كده أنا مرتاحة.'},
+  {t:'التجوال بيتوقف من هناك', s:-7, m:-4, c:-3, r:'من هناك؟ وأنا مش عارفة حاجة.'},
+  {t:'مش بنوقف التجوال', s:-6, m:-4, c:0, r:'ليه؟ ده حقي.'},
+  {t:'هحطلك سقف استخدام دولي', s:6, m:4, c:2, r:'حلو، ده أمان.'}
+]},
+{ id:'c78', n:'أ. رمزي', tag:'واتساب', tier:3, said:'أنا كنت عندكم امبارح، والموظف قال لي حاجة، والموظف التاني قال عكسها. مين الصح؟', opts:[
+  {t:'أنا آسف على التناقض، خليني أراجع الملف وأقولك الإجراء الصح المكتوب عندنا', s:9, m:9, c:4, r:'كده أنا عارف أعتمد على إيه.'},
+  {t:'كل موظف ليه رأي', s:-9, m:-6, c:-4, r:'يعني مفيش نظام؟'},
+  {t:'اللي قاله الأخير هو الصح', s:-2, m:-3, c:0, r:'وده مبني على إيه؟'},
+  {t:'هبلغ المشرف بالتناقض', s:6, m:5, c:0, r:'تمام، بس أنا عايز أعرف الصح.'}
+]}
+);
+
+/* دفعة ٦ — كول سنتر */
+CUSTOMERS.push(
+{ id:'c79', n:'عم صالح', tag:'خط أرضي', tier:1, d:'rural', said:'النت عندنا بيقطع وقت الرشّ بالليل، وأنا محتاجه أشغّل الرشاشات من الموبايل.', opts:[
+  {t:'هشوف تغطية المكان وأقترح حل يشيل التقطيع زي مقوي إشارة خارجي', s:9, m:6, c:8, r:'تسلم يا ابني.'},
+  {t:'ده بسبب الجو، مفيش حل', s:-9, m:-5, c:-4, r:'كل ليلة كده؟'},
+  {t:'هبعتلك فني بفلوس', s:3, m:2, c:20, r:'بفلوس؟ طب ينفع.'},
+  {t:'غيّر مكان الراوتر', s:4, m:2, c:0, r:'هجرب، بس المكان بعيد.'}
+]},
+{ id:'c80', n:'أ. علياء', tag:'واتساب', tier:2, said:'أنا عايزة أعرف إزاي أشتكي على شركة تانية خدت رقمي بدون موافقتي.', opts:[
+  {t:'ده نقل غير قانوني، وهقولك الإجراء الرسمي والجهة اللي تشتكي فيها', s:9, m:8, c:2, r:'شكراً، ده مهم جداً.'},
+  {t:'مش شغلنا، ده شركة تانية', s:-8, m:-5, c:-3, r:'طب مين شغله؟'},
+  {t:'هبعتلك شكوى جاهزة على الواتس', s:4, m:2, c:0, r:'تمام، ابعت.'},
+  {t:'مفيش حاجة تتعمل', s:-9, m:-5, c:-4, r:'مفيش؟ ده رقمي!'}
+]},
+{ id:'c81', n:'أ. وليد', tag:'خط أرضي', tier:3, said:'أنا مشترك في باقة الألياف، والفني قال لي إن السرعة اللي بتوصلني نص اللي في العقد.', opts:[
+  {t:'هقيس السرعة على الخط وأقارنها بالعقد، ولو ناقصة هنصلحها أو نعدّل الفاتورة', s:9, m:9, c:8, r:'كده أنا هثق.'},
+  {t:'السرعة بتتأثر بالمسافة، ده طبيعي', s:-9, m:-5, c:-4, r:'نص السرعة طبيعي؟'},
+  {t:'هبعتلك فني يشوف', s:4, m:3, c:0, r:'ماشي، بس محتاج نتيجة.'},
+  {t:'العقد بيقول «حتى» مش «مضمون»', s:-8, m:-6, c:-3, r:'كلام محاميين!'}
+]},
+{ id:'c82', n:'مروة', tag:'موبايل', tier:1, said:'أنا عايزة أعرف إزاي أستخدم التجوال في السعودية وأنا مسافرة عمرة الأسبوع الجاي.', opts:[
+  {t:'هجهزلك باقة تجوال للسعودية وأشرحلك إزاي تفعليها قبل السفر', s:9, m:6, c:10, r:'جزاك الله خير، ده مريح.'},
+  {t:'التجوال بيتفعل هناك', s:0, m:-2, c:0, r:'وأنا مش عارفة.'},
+  {t:'مفيش تجوال للسعودية', s:-8, m:-5, c:-4, r:'مفيش؟ ده بلد كتير بيسافروا لها.'},
+  {t:'هتشتري شريحة من هناك', s:2, m:1, c:0, r:'طيب، بس مش ده اللي سألت عليه.'}
+]},
+{ id:'c83', n:'أ. جمال', tag:'واتساب', tier:2, said:'أنا عندي شكوى على فرع طنطا، ومش عايز أكلم الفرع تاني. عايز حل من هنا.', opts:[
+  {t:'أنا هفتح الشكوى على مستوى الإدارة وأتابعها معاك من غير ما تروح الفرع', s:9, m:8, c:6, r:'تمام، ده اللي عايزه.'},
+  {t:'الفرع هو المسؤول', s:-9, m:-5, c:-4, r:'يعني هروح تاني!'},
+  {t:'هبعتلك رقم مدير الفرع', s:4, m:3, c:0, r:'تمام، بس مش ده الحل.'},
+  {t:'مفيش شكاوى على الفروع من هنا', s:-8, m:-4, c:-3, r:'طيب، هشتكي فين؟'}
+]},
+{ id:'c84', n:'أمير', tag:'موبايل', tier:3, said:'أنا بقالي شهر بستلم فواتير لرقم مش بتاعي، والرقم ده مش ليّا أصلاً.', opts:[
+  {t:'هشوف الحساب ده بيتحسب على إيه، ولو مربوط برقمك بالغلط هفصله وأرجّع أي مبلغ', s:9, m:8, c:8, r:'تمام، ده كان مقلقني.'},
+  {t:'الفاتورة بتيجي على رقمك يبقى رقمك', s:-10, m:-6, c:-4, r:'أنا مش دافع!'},
+  {t:'اتجاهل الفاتورة', s:-4, m:-3, c:0, r:'أهمل؟ ولو حصل مشكلة؟'},
+  {t:'هحولك للمحاسبة', s:0, m:-2, c:0, r:'طيب.'}
+]},
+{ id:'c85', n:'أ. سامح', tag:'خط أرضي', tier:2, said:'أنا عايز أعرف الفرق بين الراوتر اللي عندي واللي في العرض الجديد.', opts:[
+  {t:'هقارنلك الاتنين بالتفاصيل وأقولك لو الترقية تستاهل ولا لأ', s:9, m:6, c:6, r:'تمام، شكراً على الأمانة.'},
+  {t:'الجديد أحسن، اشتريه', s:2, m:-4, c:40, r:'أحسن إزاي؟'},
+  {t:'مفيش فرق، متغيرش', s:-4, m:-3, c:0, r:'أنا سألت عشان أعرف.'},
+  {t:'الفرق في السرعة بس', s:4, m:2, c:0, r:'طيب، شكراً.'}
+]},
+{ id:'c86', n:'هاني', tag:'واتساب', tier:1, said:'أنا عندي ٣ خطوط في البيت، وعايز أعرف إزاي أوفر في الفاتورة الشهرية.', opts:[
+  {t:'هحسبلك استخدام كل خط وأقترح باقة عائلية توفّرلك فلوس', s:9, m:6, c:8, r:'تمام، أنا مستني.'},
+  {t:'مفيش توفير، كل خط بحسابه', s:-8, m:-5, c:-3, r:'طب أنا بدفع ٩٠٠ جنيه!'},
+  {t:'قلّل استخدامك', s:-6, m:-3, c:0, r:'قلل؟ ده شغلي.'},
+  {t:'هعملك عرض خاص لـ٣ خطوط', s:8, m:5, c:15, r:'حلو، قولي التفاصيل.'}
+]},
+{ id:'c87', n:'أ. منال', tag:'خط أرضي', tier:3, said:'أنا عايزة أعرف مين اللي فتح حساب باسمي في شركتكم. أنا مش مشتركة عندكم.', opts:[
+  {t:'ده موضوع مهم، وأنا هفتح تحقيق بالاسم وأطلب إثبات الهوية ومنع أي استخدام', s:9, m:9, c:2, r:'شكراً، ده كان مقلقني جداً.'},
+  {t:'مفيش حساب باسمك', s:-10, m:-7, c:-4, r:'أنا بستلم فواتير!'},
+  {t:'هبعتلك الفواتير وتشوفي', s:2, m:1, c:0, r:'أنا مش عايزة فواتير!'},
+  {t:'روحي الفرع', s:-4, m:-2, c:0, r:'الفرع قال كلمينا.'}
+]},
+{ id:'c88', n:'أ. عاطف', tag:'موبايل', tier:2, said:'أنا مسافر الصحرا للعمل، محتاج أعرف التغطية في الطريق قبل ما أروح.', opts:[
+  {t:'هبعتلك خريطة تغطية الطريق وأحسن خط للاستخدام في المناطق دي', s:9, m:7, c:6, r:'تمام، ده مهم لشغلي.'},
+  {t:'التغطية في الصحرا ضعيفة', s:-4, m:-2, c:0, r:'أنا عارف، عايز أعرف فين بالتحديد.'},
+  {t:'مفيش تغطية خالص', s:-8, m:-5, c:-4, r:'مفيش؟!'},
+  {t:'هبعتلك أرقام الدعم السريع', s:5, m:3, c:0, r:'تمام، شكراً.'}
+]},
+{ id:'c89', n:'ريهام', tag:'واتساب', tier:1, said:'أنا عملت شكوى من أسبوع على تطبيقكم ومحدش رد. الشكوى ماشية ولا إيه؟', opts:[
+  {t:'هفتح الشكوى قدامك دلوقتي وأقولك رقمها وحالتها وميعاد الرد', s:9, m:7, c:6, r:'تمام، كده أنا مطمنة.'},
+  {t:'الشكاوى بتاخد وقت', s:-8, m:-4, c:-3, r:'أسبوع كامل!'},
+  {t:'مفيش شكوى في النظام', s:-9, m:-6, c:-4, r:'أنا عندي رقم الشكوى!'},
+  {t:'هعيد فتحها ونتابع', s:5, m:4, c:2, r:'تمام، شكراً.'}
+]},
+{ id:'c90', n:'أ. شريف', tag:'خط أرضي', tier:3, said:'أنا مدير فندق صغير، ومحتاج نت لكل الغرف وأنا مش فاهم في التكنولوجيا.', opts:[
+  {t:'هجهزلك عرض شبكة للفندق بكل الغرف ومهندس يشرحلك كل حاجة بالبساطة', s:9, m:8, c:12, r:'تمام، ده اللي محتاجه.'},
+  {t:'الغرف كلها خطوط فردية', s:-8, m:-5, c:-3, r:'٣٠ خط فردي؟!'},
+  {t:'هبعتلك فني يشوف', s:4, m:3, c:0, r:'تمام، بس محتاج عرض سعر.'},
+  {t:'الفنادق مش من اختصاصنا', s:-9, m:-6, c:-4, r:'ليه؟ إحنا شركة!'}
+]}
+);
+
+/* دفعة ٧ — كول سنتر */
+CUSTOMERS.push(
+{ id:'c91', n:'عم مجاهد', tag:'خط أرضي', tier:2, d:'saidi', said:'يا ابني أنا عايز أعرف ليه الفاتورة بتزيد كل شتا، وأنا مش بزوّد استهلاك.', opts:[
+  {t:'هقارن فواتير الشتا والصيف وأقولك الزيادة جاية من إيه بالظبط', s:9, m:7, c:6, r:'كده أنا هفهم.'},
+  {t:'الاستهلاك بيزيد في الشتا عند الكل', s:-9, m:-5, c:-4, r:'عند الكل؟ طب ليه؟'},
+  {t:'هعملك خصم وخلاص', s:3, m:-3, c:-30, r:'خصم من غير تفسير؟'},
+  {t:'مفيش زيادة في النظام', s:-8, m:-5, c:-4, r:'أنا شايف الفاتورة!'}
+]},
+{ id:'c92', n:'أ. سلوى', tag:'واتساب', tier:1, said:'أنا عندي مشكلة في التطبيق: بيقفل لوحده كل ما أحاول أدفع.', opts:[
+  {t:'هسجّل المشكلة وأديك طريقة دفع بديلة دلوقتي لحد ما تتصلح', s:9, m:6, c:6, r:'تمام، أهم حاجة أدفع.'},
+  {t:'امسحي التطبيق وحمّليه تاني', s:3, m:2, c:0, r:'هجرب، بس ده مش حل.'},
+  {t:'المشكلة في موبايلك', s:-8, m:-4, c:-3, r:'موبايلي جديد!'},
+  {t:'مفيش مشاكل في التطبيق', s:-9, m:-5, c:-4, r:'أنا بجرّب كل يوم!'}
+]},
+{ id:'c93', n:'أ. بدر', tag:'موبايل', tier:3, said:'أنا عايز أعرف ليه النت بطيء جوه البيت وسريع على السطح. نفس الخط.', opts:[
+  {t:'ده توزيع إشارة، وهحسبلك أحسن مكان للراوتر أو مقوي مناسب لشقتك', s:9, m:7, c:8, r:'تمام، ده تفسير منطقي.'},
+  {t:'الإشارة بتبعد، ده طبيعي', s:-8, m:-4, c:-3, r:'في نفس الشقة؟'},
+  {t:'اقعد على السطح', s:-6, m:-5, c:0, r:'ده مش حل!'},
+  {t:'هبعتلك فني', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c94', n:'أ. رشا', tag:'خط أرضي', tier:2, said:'أنا عايزة أعرف إزاي أوقف خدمة على رقمي وأنا مسافرة ٣ شهور.', opts:[
+  {t:'في خدمة تعليق الاشتراك لحد ٣ شهور، وهفعّلها لك من غير رسوم', s:9, m:7, c:6, r:'تمام، دي حاجة مفيدة.'},
+  {t:'مفيش تعليق، لازم تدفعي كل شهر', s:-9, m:-5, c:-4, r:'وأنا مش هنا!'},
+  {t:'ألغي الاشتراك وارجعي بعدين', s:-2, m:-2, c:0, r:'والرقم يروح؟'},
+  {t:'هبعتلك نموذج تعليق', s:5, m:4, c:0, r:'تمام، شكراً.'}
+]},
+{ id:'c95', n:'أ. فادي', tag:'واتساب', tier:1, said:'أنا اشتريت باقة أونلاين ولسه مش متفعلة، ومحتاجها النهاردة للشغل.', opts:[
+  {t:'هفعّلها دلوقتي من عندي وأتأكد إنها شغالة قبل ما أقفل', s:9, m:7, c:8, r:'تمام، شكراً.'},
+  {t:'التفعيل بياخد ٢٤ ساعة', s:-8, m:-4, c:-3, r:'٢٤ ساعة؟ أنا محتاجها النهاردة!'},
+  {t:'مفيش طلب في النظام', s:-9, m:-6, c:-4, r:'أنا دفعت!'},
+  {t:'هبعتلك تأكيد على الواتس', s:4, m:2, c:0, r:'تمام.'}
+]},
+{ id:'c96', n:'أ. هدى', tag:'موبايل', tier:3, said:'أنا بشتغل من البيت، والكهربا بتقطع كتير، وعايزة أعرف لو النت بيتأثر.', opts:[
+  {t:'لو الراوتر على كهربا، أي قطع بيوقف النت، وهقولك حل ببطارية صغيرة', s:9, m:7, c:6, r:'تمام، دي معلومة مفيدة.'},
+  {t:'النت مش بيتأثر بالكهربا', s:-10, m:-6, c:-4, r:'بيتأثر طبعاً!'},
+  {t:'هبعتلك فني يشوف', s:4, m:3, c:0, r:'تمام.'},
+  {t:'غيّري الراوتر', s:2, m:-3, c:30, r:'أغيّره ليه؟'}
+]},
+{ id:'c97', n:'أ. نبيل', tag:'خط أرضي', tier:2, said:'أنا عايز أعرف إمتى بيوصل الفني بالظبط، أنا مش قادر أستنى يوم كامل في البيت.', opts:[
+  {t:'هحجزلك ميعاد بنافذة ساعتين وأخلي الفني يتصل قبلها بنص ساعة', s:9, m:7, c:6, r:'تمام، كده ينفع.'},
+  {t:'الفني بييجي في أي وقت', s:-9, m:-5, c:-4, r:'أستنى يوم كامل؟!'},
+  {t:'خد أجازة واستناه', s:-8, m:-6, c:-3, r:'أخد أجازة عشان الفني؟'},
+  {t:'هبعتلك رسالة قبل ما ييجي', s:6, m:4, c:0, r:'تمام، شكراً.'}
+]},
+{ id:'c98', n:'أ. منى', tag:'واتساب', tier:1, said:'أنا عايزة أعرف إزاي ألغي رسايل الدعاية اللي بتيجي من أرقامكم.', opts:[
+  {t:'هحط رقمك في قائمة عدم الإزعاج، وهوقف كل الرسايل الدعائية', s:9, m:6, c:4, r:'شكراً، دي كانت بتزعجني.'},
+  {t:'الرسايل دي إجبارية', s:-8, m:-5, c:-3, r:'إجبارية؟!'},
+  {t:'امسحي الرسايل بس', s:-4, m:-2, c:0, r:'كل يوم أمسح؟'},
+  {t:'هبعتلك طريقة الإلغاء', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c99', n:'أ. رأفت', tag:'خط أرضي', tier:3, said:'أنا عايز أعرف ليه الخدمة اتقطعت وأنا دفعت الفاتورة. أنا مش متأخر.', opts:[
+  {t:'هتأكد من الدفع في النظام وأعيد الخدمة فوراً لو الحساب منتظم', s:9, m:8, c:6, r:'تمام، مستعجل.'},
+  {t:'النظام بيقطع لوحده أحياناً', s:-9, m:-5, c:-4, r:'أحياناً؟!'},
+  {t:'ادفع تاني وأحنا نرجعلك', s:-10, m:-7, c:-4, r:'أدفع تاني؟!'},
+  {t:'هحولك للمحاسبة', s:0, m:-2, c:0, r:'محاسبة؟ طيب.'}
+]},
+{ id:'c100', n:'أ. لمياء', tag:'موبايل', tier:2, said:'أنا عايزة أعرف إزاي أستخدم التطبيق لمتابعة استهلاك بنتي، هي في الجامعة.', opts:[
+  {t:'هربطلك الخط على حسابك واشرحلك شاشة الاستهلاك والمتابعة', s:9, m:6, c:6, r:'تمام، شكراً.'},
+  {t:'مينفعش تربطي خط تاني', s:-8, m:-5, c:-3, r:'ليه؟ أنا بدفع!'},
+  {t:'هبعتلك رسالة بكل استهلاك', s:5, m:3, c:0, r:'تمام.'},
+  {t:'خليها هي تتابع', s:-4, m:-2, c:0, r:'هي مشغولة.'}
+]},
+{ id:'c101', n:'أ. غريب', tag:'واتساب', tier:3, said:'أنا لاحظت إن فيه رسوم على حسابي مش موجودة في العقد. عايز تفسير.', opts:[
+  {t:'هبعتلك العقد جنب الفاتورة بند بند، ولو فيه رسم مش مذكور هنشيله ونرجعه', s:9, m:9, c:8, r:'كده أنا مرتاح.'},
+  {t:'الرسوم دي ضرايب', s:-9, m:-6, c:-4, r:'مكتوبة في العقد؟'},
+  {t:'هعملك خصم بسيط', s:3, m:-4, c:-30, r:'خصم مش تفسير.'},
+  {t:'راجع العقد', s:-6, m:-4, c:0, r:'أنا راجعته!'}
+]},
+{ id:'c102', n:'أ. سيف', tag:'خط أرضي', tier:1, said:'أنا عايز أعرف إزاي أظبط الباسورد بتاع الراوتر، أنا خايف حد ياخد النت.', opts:[
+  {t:'هقولك خطوات تغيير الباسورد وتأمين الشبكة في دقيقة', s:9, m:6, c:4, r:'تمام، شكراً.'},
+  {t:'مفيش حد بياخد النت', s:-7, m:-4, c:-3, r:'إزاي متأكد؟'},
+  {t:'هبعتلك فني يعملها', s:3, m:2, c:20, r:'بفلوس؟'},
+  {t:'الباسورد مكتوب على الراوتر', s:2, m:1, c:0, r:'مكتوب؟ ده مش آمن.'}
+]},
+{ id:'c103', n:'أ. حنان', tag:'موبايل', tier:2, said:'أنا عاملة شكوى على فاتورة، والفواتير لسه بتزيد وأنا مش بستخدم الخط.', opts:[
+  {t:'هوقف الفواتير على الحساب ده لحد ما الشكوى تتحل', s:9, m:8, c:6, r:'تمام، ده حل عادل.'},
+  {t:'الفواتير بتيجي لوحدها', s:-9, m:-5, c:-4, r:'يعني أدفع وأنا مش بستخدم؟'},
+  {t:'سيبها لحد ما تتحل', s:-6, m:-3, c:0, r:'تسيب؟!'},
+  {t:'هحولك للقسم المختص', s:0, m:-2, c:0, r:'تحويل تاني.'}
+]},
+{ id:'c104', n:'أ. طلعت', tag:'خط أرضي', tier:3, said:'أنا عندي مشكلة في الفاتورة بقالها شهرين، وكل مرة حد يقولي «متابعة» ومحدش بيتابع.', opts:[
+  {t:'أنا همسك الملف بنفسي وأرد عليك بميعاد محدد، ومش هسلمك لحد تاني', s:10, m:9, c:6, r:'لو كده أنا مرتاح.'},
+  {t:'في قسم متابعة بيشتغل عليها', s:-9, m:-5, c:-4, r:'شهرين!'},
+  {t:'هفتح تذكرة جديدة', s:2, m:1, c:0, r:'تذكرة جديدة؟ نفس الحكاية.'},
+  {t:'ابعت شكوى للجهاز القومي', s:2, m:-2, c:0, r:'طيب.'}
+]}
+);
+
+/* دفعة ٧ — الفرع */
+BRANCH.push(
+{ id:'b25', n:'أ. نجاة', tag:'ميراث', tier:2, said:'أنا جاية أستلم مستحقات والدتي المتوفية، معايا شهادة الوفاة وإعلام الوراثة.', opts:[
+  {t:'تمام، هشوف إعلام الوراثة وأتأكد من صفتك وبعدها نمشي الإجراء الرسمي', s:9, m:9, c:4, r:'ربنا يكرمك، أنا مش عارفة حاجة.'},
+  {t:'مفيش استلام من غير حضور كل الورثة', s:-4, m:2, c:0, r:'كلهم مسافرين!'},
+  {t:'هصرفلك نصيبك تقديري', s:-6, m:-12, c:0, r:'تقديري؟ ده حق!'},
+  {t:'هبعتك للشهر العقاري', s:-6, m:-3, c:0, r:'أنا هنا مش هناك!'}
+]},
+{ id:'b26', n:'شاب — شهادة', tag:'تزوير محتمل', tier:3, said:'الشهادة دي جبتها من مكتب خاص، الختم شكله مختلف شوية عن اللي عندكم، بس هي صحيحة.', opts:[
+  {t:'الختم مش مطابق، وأنا مش هقدر أمشيها. لو الشهادة صحيحة اطلبها من المصدر الرسمي', s:5, m:10, c:0, r:'طيب، هجيبها من المصدر.'},
+  {t:'مش فارقة، الختم ختم', s:2, m:-14, c:0, r:'أهو ده الكلام.'},
+  {t:'هبعتك لزميلي يبص عليها', s:4, m:4, c:0, r:'تمام، شكراً.'},
+  {t:'هعديها المرة دي', s:3, m:-10, c:0, r:'تسلم.'}
+]},
+{ id:'b27', n:'أ. سعيد', tag:'توكيل بنكي', tier:1, said:'أنا عايز أعمل توكيل لابني عشان يسحب من البنك بدالي، وأنا مريض ومش قادر أتحرك.', opts:[
+  {t:'في خدمة توثيق في البيت لحالات زي دي، وأنا هحجزلك ميعاد', s:9, m:8, c:4, r:'ربنا يطمنك، ده كان هيموتني.'},
+  {t:'لازم تيجي بنفسك', s:-9, m:-5, c:-4, r:'أنا مش قادر أتحرك!'},
+  {t:'هعملك توكيل على ورق عادي', s:2, m:-11, c:0, r:'ورق عادي؟ ده مش رسمي.'},
+  {t:'ابعت ابنك لوحده', s:-4, m:-3, c:0, r:'من غير توكيل؟'}
+]},
+{ id:'b28', n:'ست سميرة', tag:'شكوى شباك', tier:2, said:'أنا واقفة من ساعة ونص، والموظف بيقول النظام واقف، وأنا جاية من قرية بعيدة.', opts:[
+  {t:'أنا آسف على تعبك، خليني أشوف الورق وأجهز كل حاجة لحد ما النظام يرجع', s:9, m:8, c:6, r:'ربنا يكرمك، أنا كنت هزهق.'},
+  {t:'النظام واقف، مش في إيدي حاجة', s:-10, m:-6, c:-4, r:'وأنا أرجع منين؟'},
+  {t:'ارجعي بكرة', s:-9, m:-5, c:-4, r:'قرية بعيدة يا ابني!'},
+  {t:'هعملك استثناء وأخلصها على ورق', s:3, m:-6, c:0, r:'استثناء؟ ده مش صح.'}
+]}
+);
+
+/* دفعة ٨ — كول سنتر */
+CUSTOMERS.push(
+{ id:'c105', n:'أ. زينب', tag:'موبايل', tier:1, said:'أنا عايزة أعرف إزاي أحول خطي من شريحة لشريحة eSIM من غير ما أروح الفرع.', opts:[
+  {t:'هبعتلك كود التحويل وتعمليه من إعدادات الموبايل في دقيقتين، وأنا معاكي', s:9, m:7, c:6, r:'تمام، كده أسهل بكتير.'},
+  {t:'eSIM بيتعمل في الفرع بس', s:-7, m:-4, c:-3, r:'الفرع؟ وأنا شغالة طول اليوم.'},
+  {t:'مفيش eSIM في مصر', s:-8, m:-5, c:-4, r:'إزاي؟ كتير عاملينها.'},
+  {t:'هبعتلك شريحة عادية بدل', s:2, m:1, c:0, r:'أنا عايزة eSIM.'}
+]},
+{ id:'c106', n:'أ. سامر', tag:'خط أرضي', tier:2, said:'أنا عندي مشكلة: الفاتورة بتيجي باسم الشركة اللي كنت شغال فيها، وأنا مشيت من ٣ سنين.', opts:[
+  {t:'هحوّل ملكية الحساب لاسمك الشخصي، وهطلب منك بس إثبات هوية', s:9, m:8, c:8, r:'تمام، ده حل جذري.'},
+  {t:'الحساب باسم الشركة، مش في إيدنا', s:-9, m:-5, c:-4, r:'وأنا اللي بدفع!'},
+  {t:'كلم الشركة القديمة', s:-8, m:-5, c:-3, r:'مشيت من ٣ سنين!'},
+  {t:'هفتحلك حساب جديد بنفس العنوان', s:4, m:2, c:0, r:'والخط القديم؟'}
+]},
+{ id:'c107', n:'أ. عبير', tag:'واتساب', tier:3, said:'أنا بشتري منكم باقة ألعاب لابني، ولقيت رسوم إضافية كل مرة. ده مش مكتوب.', opts:[
+  {t:'هفصّللك الرسوم وأشوف لو فيه حاجة مش معلنة وأشيلها وأرجّع المبلغ', s:9, m:9, c:8, r:'كده أنا مرتاحة.'},
+  {t:'الرسوم دي معلنة في الشروط', s:-9, m:-6, c:-4, r:'فين؟ مش شايفاها.'},
+  {t:'هعملك خصم وخلاص', s:3, m:-3, c:-30, r:'خصم مش تفسير.'},
+  {t:'دي رسوم النظام', s:-8, m:-5, c:-4, r:'نظام إيه؟'}
+]},
+{ id:'c108', n:'أ. جمعة', tag:'خط أرضي', tier:1, d:'alex', said:'يا بيه أنا عايز أركّب نت في الكشك بتاعي على البحر، بس الكهربا بتقطع.', opts:[
+  {t:'هقولك حل يعتمد على بطارية وشريحة داتا، وأظبطلك الباقة تناسب الكشك', s:9, m:7, c:8, r:'تسلم يا بيه.'},
+  {t:'الكشك مش هيقدر ياخد خط أرضي', s:-7, m:-4, c:-3, r:'ليه؟ أنا بدفع!'},
+  {t:'استنى الكهربا تصلح', s:-8, m:-5, c:-3, r:'الكهربا بتقطع كل يوم!'},
+  {t:'هبعتلك فني يبص', s:4, m:3, c:0, r:'تمام، بس محتاج حل.'}
+]},
+{ id:'c109', n:'أ. حاتم', tag:'موبايل', tier:2, said:'أنا بستلم مكالمات من أرقام غريبة كل يوم، ومفيش حد بيتكلم. ده بيضايقني.', opts:[
+  {t:'هحطلك حجب للمكالمات المجهولة وأسجّل بلاغ، وتقدر ترجعهم لو احتجت', s:9, m:7, c:4, r:'تمام، ده مريح.'},
+  {t:'دي مكالمات تسويقية', s:-6, m:-3, c:0, r:'تسويقية من غير كلام؟'},
+  {t:'متجاوبش وخلاص', s:2, m:1, c:0, r:'مش حل.'},
+  {t:'غيّر رقمك', s:-6, m:-4, c:0, r:'أغيّر رقمي؟!'}
+]},
+{ id:'c110', n:'أ. سهام', tag:'واتساب', tier:3, said:'أنا عايزة أعرف ليه خدمة الإنترنت في بيتنا بتقطع كل ما المطر ييجي، ولما بشتكي محدش بييجي.', opts:[
+  {t:'ده عيب في التوصيل الخارجي، وأنا هفتح طلب صيانة بأولوية وأتابعه معاكي', s:9, m:8, c:8, r:'تمام، مستنية.'},
+  {t:'المطر بيعمل كده عند الكل', s:-9, m:-5, c:-4, r:'عند الكل؟ طب ليه بتاخدوا فلوس؟'},
+  {t:'هبعتلك فني بعد أسبوع', s:-2, m:-3, c:0, r:'أسبوع!'},
+  {t:'غيّري الكابل بنفسك', s:-7, m:-5, c:0, r:'أنا أغيّره؟!'}
+]},
+{ id:'c111', n:'أ. مازن', tag:'خط أرضي', tier:1, said:'أنا عايز أزود سرعة النت، بس مش عارف إيه اللي يناسب شقتي.', opts:[
+  {t:'هسألك عن عدد الأجهزة والاستخدام وأقترح الباقة المناسبة بدون زيادة على الفاضي', s:9, m:6, c:8, r:'تمام، ده كلام عاقل.'},
+  {t:'خد أعلى باقة', s:2, m:-4, c:40, r:'أعلى ليه؟'},
+  {t:'كل الباقات زي بعض', s:-8, m:-5, c:-3, r:'مش معقول.'},
+  {t:'السرعة مش بتفرق', s:-6, m:-4, c:0, r:'طب بتبيعوها ليه؟'}
+]},
+{ id:'c112', n:'أ. ناصر', tag:'واتساب', tier:2, said:'أنا عايز أعرف إزاي أطلب فني بسرعة، ابني كسر الراوتر وأنا مش عارف أتصرف.', opts:[
+  {t:'هحجزلك فني بأقرب ميعاد، وهقولك السعر والاستبدال بالظبط قبل ما تدفع', s:9, m:7, c:8, r:'تمام، شكراً.'},
+  {t:'الفنيين مش متاحين قبل أسبوع', s:-8, m:-4, c:-3, r:'أسبوع من غير نت!'},
+  {t:'اشتري راوتر جديد', s:3, m:-2, c:30, r:'أشتري جديد؟!'},
+  {t:'هبعتلك فني بكرة', s:5, m:4, c:0, r:'تمام.'}
+]},
+{ id:'c113', n:'أ. سوسن', tag:'موبايل', tier:3, said:'أنا لاحظت إن الإنترنت عندي بطيء جداً وقت المكالمات على واتساب، ومش عارفة السبب.', opts:[
+  {t:'هقيس سرعة الخط وأشوف لو البطء من الشبكة أو من الموبايل نفسه', s:9, m:7, c:6, r:'تمام، ده تفسير.'},
+  {t:'الواتساب بياكل السرعة', s:-6, m:-3, c:0, r:'بياكلها إزاي؟'},
+  {t:'البطء من موبايلك', s:-7, m:-4, c:0, r:'موبايلي جديد!'},
+  {t:'هبعتلك فني', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c114', n:'أ. عاصم', tag:'خط أرضي', tier:1, said:'أنا عايز أعرف إزاي ألغي خدمة مش عايزها وبتتخصم من الفاتورة من سنتين.', opts:[
+  {t:'هشوف الخدمة وألغيها وأشوف لو فيه مبلغ مستحق يرجعلك', s:9, m:7, c:6, r:'تمام، ده كلام محترم.'},
+  {t:'الخدمة دي قديمة ومش بتتلغي', s:-9, m:-6, c:-4, r:'سنتين أدفع وأنا مش عايزها!'},
+  {t:'ألغيها من التطبيق', s:-4, m:-2, c:0, r:'مش موجودة في التطبيق.'},
+  {t:'هحولك للمحاسبة', s:0, m:-2, c:0, r:'تحويل تاني.'}
+]},
+{ id:'c115', n:'أ. لبنى', tag:'واتساب', tier:2, said:'أنا عايزة أعرف إزاي أشتري راوتر بالتقسيط، ومحتاجة أعرف الفوايد قبل ما أوافق.', opts:[
+  {t:'هبعتلك السعر والتقسيط والفوايدة بالتفصيل قبل أي توقيع', s:9, m:7, c:6, r:'تمام، كده أنا فاهمة.'},
+  {t:'التقسيط بدون فوايد', s:2, m:-5, c:0, r:'بدون فوايد؟ ده مش معقول.'},
+  {t:'الفوايد بتظهر بعد الموافقة', s:-9, m:-8, c:0, r:'بعد الموافقة؟!'},
+  {t:'مفيش تقسيط', s:-6, m:-3, c:0, r:'طب ليه الإعلان؟'}
+]},
+{ id:'c116', n:'أ. محسن', tag:'خط أرضي', tier:3, said:'أنا عايز أعرف ليه الخط بيقطع لما بستخدم التليفون الأرضي في نفس الوقت.', opts:[
+  {t:'ده تداخل في الخط، وهفتحلك طلب صيانة يشمل فصل الخط الأرضي عن الداتا', s:9, m:8, c:6, r:'تمام، ده كان مضايقني.'},
+  {t:'ده طبيعي في الخطوط القديمة', s:-8, m:-5, c:-4, r:'طبيعي؟!'},
+  {t:'متستخدمهمش مع بعض', s:-6, m:-4, c:0, r:'ده مش حل.'},
+  {t:'هبعتلك فني', s:5, m:4, c:0, r:'تمام.'}
+]},
+{ id:'c117', n:'أ. وئام', tag:'موبايل', tier:1, said:'أنا عندي مشكلة في الاستقبال في بيت أهلي في القرية. هل ده من الشبكة ولا الموبايل؟', opts:[
+  {t:'هشوف تغطية القرية بالعنوان وأقولك لو فيه حل زي مقوي إشارة', s:9, m:6, c:4, r:'تمام، شكراً.'},
+  {t:'التغطية في القرى ضعيفة', s:-7, m:-4, c:-3, r:'كل القرى؟'},
+  {t:'غيّر الموبايل', s:-6, m:-5, c:0, r:'الموبايل جديد.'},
+  {t:'هبعتلك مقوي إشارة', s:6, m:4, c:20, r:'تمام، بكام؟'}
+]},
+{ id:'c118', n:'أ. رياض', tag:'خط أرضي', tier:2, said:'أنا عايز أعرف إزاي أحصل على فاتورة مفصلة توضح كل مكالمة وكل ميجا.', opts:[
+  {t:'هفعّلك الفاتورة المفصلة وأشرحلك تقراها، وفيه نسخة PDF على الإيميل', s:9, m:6, c:4, r:'تمام، ده مفيد.'},
+  {t:'الفاتورة المفصلة بفلوس', s:-3, m:-4, c:0, r:'بفلوس؟'},
+  {t:'مفيش فواتير مفصلة', s:-8, m:-5, c:-3, r:'إزاي أعرف بدفع في إيه؟'},
+  {t:'هبعتلك نسخة على الواتس', s:4, m:3, c:0, r:'تمام.'}
+]}
+);
+
+/* دفعة ٨ — الفرع */
+BRANCH.push(
+{ id:'b29', n:'أ. عزة', tag:'توكيل بيع', tier:2, said:'أنا عايزة أبيع العربية اللي باسم جوزي، وهو مسافر ومعاه توكيل قديم من ٢٠١٩.', opts:[
+  {t:'التوكيل لازم يكون ساري ومحدد للبيع، وهقولك إزاي تتأكدي وتجددي لو محتاج', s:9, m:8, c:4, r:'تمام، كده أنا عارفة أعمل إيه.'},
+  {t:'التوكيل القديم ماشي، متقلقيش', s:2, m:-11, c:0, r:'طيب، لو حصل مشكلة؟'},
+  {t:'مينفعش تبيعي عربية مش باسمك', s:-4, m:2, c:0, r:'بالتوكيل ينفع!'},
+  {t:'هبعتك للشهر العقاري', s:-6, m:-3, c:0, r:'أنا هنا!'}
+]},
+{ id:'b30', n:'أ. صبري', tag:'دفع نقدي', tier:3, said:'أنا هحط ٩٠ ألف كاش في الحساب. مفيش إيصال، ومش عايز اسمي في أي ورق.', opts:[
+  {t:'مفيش إيداع من غير إيصال واسم، ده لحماية الفلوس وحماية البنك', s:6, m:10, c:0, r:'طيب… خلاص.'},
+  {t:'تمام، هسجله من غير اسم', s:3, m:-14, c:0, r:'أهو ده الكلام.'},
+  {t:'هسجله باسمي أنا', s:-4, m:-12, c:0, r:'باسمك؟ ماشي.'},
+  {t:'هبلغ الأمن', s:-6, m:5, c:0, r:'أمن؟!'}
+]},
+{ id:'b31', n:'أ. هشام', tag:'خدمة سريعة', tier:1, said:'أنا محتاج شهادة رصيد للفيزا، ومحتاجها النهاردة عشان السفارة بكرة.', opts:[
+  {t:'الشهادة بتطلع في نفس اليوم لو الحساب منتظم، وأنا هجهزها لك دلوقتي', s:9, m:7, c:4, r:'تمام، أنقذتني.'},
+  {t:'الشهادة بتاخد ٣ أيام', s:-9, m:-5, c:-4, r:'٣ أيام؟! سفارتي بكرة!'},
+  {t:'اطلبها من التطبيق', s:2, m:0, c:0, r:'التطبيق مش بيطلعها.'},
+  {t:'هحاول أخلصها بأسرع وقت', s:6, m:4, c:0, r:'تمام، شكراً.'}
+]},
+{ id:'b32', n:'ست أمل', tag:'تزوير إمضاء', tier:3, said:'أنا هوقّع بدل ابني، هو في الجيش ومعرفش ييجي. مش هيحصل حاجة.', opts:[
+  {t:'مينفعش توقيع بدل حد، ده تزوير ومسؤولية قانونية عليّا وعليكي', s:6, m:10, c:0, r:'طيب… أنا مش عارفة.'},
+  {t:'ماشي، وقّعي هنا', s:3, m:-14, c:0, r:'تسلم.'},
+  {t:'هخليك توقّعي بس مش هسجّل', s:2, m:-10, c:0, r:'تمام.'},
+  {t:'هبعتك للمشرف', s:3, m:4, c:0, r:'مشرف؟ طيب.'}
+]}
+);
+
+/* دفعة ٩ — كول سنتر */
+CUSTOMERS.push(
+{ id:'c119', n:'أ. إحسان', tag:'خط أرضي', tier:2, said:'أنا مشترك من ٢٠١٧، وعايز أعرف لو ليّا خصم وفاء عملاء ولا لأ.', opts:[
+  {t:'هشوف مدة اشتراكك وأقولك لو فيه خصم وفاء، ولو مفيش هبعتلك عرض يليق', s:9, m:6, c:6, r:'تمام، ده كلام محترم.'},
+  {t:'مفيش خصومات وفاء', s:-8, m:-4, c:-3, r:'٧ سنين ومفيش؟!'},
+  {t:'الخصم بيتطبق لوحده', s:-4, m:-2, c:0, r:'طب مش متطبق!'},
+  {t:'هبعتلك عرض ترقية بدل الخصم', s:5, m:3, c:10, r:'تمام، ابعت.'}
+]},
+{ id:'c120', n:'أ. نجاح', tag:'موبايل', tier:3, said:'أنا بشتكي إن المكالمات بتفصل بعد ٥ دقايق بالظبط. كل مكالمة.', opts:[
+  {t:'ده عيب في الشبكة أو الشريحة، وهفتحلك فحص وأستبدل الشريحة لو محتاج', s:9, m:8, c:6, r:'تمام، ده كان بيضايقني.'},
+  {t:'ده بسبب الشبكة في منطقتك', s:-8, m:-5, c:-3, r:'كل مكالمة بالظبط؟'},
+  {t:'غيّري الموبايل', s:-6, m:-4, c:0, r:'الموبايل جديد.'},
+  {t:'هبعتلك شريحة جديدة', s:6, m:4, c:4, r:'تمام، شكراً.'}
+]},
+{ id:'c121', n:'أ. شوقي', tag:'واتساب', tier:1, said:'أنا عايز أعرف إزاي أطلب خط أرضي لشقة جديدة، ومحتاج أعرف المدة والتكلفة.', opts:[
+  {t:'هقولك التكلفة والمدة والمستندات، وأبدأ الطلب دلوقتي لو تحب', s:9, m:6, c:8, r:'تمام، يلا نبدأ.'},
+  {t:'الطلب من الفرع بس', s:-7, m:-4, c:-3, r:'الفرع؟ وأنا شغال.'},
+  {t:'الخطوط الأرضية اتوقفت', s:-9, m:-6, c:-4, r:'اتوقفت؟ إزاي؟'},
+  {t:'هبعتلك فني يبص على الشقة الأول', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c122', n:'أ. ناهد', tag:'خط أرضي', tier:2, said:'أنا عندي شكوى على فاتورة الشهر اللي فات، ولحد دلوقتي محدش رد عليّا.', opts:[
+  {t:'هفتح الشكوى قدامك، وأقولك حالتها وميعاد الرد، وأتابعها بنفسي', s:9, m:8, c:6, r:'تمام، كده أنا مطمنة.'},
+  {t:'الشكاوى بتاخد وقت', s:-9, m:-5, c:-4, r:'وقت قد إيه؟'},
+  {t:'مفيش شكوى مسجلة', s:-10, m:-6, c:-4, r:'أنا عندي رقم!'},
+  {t:'هحولك للقسم المختص', s:0, m:-2, c:0, r:'تحويل تاني.'}
+]},
+{ id:'c123', n:'أ. تامر', tag:'موبايل', tier:3, said:'أنا بستخدم خطي في شغل التوصيل، والنت بيقطع وأنا على الطريق. ده بيوقف شغلي.', opts:[
+  {t:'هشوف تغطية المناطق اللي بتتحرك فيها وأقترح باقة أعمال بثبات أعلى', s:9, m:8, c:10, r:'تمام، ده مهم لشغلي.'},
+  {t:'التغطية بتتأثر بالمباني', s:-8, m:-5, c:-3, r:'وأنا أعمل إيه؟'},
+  {t:'غيّر الشبكة', s:-7, m:-5, c:0, r:'أغيّر وأنا مربوط بعقد؟'},
+  {t:'هبعتلك مقوي إشارة للعربية', s:6, m:4, c:20, r:'حلو، ده حل.'}
+]},
+{ id:'c124', n:'أ. فاطمة', tag:'واتساب', tier:1, said:'أنا عايزة أعرف إزاي أدفع الفاتورة من غير ما أروح الفرع، وأنا كبيرة في السن.', opts:[
+  {t:'في ٣ طرق سهلة، وأنا هختارلك أسهلهم وأمشي معاكي خطوة خطوة', s:9, m:7, c:6, r:'ربنا يكرمك، إنت ابن حلال.'},
+  {t:'كل حاجة في التطبيق', s:-9, m:-5, c:-4, r:'أنا مش عارفة أستخدمه.'},
+  {t:'خلي حد من أهلك يدفع', s:-4, m:-2, c:0, r:'أنا عايشة لوحدي.'},
+  {t:'هبعتلك مندوب ياخد الفلوس', s:5, m:3, c:0, r:'ينفع؟ تمام.'}
+]},
+{ id:'c125', n:'أ. منير', tag:'خط أرضي', tier:2, said:'أنا عندي ٣ أجهزة راوتر منكم، ومش عارف أيهما شغال على الخط.', opts:[
+  {t:'هشوف الأجهزة المربوطة على الحساب وأقولك أنهي واحد شغال وأيها يتشال', s:9, m:7, c:4, r:'تمام، ده كان ملخبطني.'},
+  {t:'كلهم شغالين', s:-7, m:-4, c:0, r:'كلهم على نفس الخط؟'},
+  {t:'شيل اللي مش عاجبك', s:-6, m:-4, c:0, r:'ده مش حل.'},
+  {t:'هبعتلك فني يرتبهم', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c126', n:'أ. إلهام', tag:'موبايل', tier:3, said:'أنا عايزة أعرف ليه الشبكة بتضعف جوه المولات والأماكن المغلقة.', opts:[
+  {t:'ده بسبب التغطية الداخلية، وهقولك لو فيه حل زي الواي فاي كولينج', s:9, m:7, c:6, r:'تمام، ده تفسير مفيد.'},
+  {t:'الشبكة ضعيفة جوه أي مكان مغلق', s:-7, m:-4, c:-3, r:'طب ليه بتاخدوا فلوس؟'},
+  {t:'استخدمي واي فاي المول', s:-6, m:-4, c:0, r:'مش دايماً متاح.'},
+  {t:'هبعتلك حل تغطية داخلية', s:5, m:3, c:15, r:'تمام، قولي.'}
+]},
+{ id:'c127', n:'أ. سعيد', tag:'خط أرضي', tier:1, said:'أنا عايز أعرف إمتى بيتحسب الشهر في فاتورتي، عشان أدفع في الوقت.', opts:[
+  {t:'هقولك دورة الفاتورة بالظبط وميعاد الاستحقاق وأحطلك تذكير', s:9, m:6, c:4, r:'تمام، ده مريح.'},
+  {t:'الفاتورة بتيجي أول الشهر', s:3, m:1, c:0, r:'أول الشهر ميلادي ولا هجري؟'},
+  {t:'مش مهم، ادفع في الوقت', s:-7, m:-4, c:0, r:'أنا عايز أعرف!'},
+  {t:'من التطبيق', s:-4, m:-2, c:0, r:'مش لاقيها.'}
+]},
+{ id:'c128', n:'أ. لمياء', tag:'واتساب', tier:2, said:'أنا طلبت تغيير الباقة من أسبوع، والخدمة اتغيرت بس الفاتورة لسه على القديمة.', opts:[
+  {t:'هصلّح التاريخ وأتأكد إن الفاتورة الجديدة بتتحسب صح من يوم التغيير', s:9, m:7, c:6, r:'تمام، شكراً.'},
+  {t:'التغيير بياخد شهر كامل', s:-8, m:-5, c:-3, r:'شهر؟ ليه؟'},
+  {t:'الفاتورة القديمة صح', s:-9, m:-6, c:-4, r:'الخدمة اتغيرت!'},
+  {t:'هحولك للمحاسبة', s:0, m:-2, c:0, r:'تحويل.'}
+]},
+{ id:'c129', n:'أ. عمرو', tag:'خط أرضي', tier:3, said:'أنا عندي مكتب في وسط البلد، والخط بيتقطع كل يوم وقت الظهر.', opts:[
+  {t:'هحلل سجل الانقطاعات وأشوف لو الحمل على الكابينة عالي وأطلب توسعة', s:9, m:8, c:8, r:'تمام، ده حل مهني.'},
+  {t:'وقت الذروة، طبيعي', s:-9, m:-6, c:-4, r:'كل يوم بالظبط؟'},
+  {t:'هبعتلك فني بفلوس', s:2, m:-3, c:20, r:'بفلوس؟'},
+  {t:'غيّر الخط لخط أعمال', s:6, m:4, c:0, r:'تمام، ابعت التفاصيل.'}
+]},
+{ id:'c130', n:'أ. هيفاء', tag:'موبايل', tier:1, said:'أنا عايزة أعرف إزاي أحافظ على رقمي لو مسحت الشريحة بالغلط.', opts:[
+  {t:'هقولك خطوات استرجاع الشريحة بنفس الرقم والمدة والتكلفة', s:9, m:6, c:4, r:'تمام، شكراً.'},
+  {t:'الرقم بيروح خلاص', s:-9, m:-5, c:-4, r:'يروح؟!'},
+  {t:'هتحتاجي رقم جديد', s:-8, m:-5, c:-3, r:'رقم جديد؟ كله مربوط بالقديم!'},
+  {t:'هبعتلك بدل فاقد', s:5, m:3, c:6, r:'تمام.'}
+]},
+{ id:'c131', n:'أ. عوض', tag:'واتساب', tier:2, said:'أنا بستلم فواتيري على الإيميل، ومش عارف أقراها. عايز نسخة ورقية.', opts:[
+  {t:'هحول الفاتورة لنسخة ورقية على العنوان، وتقدر ترجع للإيميل وقت ما تحب', s:9, m:6, c:4, r:'تمام، شكراً.'},
+  {t:'الإيميل أسهل', s:-8, m:-4, c:-3, r:'مش قادر أقراه.'},
+  {t:'اطبعها بنفسك', s:-6, m:-4, c:0, r:'أطبعها فين؟'},
+  {t:'هبعتلك نسخة على الواتس', s:4, m:2, c:0, r:'تمام.'}
+]},
+{ id:'c132', n:'أ. سامي', tag:'خط أرضي', tier:3, said:'أنا عندي مشكلة غريبة: لما بستخدم الإنترنت الأرضي، التليفون الأرضي بيرن لوحده.', opts:[
+  {t:'ده تداخل كهربي، وهفتح طلب صيانة لفحص الخط والكابينة', s:9, m:8, c:6, r:'تمام، ده مقلقني.'},
+  {t:'ده طبيعي', s:-9, m:-6, c:-4, r:'طبيعي إنه يرن لوحده؟!'},
+  {t:'غيّر التليفون', s:-6, m:-4, c:0, r:'غيّرته مرتين!'},
+  {t:'هبعتلك فني', s:5, m:4, c:0, r:'تمام.'}
+]},
+{ id:'c133', n:'أ. هدى', tag:'موبايل', tier:1, said:'أنا عايزة أعرف إزاي أستخدم الباقة العائلية وأضيف خط بنتي.', opts:[
+  {t:'هضيف الخط على الباقة العائلية دلوقتي وأشرحلك التحكم في الحدود', s:9, m:6, c:8, r:'تمام، شكراً.'},
+  {t:'مفيش باقات عائلية', s:-8, m:-5, c:-3, r:'إعلانكم بيقول فيها!'},
+  {t:'افتحي خط جديد لوحده', s:0, m:-3, c:10, r:'ده مش باقة عائلية.'},
+  {t:'هبعتلك تفاصيل الباقة', s:4, m:2, c:0, r:'تمام.'}
+]}
+);
+
+/* دفعة ١٠ — كول سنتر */
+CUSTOMERS.push(
+{ id:'c134', n:'أ. رامي', tag:'واتساب', tier:2, said:'أنا اشتريت باقة نت للتابلت، وبيقولي الجهاز مش مدعوم. إزاي؟', opts:[
+  {t:'هشوف موديل الجهاز وأظبط إعدادات الشبكة، ولو مش مدعوم هقولك البديل', s:9, m:6, c:4, r:'تمام، شكراً.'},
+  {t:'التابلت مش مدعوم، خلاص', s:-8, m:-4, c:-3, r:'طب ليه بعتوه مع الباقة؟'},
+  {t:'هترجع الباقة وتشتري غيرها', s:0, m:-2, c:0, r:'أنا عايز الباقة تشتغل.'},
+  {t:'هبعتلك إعدادات APN', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c135', n:'أ. سلوى', tag:'خط أرضي', tier:3, said:'أنا عندي شكوى على موظف قال لي معلومة غلط، وأنا خسرت فلوس بسببها.', opts:[
+  {t:'أنا آسف على ده، هفتح شكوى داخلية بالتفاصيل وأشوف تعويض مناسب لحضرتك', s:9, m:9, c:4, r:'كده أنا مطمنة.'},
+  {t:'كل موظف مسؤول عن كلامه', s:-9, m:-6, c:-4, r:'وأنا اللي خسرت!'},
+  {t:'هبعتلك اعتذار بس', s:-2, m:-3, c:0, r:'اعتذار مش بيفيد.'},
+  {t:'هحولك للمشرف', s:3, m:2, c:0, r:'تمام.'}
+]},
+{ id:'c136', n:'أ. محمود', tag:'موبايل', tier:1, said:'أنا عايز أعرف لو فيه عروض للطلبة، ابني في الجامعة.', opts:[
+  {t:'فيه عرض طلبة بخصم وسعة أكبر، وهقولك المستندات المطلوبة', s:9, m:6, c:8, r:'تمام، ده حلو.'},
+  {t:'مفيش عروض طلبة', s:-8, m:-4, c:-3, r:'بس الشركات التانية فيها!'},
+  {t:'خد أي باقة عادية', s:-2, m:-2, c:0, r:'طيب.'},
+  {t:'هبعتلك تفاصيل العرض', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c137', n:'أ. نرمين', tag:'واتساب', tier:2, said:'أنا محتاجة أغير اسمي في الفاتورة بعد الجواز. الإجراء إيه؟', opts:[
+  {t:'التغيير بيتطلب شهادة الجواز وبطاقة بالاسم الجديد، وهعمله في نفس اليوم', s:9, m:7, c:4, r:'تمام، شكراً.'},
+  {t:'الاسم مش بيتغير', s:-9, m:-5, c:-4, r:'إزاي؟ ده اسمي!'},
+  {t:'افتحي حساب جديد', s:-4, m:-3, c:0, r:'حساب جديد؟ وأنا بدفع من سنين.'},
+  {t:'هبعتلك المستندات المطلوبة', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c138', n:'أ. سليم', tag:'خط أرضي', tier:3, said:'أنا عايز أعرف ليه السرعة بتقل بالليل مع إن كل الناس نايمة.', opts:[
+  {t:'هقيس السرعة في أوقات مختلفة وأشوف لو الحمل على الكابينة عالي وأطلب ترقية', s:9, m:8, c:6, r:'تمام، ده تحليل منطقي.'},
+  {t:'الليل وقت تحميلات، طبيعي', s:-8, m:-5, c:-4, r:'وأنا بدفع نفس الفلوس!'},
+  {t:'السرعة ثابتة', s:-9, m:-6, c:-4, r:'مش ثابتة أبداً!'},
+  {t:'هبعتلك فني', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c139', n:'أ. هاني', tag:'موبايل', tier:1, said:'أنا عايز أعرف إزاي أعرف إن الشريحة بتاعتي 4G ولا 5G.', opts:[
+  {t:'هقولك من إعدادات الموبايل وتقدر تشوف نوع الشبكة المسجلة عندك', s:9, m:5, c:2, r:'تمام، شكراً.'},
+  {t:'الشريحة 4G', s:-4, m:-3, c:0, r:'إزاي عرفت؟'},
+  {t:'مش مهم، الشغال شغال', s:-6, m:-4, c:0, r:'أنا عايز أعرف.'},
+  {t:'هبعتلك شريحة 5G', s:3, m:2, c:15, r:'تمام، بكام؟'}
+]},
+{ id:'c140', n:'أ. أمينة', tag:'واتساب', tier:2, said:'أنا عايزة ألغي طلب خط جديد عملته بالغلط من يومين.', opts:[
+  {t:'لو الطلب لسه في مرحلة التجهيز بقدر ألغيه، وهتأكدلك دلوقتي', s:9, m:7, c:4, r:'تمام، شكراً.'},
+  {t:'مفيش إلغاء بعد الطلب', s:-9, m:-5, c:-4, r:'طلبته بالغلط!'},
+  {t:'هيتبعت ولو مش عايزاه ارفضيه', s:2, m:1, c:0, r:'وأنا أستنى وارفض؟'},
+  {t:'هحاول أوقفه', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c141', n:'أ. فريد', tag:'خط أرضي', tier:3, said:'أنا عندي مشكلة: الراوتر بيفصل لما بفتح التليفزيون الذكي.', opts:[
+  {t:'ده تعارض في الشبكة، وهحللك الإعدادات أو أفصلك التليفزيون على شبكة تانية', s:9, m:8, c:6, r:'تمام، ده حل عملي.'},
+  {t:'ده طبيعي', s:-9, m:-6, c:-4, r:'طبيعي إن النت يقف؟'},
+  {t:'شيل التليفزيون', s:-7, m:-5, c:0, r:'ده مش حل.'},
+  {t:'هبعتلك فني', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c142', n:'أ. جيهان', tag:'موبايل', tier:1, said:'أنا عايزة أعرف إزاي أحول الرصيد لرقم تاني، وممكن بكام؟', opts:[
+  {t:'في خدمة تحويل رصيد بسيطة، وهقولك الطريقة والحد الأدنى', s:9, m:5, c:2, r:'تمام، شكراً.'},
+  {t:'مفيش تحويل رصيد', s:-8, m:-5, c:-3, r:'بس أنا عملتها قبل كده!'},
+  {t:'حوّلي من التطبيق', s:2, m:1, c:0, r:'مش لاقية.'},
+  {t:'هعملك التحويل دلوقتي', s:6, m:4, c:0, r:'تمام.'}
+]},
+{ id:'c143', n:'أ. ثروت', tag:'خط أرضي', tier:2, said:'أنا عايز أعرف إزاي أشتكي على شركة بتبعتلي رسايل باسمكم.', opts:[
+  {t:'ده انتحال علامة، وهفتح بلاغ وأقولك الإجراء الرسمي والجهة المختصة', s:9, m:8, c:2, r:'تمام، ده مهم.'},
+  {t:'مش شغلنا', s:-9, m:-6, c:-4, r:'باسمكم!'},
+  {t:'احجب الرقم', s:2, m:1, c:0, r:'مش حل.'},
+  {t:'هبعتك للقسم القانوني', s:5, m:4, c:0, r:'تمام.'}
+]}
+);
+
+/* دفعة ١٠ — الفرع */
+BRANCH.push(
+{ id:'b33', n:'أ. نبيلة', tag:'توقيع وكيل', tier:2, said:'أنا وكيلة عن أخويا في استلام ورق، ومعايا توكيل فيه كل حاجة. أعمل إيه؟', opts:[
+  {t:'التوكيل كافي لو فيه صفة الاستلام، وأنا هتحقق من رقم التوكيل وبيانات الطرفين', s:9, m:8, c:4, r:'تمام، شكراً.'},
+  {t:'مفيش استلام بالوكالة', s:-9, m:-5, c:-4, r:'طيب التوكيل ليه؟'},
+  {t:'هستلم منك على مسؤوليتي', s:2, m:-9, c:0, r:'على مسؤوليتك؟ ده خطر.'},
+  {t:'هبعتك للمشرف', s:3, m:2, c:0, r:'تمام.'}
+]},
+{ id:'b34', n:'أ. ماجد', tag:'تحويل خارجي', tier:3, said:'أنا عايز أحوّل مبلغ لدولة أجنبية لحساب مش باسم صاحب الحساب. ممكن؟', opts:[
+  {t:'التحويل لازم يطابق اسم صاحب الحساب، وده لضمان ألا تُرفض الحوالة أو تتحجز', s:6, m:10, c:0, r:'طيب، هظبطها.'},
+  {t:'تمام، حولها زي ما قلت', s:3, m:-13, c:0, r:'أهو ده الكلام.'},
+  {t:'هحولها من حسابي أنا', s:-4, m:-12, c:0, r:'من حسابك؟ ماشي.'},
+  {t:'مفيش تحويلات خارجية', s:-6, m:-3, c:0, r:'إزاي؟ كلكم بتحوّلوا.'}
+]},
+{ id:'b35', n:'ست سنية', tag:'شهادة ميلاد', tier:1, said:'أنا محتاجة شهادة ميلاد مميكنة لحفيدي، وأنا معايا كل الورق بس مش عارفة الترتيب.', opts:[
+  {t:'هقولك الترتيب خطوة خطوة وأجهزلك الطلب كامل قبل ما تقفي في الطابور', s:9, m:7, c:4, r:'ربنا يكرمك.'},
+  {t:'الترتيب مكتوب على الباب', s:-7, m:-4, c:-3, r:'أنا مش شايفة كويس.'},
+  {t:'تعالي بكرة', s:-8, m:-5, c:-3, r:'أنا جاية من بعيد!'},
+  {t:'هعملها لك من غير الورق الناقص', s:-4, m:-9, c:0, r:'من غير ورق؟ ده مش صح.'}
+]},
+{ id:'b36', n:'أ. صلاح', tag:'تسريب بيانات', tier:3, said:'أنا موظف في شركة، وعايز أعرف بيانات عميل عندكم. هظبطك بالمبلغ اللي تقوله.', opts:[
+  {t:'بيانات العملاء خط أحمر، ومش هتناقش في حاجة زي دي. أنا هبلغ المدير حالاً', s:4, m:10, c:0, r:'خلاص، خلاص… أنا بهزر.'},
+  {t:'قولي أنت عايز إيه بالظبط', s:2, m:-14, c:0, r:'أهو ده الكلام.'},
+  {t:'مش هينفع، وخلينا ننسى الموضوع', s:5, m:6, c:0, r:'تمام، آسف.'},
+  {t:'هبعتلك بيانات مبدئية بس', s:-4, m:-13, c:0, r:'مبدئية كفاية.'}
+]},
+{ id:'b37', n:'أ. جابر', tag:'شكوى انتظار', tier:1, said:'أنا واقف في الطابور رقم ٤٠، والرقم الحالي ١٢. ده مش معقول.', opts:[
+  {t:'أنا آسف، وأنا هشوف لو فيه شباك إضافي يفتح عشان نخفف الطابور', s:9, m:7, c:4, r:'تمام، ده حل.'},
+  {t:'الطابور طويل، معلش', s:-8, m:-5, c:-3, r:'معلش؟!'},
+  {t:'استنى زي الباقي', s:-10, m:-6, c:-4, r:'أنا مبسوط إني هنا.'},
+  {t:'هبعتك لشباك تاني', s:3, m:2, c:0, r:'تمام، شكراً.'}
+]}
+);
+
+/* دفعة ١١ — كول سنتر (نكمل ٢٠٠) */
+CUSTOMERS.push(
+{ id:'c144', n:'أ. نشوى', tag:'واتساب', tier:2, said:'أنا عندي خط أرضي في محل، وأنا مش بستخدمه. عايزة أعرف لو أقدر أوقفه وأرجع أستخدمه بعدين.', opts:[
+  {t:'فيه تعليق مؤقت للخط الأرضي لحد ٦ شهور، وهعمله لك من غير رسوم', s:9, m:7, c:4, r:'تمام، ده حل ممتاز.'},
+  {t:'لازم تفضلي دافعة أو تلغي', s:-8, m:-4, c:-3, r:'طب أنا مش بستخدمه.'},
+  {t:'الخط الأرضي مش بيتعلق', s:-7, m:-4, c:-3, r:'إزاي؟ فيه شركات بتعمله.'},
+  {t:'هبعتلك استمارة', s:4, m:2, c:0, r:'تمام.'}
+]},
+{ id:'c145', n:'أ. حسنين', tag:'خط أرضي', tier:1, d:'saidi', said:'أنا عايز أركّب نت في البيت الجديد، والبيت لسه بيتبني. ينفع أطلب دلوقتي؟', opts:[
+  {t:'ينفع تطلب دلوقتي وأحجز التركيب بعد ما الكهربا تتوصل، وأقولك التكلفة', s:9, m:6, c:8, r:'تسلم، كده أنا مرتاح.'},
+  {t:'لازم البيت يخلص الأول', s:-7, m:-4, c:-3, r:'وأنا عايز أحجز مكاني.'},
+  {t:'مفيش تركيب في المباني الجديدة', s:-8, m:-5, c:-4, r:'إزاي؟ كلها جديدة!'},
+  {t:'هبعتلك فني يبص', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c146', n:'أ. مروان', tag:'موبايل', tier:3, said:'أنا بستلم مكالمات من شركة تقولي إن حسابي هيتقفل لو مدفعتش. ده منكم؟', opts:[
+  {t:'مش من قنواتنا الرسمية، وده غالباً نصب. متدفعش، وأنا هسجّل البلاغ وأقولك تتحقق إزاي', s:9, m:9, c:4, r:'شكراً، ده أنقذني.'},
+  {t:'ممكن تكون مننا', s:-9, m:-6, c:-4, r:'ممكن؟!'},
+  {t:'ادفع احتياطي', s:-10, m:-8, c:-4, r:'أدفع لناس مش عارفهم؟'},
+  {t:'هبعتلك رقم رسمي تتحقق منه', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c147', n:'أ. هالة', tag:'واتساب', tier:1, said:'أنا عايزة أعرف لو ممكن أدفع الفاتورة على ٣ أقساط من غير فوايد.', opts:[
+  {t:'فيه تقسيط للفواتير بحد أقصى ٣ أقساط من غير فوايد لو الحساب منتظم', s:9, m:6, c:6, r:'تمام، ده مريح.'},
+  {t:'مفيش تقسيط للفواتير', s:-8, m:-4, c:-3, r:'إزاي؟ أنا سمعت عنه.'},
+  {t:'التقسيط بفوايد ١٠٪', s:0, m:-4, c:0, r:'١٠٪؟ ده كتير.'},
+  {t:'هبعتلك التفاصيل', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c148', n:'أ. عبد الرحمن', tag:'خط أرضي', tier:2, said:'أنا عندي مزرعة صغيرة، والنت بيقطع وقت الري. عايز حل.', opts:[
+  {t:'هقترح حل شبكة خارجية أو شريحة داتا بمقوي إشارة يناسب المزرعة', s:9, m:6, c:8, r:'تمام، ده عملي.'},
+  {t:'النت مش بيوصل للمزارع', s:-9, m:-5, c:-4, r:'إزاي؟ أنا بدفع!'},
+  {t:'غيّر مكان الراوتر', s:3, m:2, c:0, r:'المزرعة كبيرة.'},
+  {t:'هبعتلك فني بفلوس', s:4, m:2, c:20, r:'تمام.'}
+]},
+{ id:'c149', n:'أ. سامحة', tag:'موبايل', tier:3, said:'أنا مشغلة ٥ خطوط باسمي، وعايزة أعرف إزاي أتابع فواتيرهم كلهم في مكان واحد.', opts:[
+  {t:'هجمع الخطوط على حساب واحد بلوحة متابعة واحدة، وتقدري تتحكمي في كل خط', s:9, m:8, c:8, r:'تمام، ده اللي محتاجه.'},
+  {t:'كل خط لوحده', s:-8, m:-5, c:-3, r:'ده مش عملي.'},
+  {t:'تابعيهم من التطبيق', s:2, m:1, c:0, r:'مش متاح.'},
+  {t:'هبعتلك عرض حساب عائلي', s:6, m:4, c:10, r:'تمام.'}
+]},
+{ id:'c150', n:'أ. منصور', tag:'خط أرضي', tier:1, said:'أنا عايز أعرف الفرق بين الخط الأرضي والتليفون الثابت الجديد.', opts:[
+  {t:'هشرحلك الفرق ببساطة وأنهي واحد يناسب استخدامك وتكلفته', s:9, m:5, c:2, r:'تمام، فهمت.'},
+  {t:'الاتنين زي بعض', s:-7, m:-4, c:0, r:'زي بعض إزاي؟'},
+  {t:'الخط الأرضي اتلغى', s:-8, m:-5, c:-3, r:'اتلغى؟ أنا عندي خط!'},
+  {t:'هبعتلك تفاصيل', s:4, m:2, c:0, r:'تمام.'}
+]},
+{ id:'c151', n:'أ. رقية', tag:'واتساب', tier:2, said:'أنا عندي شكوى على سرقة بيانات من رقمي، وبتجيلي رسايل فيها اسمي بالكامل.', opts:[
+  {t:'ده خطير، وأنا هفتح بلاغ فوري، وأقولك تعملي إيه لحماية حساباتك النهاردة', s:9, m:9, c:4, r:'شكراً، أنا خايفة بجد.'},
+  {t:'رسايل عادية', s:-11, m:-8, c:-5, r:'عادية؟ فيها اسمي!'},
+  {t:'احجبي الرقم', s:3, m:2, c:0, r:'هحجبه، بس مش حل.'},
+  {t:'هبعتلك نصائح أمان', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c152', n:'أ. زكي', tag:'خط أرضي', tier:3, said:'أنا عايز أعرف ليه الفاتورة فيها بند اسمه «خدمات إضافية» وأنا مش طالبه.', opts:[
+  {t:'هفتحلك تفصيل البند وأشيل أي خدمة مش مطلوبة وأرجّع المبلغ', s:9, m:9, c:8, r:'تمام، كده أنا مطمن.'},
+  {t:'دي خدمات أساسية', s:-9, m:-6, c:-4, r:'أساسية ومش طالبها؟'},
+  {t:'هشيلها الشهر الجاي', s:3, m:1, c:0, r:'والشهور اللي فاتت؟'},
+  {t:'مش في إيدي أشيلها', s:-8, m:-5, c:-4, r:'طب مين في إيده؟'}
+]},
+{ id:'c153', n:'أ. سعاد', tag:'موبايل', tier:1, said:'أنا عايزة أعرف إزاي أوقف الاشتراك في خدمة الألعاب اللي ابني فعّلها.', opts:[
+  {t:'هوقف الخدمة دلوقتي وأشوف لو فيه مبلغ يتخصم ولو ينفع يترجع', s:9, m:6, c:6, r:'تمام، شكراً.'},
+  {t:'مفيش إيقاف، لازم تفضلي دافعة', s:-9, m:-5, c:-4, r:'إزاي؟!'},
+  {t:'هتوقفيها من التطبيق', s:0, m:-2, c:0, r:'مش لاقياها.'},
+  {t:'هبعتلك خطوات الإيقاف', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c154', n:'أ. شعبان', tag:'خط أرضي', tier:2, said:'أنا عايز أعرف إزاي أشتكي على خطأ في فاتورة من ٣ شهور، وأنا دفعت غلط.', opts:[
+  {t:'هفتح مراجعة للفواتير الثلاثة، ولو فيه مبلغ مدفوع بالزيادة هيرجعلك', s:9, m:8, c:6, r:'تمام، أنا مستني.'},
+  {t:'فاتورة قديمة، مفيش مراجعة', s:-9, m:-6, c:-4, r:'أنا دفعت زيادة!'},
+  {t:'ابعت شكوى مكتوبة', s:2, m:1, c:0, r:'طيب.'},
+  {t:'هحولك للمحاسبة', s:3, m:2, c:0, r:'تمام.'}
+]},
+{ id:'c155', n:'أ. نجوى', tag:'واتساب', tier:1, said:'أنا عندي مشكلة في الكاميرا الأمنية اللي متوصلة بالنت، مش بتبعت إشعارات.', opts:[
+  {t:'هشوف إعدادات الراوتر والمنفذ، ولو محتاج بورت فورواردنج هعمله معاك', s:9, m:6, c:4, r:'تمام، شكراً.'},
+  {t:'الكاميرا مش شغلنا', s:-8, m:-4, c:-3, r:'بس هي على النت بتاعكم.'},
+  {t:'اشتري كاميرا تانية', s:-6, m:-4, c:0, r:'الكاميرا جديدة.'},
+  {t:'هبعتلك فني', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c156', n:'أ. رأفت', tag:'خط أرضي', tier:3, said:'أنا عايز أعرف ليه الخدمة اتقطعت وأنا في نص مكالمة مهمة مع عميل.', opts:[
+  {t:'هشوف سجل الانقطاع وأتأكد من السبب، ولو من عندنا هعتذر وأعوّضك', s:9, m:8, c:6, r:'تمام، بس كانت مكالمة مهمة.'},
+  {t:'انقطاعات بتحصل', s:-9, m:-6, c:-4, r:'وأنا خسرت عميل!'},
+  {t:'المشكلة في خطك', s:-8, m:-5, c:-4, r:'الخط جديد!'},
+  {t:'هفتح تذكرة صيانة', s:5, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c157', n:'أ. سلطان', tag:'موبايل', tier:2, said:'أنا عايز أعرف إزاي أفعل خدمة الاتصال الدولي، محتاج أكلم أهلي برة.', opts:[
+  {t:'هفعّلها دلوقتي وأقولك الأسعار لكل دقيقة وطريقة الاستخدام', s:9, m:6, c:8, r:'تمام، شكراً.'},
+  {t:'مفيش اتصال دولي', s:-8, m:-5, c:-4, r:'إزاي؟ ده خدمة أساسية!'},
+  {t:'هتحتاج خط جديد', s:-4, m:-3, c:0, r:'خط جديد ليه؟'},
+  {t:'هبعتلك الأسعار', s:4, m:3, c:0, r:'تمام.'}
+]},
+{ id:'c158', n:'أ. رحاب', tag:'واتساب', tier:1, said:'أنا عايزة أعرف إزاي أرجع باسورد حسابي لو نسيت الإيميل المسجل.', opts:[
+  {t:'هنعمل تحقق برقم الموبايل ونرجّع الحساب من غير إيميل', s:9, m:6, c:4, r:'تمام، شكراً.'},
+  {t:'مفيش استرجاع من غير إيميل', s:-9, m:-5, c:-4, r:'طب أنا نسيت الإيميل!'},
+  {t:'افتحي حساب جديد', s:-4, m:-3, c:0, r:'وأنا أبدأ من الأول؟'},
+  {t:'هبعتلك كود تحقق', s:5, m:3, c:0, r:'تمام.'}
+]}
+);
+
+/* مواقف مفاجئة إضافية */
+EVENTS.push(
+{ id:'e6', kind:'event', n:'عميل بيسجّل', tag:'⚠ بيسجّل المكالمة', tier:3, said:'أنا باسجّل المكالمة دي، وهنشرها. خلي بالك من كلامك.', opts:[
+  {t:'أهلاً بيك، أنا هتكلم معاك بنفس الاحترام وسجّل براحتك، وأنا هقولك الحل بالتفصيل', s:9, m:9, c:4, r:'كده أنا مطمن، كمّل.'},
+  {t:'ممنوع التسجيل، أنا هقفل السكة', s:-10, m:-6, c:-4, r:'ممنوع؟ ده حقي!'},
+  {t:'سجّل اللي تحبه، أنا مش خايف', s:-4, m:-3, c:0, r:'هسجّل كل حاجة.'},
+  {t:'طيب أنا هتكلم مع مديري الأول', s:2, m:1, c:0, r:'مديرك؟ يعني إنت مش عارف شغلك.'}
+]},
+{ id:'e7', kind:'event', n:'انقطاع شامل', tag:'⚠ كل الأنظمة واقعة', tier:3, said:'أنا مش قادر أدفع ولا أشوف حاجة. النظام عندكم واقع من الصبح، إيه الحكاية؟', opts:[
+  {t:'الانقطاع عندنا فعلاً، وأنا هسجّل بياناتك يدوي وأكمل الطلب أول ما يرجع', s:9, m:8, c:4, r:'طالما فيه بديل، تمام.'},
+  {t:'النظام واقع، مفيش حاجة تتعمل', s:-11, m:-7, c:-5, r:'مفيش حاجة؟!'},
+  {t:'جرب من التطبيق', s:-6, m:-4, c:0, r:'التطبيق كله واقع.'},
+  {t:'اتصل بعد ساعتين', s:-8, m:-5, c:-3, r:'أنا مستني من الصبح!'}
+]},
+{ id:'e8', kind:'event', n:'لاعب مشهور', tag:'⚠ بيطلبك بالاسم', tier:2, said:'أنا فلان اللاعب، عايز أكلم آدم. أنا مش بكلّم أي حد، هو اللي رد عليّا المرة اللي فاتت.', opts:[
+  {t:'أنا آدم، تحت أمرك. هتكلم معاك بنفس الطريقة زي أي عميل، وهحل مشكلتك', s:9, m:8, c:6, r:'أهو ده اللي خلاني أطلبك.'},
+  {t:'مين؟ آدم مش موجود', s:-6, m:-4, c:0, r:'يعني أروح فين؟'},
+  {t:'طبعاً يا كابتن، عندك أولوية على الكل', s:5, m:-5, c:0, r:'أهو ده الكلام.'},
+  {t:'كل العملاء زي بعض، مفيش تمييز', s:-3, m:4, c:0, r:'طيب، بس أنا مش أي حد.'}
+]},
+{ id:'e9', kind:'event', n:'عطل التكييف', tag:'⚠ الدنيا مولّعة', tier:2, said:'(الدوشة عالية) التكييف وقع، والدنيا حر، والزمايل كلهم بيتكلموا بصوت عالي.', opts:[
+  {t:'أنا هطلب من المشرف يظبط الوضع، وهكمّل المكالمة بهدوء مع العميل', s:8, m:8, c:4, r:'كده ينفع، شكراً.'},
+  {t:'أنا هقفل المكالمة لحد ما الدنيا تهدى', s:-9, m:-6, c:-5, r:'قفلت السكة في وشي!'},
+  {t:'أنا هزعّق معاهم، الدنيا مش محتملة', s:-6, m:-7, c:0, r:'إنت كمان بتزعّق؟'},
+  {t:'هكمّل عادي وأنا مش مركز', s:2, m:1, c:0, r:'طيب.'}
+]},
+{ id:'e10', kind:'event', n:'موظف جديد', tag:'⚠ اتدرب عليه', tier:2, said:'(المدير) آدم، معاك موظف جديد النهاردة. خليه يسمع مكالمتك الجاية، وغلطه هيتحسب عليك.', opts:[
+  {t:'تحت أمرك، وأنا هشرح له كل خطوة بصوت واضح وأخليه يسأل', s:8, m:9, c:4, r:'(المدير) كويس، ده اللي عايزه.'},
+  {t:'مش وقته، أنا مشغول', s:-6, m:-6, c:0, r:'(المدير) دي مش رغبة يا آدم.'},
+  {t:'هخليه يسمع بس مش هشرح حاجة', s:2, m:-2, c:0, r:'(المدير) مفيش فايدة فيه كده.'},
+  {t:'هخليه يرد هو وأنا أصحح له', s:6, m:5, c:0, r:'(المدير) خلاص، بس خلي بالك.'}
+]}
+);
+
+/* أنواع المشاكل: بتحدد دور تاني وتالت في المكالمة */
+var KINDS = {
+  billing: {
+    follow: ['وبعدين يعني؟ الفاتورة هتتظبط امتى؟', 'طيب والفلوس اللي دفعتها زيادة دي هترجع إزاي؟', 'أنا مش فاضي أدور على حاجة مش غلطتي.'],
+    opts: [
+      { t: 'هفتح لك تفصيل الفاتورة بند بند وأوريك الزيادة فين', s: 8, m: 6, c: 6, r: 'تمام، وريني.' },
+      { t: 'هعمل لك تعديل فوري وأشيل البند الغلط من الحساب', s: 9, m: 7, c: 4, r: 'كده ينفع.' },
+      { t: 'الزيادة دي استخدام فعلي، مش هنرجعها', s: -9, m: -5, c: -4, r: 'استخدام إيه؟ أنا مش بستخدم!' }
+    ],
+    close: [
+      { t: 'أنا هبعتلك تأكيد مكتوب بالتعديل ورقم متابعة', s: 8, m: 7, c: 4, r: 'كده أنا مطمن، شكراً.' },
+      { t: 'لو عايز تقدم شكوى رسمية أنا هسجلها لك دلوقتي', s: 5, m: 4, c: 0, r: 'طيب، سجلها.' }
+    ]
+  },
+  outage: {
+    follow: ['والفني هييجي امتى بالظبط؟ أنا مش قادر أستنى أسبوع.', 'أنا شغال من البيت، كل ساعة من غير نت بتكلفني.', 'يعني المشكلة عندكم ولا في جهازي؟'],
+    opts: [
+      { t: 'هفتح طلب صيانة بأولوية وأقولك نافذة الوصول بالساعة', s: 9, m: 7, c: 6, r: 'تمام، مستني.' },
+      { t: 'هشخّص الخط عن بعد دلوقتي ونشوف لو ينفع نحلها من غير زيارة', s: 8, m: 6, c: 4, r: 'لو ينفع يبقى أحسن.' },
+      { t: 'الفني بييجي في أي وقت، مفيش مواعيد', s: -10, m: -6, c: -4, r: 'أستنى يوم كامل؟!' }
+    ],
+    close: [
+      { t: 'هخليك على متابعة شخصية وأتصل بك بعد الإصلاح', s: 8, m: 7, c: 4, r: 'كده أنا مرتاح.' },
+      { t: 'هخصم أيام الانقطاع من فاتورة الشهر', s: 7, m: 5, c: -20, r: 'على الأقل حاجة.' }
+    ]
+  },
+  package: {
+    follow: ['والباقة دي أحسن من اللي عندي إزاي بالظبط؟', 'أنا مش عايز أدفع أكتر وأنا مش حاسس بفرق.', 'طيب لو جربتها ومش عاجبتني؟'],
+    opts: [
+      { t: 'هقارن الباقتين على استخدامك الفعلي بالأرقام', s: 9, m: 6, c: 4, r: 'كده أنا فاهم.' },
+      { t: 'هجربها معاك شهر، ولو مش عاجبتك ترجع لباقتك القديمة', s: 8, m: 7, c: 0, r: 'كده مفيش خسارة.' },
+      { t: 'الأعلى دايمًا أحسن، خدها وخلاص', s: -8, m: -5, c: 0, r: 'على إيه بالظبط؟' }
+    ],
+    close: [
+      { t: 'هبعتلك مقارنة مكتوبة قبل ما توافق', s: 8, m: 6, c: 0, r: 'تمام.' },
+      { t: 'هفعّلها لك من بكرة لو موافق', s: 7, m: 6, c: 10, r: 'ماشي.' }
+    ]
+  },
+  complaint: {
+    follow: ['وإيه الضمان إن ده مش هيتكرر؟', 'أنا مش عايز اعتذار، أنا عايز حل.', 'الموظف ده بيتعامل مع الناس كده على طول؟'],
+    opts: [
+      { t: 'هفتح شكوى رسمية بالاسم وهتابعها بنفسي وأرد عليك', s: 9, m: 8, c: 4, r: 'كده أنا مطمن.' },
+      { t: 'هبلغ المشرف حالاً وأخليك تكلمه لو تحب', s: 7, m: 6, c: 0, r: 'تمام، وصلني.' },
+      { t: 'الموظف كان بيعمل شغله، مفيش مشكلة', s: -11, m: -8, c: -4, r: 'شغله إنه يزعّق؟' }
+    ],
+    close: [
+      { t: 'هبعتلك نتيجة التحقيق في مكالمة متابعة', s: 8, m: 7, c: 0, r: 'تمام.' },
+      { t: 'هعملك تعويض رمزي على inconvenience', s: 6, m: 2, c: -30, r: 'مش ده المهم، بس شكراً.' }
+    ]
+  },
+  docs: {
+    follow: ['والورق الناقص ده بيجيبوه منين؟', 'أنا جاي من بعيد، مفيش طريقة تخلص النهاردة؟', 'وممكن يتأخر قد إيه؟'],
+    opts: [
+      { t: 'هقولك المستند المطلوب ومكانه بالظبط، وأجهز باقي الملف دلوقتي', s: 9, m: 7, c: 4, r: 'تمام، كده واضح.' },
+      { t: 'ممكن نمشيها بإقرار بدل المستند لحد ما تجيبه', s: 6, m: 4, c: 0, r: 'ده هيسهل عليّا.' },
+      { t: 'مفيش استثناءات، لازم الورق كامل', s: -8, m: -3, c: 0, r: 'وأنا أجيبها إزاي؟' }
+    ],
+    close: [
+      { t: 'هحجزلك ميعاد وأبعتلك قائمة الورق رسالة', s: 8, m: 7, c: 4, r: 'شكراً.' },
+      { t: 'هخلي زميلي يتابع معاك لحد ما تخلص', s: 7, m: 5, c: 0, r: 'تمام.' }
+    ]
+  },
+  fraud: {
+    follow: ['إنت بتتهمني؟ أنا مش حرامي.', 'طب لو مش هتعملها، مين هيعملها؟', 'أنا محتاج الخدمة دي، مش عايز محاضرات.'],
+    opts: [
+      { t: 'أنا مش باتهمك، بس الإجراء ده بيحميك إنت قبل أي حد', s: 8, m: 9, c: 0, r: 'طيب… فهمت.' },
+      { t: 'مش هقدر أمشيها، وأنا هبلغ المشرف لو حاولت تاني', s: 5, m: 8, c: 0, r: 'خلاص، خلاص.' },
+      { t: 'خلاص مش هسأل، هعملها وأنا ساكت', s: -6, m: -12, c: 0, r: 'أهو ده الكلام.' }
+    ],
+    close: [
+      { t: 'لو جبت الورق الصح أنا هخلصلك كل حاجة في نفس اليوم', s: 8, m: 8, c: 0, r: 'تمام، هجيبه.' },
+      { t: 'هسجل المحاولة في النظام وأمشيها بالقانون', s: 4, m: 9, c: 0, r: 'طيب.' }
+    ]
+  }
+};
+function kindOf(item) {
+  var t = (item.tag || '') + ' ' + (item.n || '');
+  if (/تزوير|توقيع|بيانات|رشوة|كارت|دفع بكارت|تسريب|ميراث|وكيل|إمضاء/.test(t)) return 'fraud';
+  if (/فاتورة|دفع|خصم|استهلاك|حساب|قرض|إيصال|تحويل|رصيد|فلوس|معاش|سحب/.test(t)) return 'billing';
+  if (/عطل|نت|خط|تقطيع|راوتر|تغطية|شبكة|كهربا|تكييف|سيستم/.test(t)) return 'outage';
+  if (/باقة|ترقية|عرض|اشتراك|تجوال|باقة رقم/.test(t)) return 'package';
+  if (/شكوى|موظف|انتظار|تأخير|زمالة|شات|تقييم/.test(t)) return 'complaint';
+  return 'docs';
+}
+</script>
+<script>/* محرك اللعبة: منطق بحت بدون DOM */
+var MOW = (function () {
+  var KEY = 'mowazaf_v1';
+  var BASE = 300;
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var MISSIONS = [
+    { id: 'm1', text: 'خلّي رضا العملاء ٧٥ أو أكتر', test: function (s, r) { return r.sat >= 75; }, bonus: 60 },
+    { id: 'm2', text: 'من غير ولا رد وحش النهاردة', test: function (s, r) { return s.dayWorst >= 0; }, bonus: 80 },
+    { id: 'm3', text: 'تقييم المدير ٧٥ أو أكتر', test: function (s, r) { return r.mgr >= 75; }, bonus: 60 },
+    { id: 'm4', text: 'أحسن مكالمة تجيب +٩ رضا', test: function (s, r) { return s.dayBest >= 9; }, bonus: 50 },
+    { id: 'm5', text: 'من غير أي خصم من المرتب', test: function (s, r) { return s.dayCash >= 0; }, bonus: 70 },
+    { id: 'm6', text: 'خلّص الشيفت كله من غير ما تفقد عميل', test: function (s, r) { return r.score >= 70; }, bonus: 90 }
+  ];
+  function newState() {
+    return {
+      v: 1, mode: 'cc', day: 1, money: 0, sat: 70, mgr: 70,
+      totalCalls: 0, totalCash: 0, dayCash: 0, dayBest: 0, dayWorst: 0,
+      skills: { persuade: 20, listen: 20, solve: 20 }, level: 1,
+      rSum: 0, mSum: 0, rN: 0, seed: Math.floor(Math.random() * 1e9), mission: null,
+      queue: [], idx: 0, done: false, dayDone: false, history: []
+    };
+  }
+  function poolFor(day, mode) {
+    var src = mode === 'branch' ? BRANCH : CUSTOMERS;
+    if (day === 1) return src.filter(function (c) { return c.tier === 1; });
+    if (day === 2) return src.filter(function (c) { return c.tier <= 2; });
+    if (day === 3) return src.filter(function (c) { return c.tier === 2; });
+    if (day === 4) return src.filter(function (c) { return c.tier <= 3 && c.tier >= 2; });
+    return src.filter(function (c) { return c.tier === 3 || c.tier === 2; });
+  }
+  function shuffle(arr, rand) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function buildQueue(day, rand, mode) {
+    var d = DAYS[day - 1];
+    var pool = shuffle(poolFor(day, mode), rand);
+    var n = mode === 'branch' ? Math.max(3, d.calls - 1) : d.calls;
+    var q = [], k = 0;
+    for (var i = 0; i < n; i++) {
+      q.push({ kind: 'call', item: pool[k % pool.length], order: shuffle([0, 1, 2, 3], rand) }); k++;
+    }
+    var evCount = day <= 2 ? 1 : 2;
+    var evs = shuffle(EVENTS, rand).slice(0, evCount);
+    for (var e = 0; e < evs.length; e++) {
+      var pos = 1 + Math.floor(rand() * Math.max(1, q.length - 1));
+      q.splice(pos, 0, { kind: 'event', item: evs[e], order: shuffle([0, 1, 2, 3], rand) });
+    }
+    return q;
+  }
+  function startDay(s, rand) {
+    rand = rand || mulberry32((s.seed || 1) + s.day * 7919 + s.totalCalls * 13);
+    if (!s.mission || s.mission.day !== s.day) {
+      var m = MISSIONS[Math.floor(rand() * MISSIONS.length)];
+      s.mission = { id: m.id, text: m.text, bonus: m.bonus, day: s.day };
+    }
+    s.queue = buildQueue(s.day, rand, s.mode);
+    s.idx = 0; s.dayDone = false;
+    s.dayCash = 0; s.dayBest = 0; s.dayWorst = 0;
+    s.rSum = 0; s.mSum = 0; s.rN = 0; s.lastRep = null;
+    s.sat = 70; s.mgr = 70;
+    return s;
+  }
+  function rate(o) {
+    return {
+      sat: clamp(Math.round(50 + 4 * o.s + o.m), 0, 100),
+      mgr: clamp(Math.round(50 + 6 * o.m + o.s), 0, 100)
+    };
+  }
+  function current(s) {
+    if (s.dayDone || s.idx >= s.queue.length) return null;
+    return s.queue[s.idx];
+  }
+  function conv(s) {
+    var c = current(s);
+    if (!c) return null;
+    if (!c.ktype) c.ktype = kindOf(c.item);
+    if (typeof c.turn !== 'number') c.turn = 0;
+    return c;
+  }
+  function step(s) {
+    var c = conv(s);
+    if (!c) return null;
+    var K = KINDS[c.ktype] || KINDS.docs;
+    if (c.turn === 0) return { line: c.item.said, opts: c.item.opts, phase: 'open', who: c.item.n };
+    if (c.turn === 1) {
+      var f = K.follow[(c.item.id.length + c.item.id.charCodeAt(1)) % K.follow.length];
+      return { line: (c.lastR ? c.lastR + ' ' : '') + f, opts: K.opts, phase: 'middle', who: c.item.n };
+    }
+    return { line: (c.lastR ? c.lastR + ' ' : '') + 'طيب… وإيه اللي هيحصل دلوقتي بالظبط؟', opts: K.close, phase: 'close', who: c.item.n };
+  }
+  function toneAdj(tone, item) {
+    var hard = item.kind === 'event' || item.tier >= 2;
+    if (tone === 'firm') return { s: hard ? 3 : -2, m: hard ? 1 : -3 };
+    if (tone === 'play') return { s: hard ? -4 : 3, m: hard ? -3 : 1 };
+    return { s: hard ? 1 : 2, m: 2 };
+  }
+  function applyChoice(s, choice, tone) {
+    var c = conv(s);
+    var st = step(s);
+    var o = st.opts[choice];
+    var t = toneAdj(tone || 'calm', c.item);
+    if (s.buff) { t = { s: t.s + (s.buff.sat || 0), m: t.m + (s.buff.mgr || 0) }; s.buff = null; }
+    o = { s: o.s + t.s, m: o.m + t.m, c: o.c, r: o.r, t: tone || 'calm' };
+    var r = rate(o);
+    s.rSum += r.sat; s.mSum += r.mgr; s.rN++;
+    if (s.skills) {
+      s.skills.persuade = clamp(s.skills.persuade + Math.round(Math.max(0, o.s) / 3), 0, 100);
+      s.skills.listen = clamp(s.skills.listen + (o.m > 0 ? 1 : 0), 0, 100);
+      s.skills.solve = clamp(s.skills.solve + (r.sat >= 70 ? 1 : 0), 0, 100);
+    }
+    s.sat = Math.round(s.rSum / s.rN);
+    s.mgr = Math.round(s.mSum / s.rN);
+    s.money += o.c; s.dayCash += o.c; s.totalCash += o.c;
+    s.totalCalls++;
+    if (o.s > s.dayBest) s.dayBest = o.s;
+    if (o.s < s.dayWorst) s.dayWorst = o.s;
+    s.history.push({ day: s.day, n: c.item.n, s: o.s, m: o.m, c: o.c, turn: c.turn });
+    c.lastR = o.r;
+    if (c.turn >= 2) { s.idx++; }
+    else { c.turn++; }
+    return { s: o.s, m: o.m, c: o.c, r: o.r, t: o.t, turn: c.turn - 1, convDone: c.turn >= 3 };
+  }
+  function timeout(s) {
+    var it = current(s).item;
+    s.rSum += 6; s.mSum += 4; s.rN++;
+    s.sat = Math.round(s.rSum / s.rN);
+    s.mgr = Math.round(s.mSum / s.rN);
+    s.money -= 8; s.dayCash -= 8; s.totalCash -= 8;
+    s.totalCalls++;
+    if (s.dayWorst > -11) s.dayWorst = -11;
+    s.history.push({ day: s.day, n: it.n, s: -11, m: -7, c: -8, to: true });
+    s.idx++;
+    return { s: -11, m: -7, c: -8, r: 'العميل زهق من الانتظار وقفل السكة.' };
+  }
+  function isDayOver(s) { return s.idx >= s.queue.length; }
+  function finishDay(s) {
+    if (s.dayDone && s.lastRep) return s.lastRep;
+    var d = DAYS[s.day - 1];
+    var base = BASE + (s.day - 1) * 25;
+    var score = Math.round((s.sat * 0.6) + (s.mgr * 0.4));
+    var basePay = Math.round(base * (0.55 + 0.45 * score / 100));
+    var earn = Math.max(0, basePay + s.dayCash);
+    var tier = score >= 80 ? 'hi' : score >= 58 ? 'mid' : 'lo';
+    var rep = {
+      day: s.day, calls: d.calls, mode: s.mode, sat: s.sat, mgr: s.mgr, score: score,
+      base: base, basePay: basePay, bonus: s.dayCash, earn: earn, tier: tier,
+      msg: MSG[tier][Math.min(s.day - 1, 4)],
+      best: s.dayBest, worst: s.dayWorst, final: s.day >= DAYS.length
+    };
+    var mission = s.mission || null;
+    if (mission) {
+      var mdef = MISSIONS.filter(function (x) { return x.id === mission.id; })[0];
+      mission.met = mdef ? mdef.test(s, rep) : false;
+      if (mission.met) { earn += mission.bonus; }
+    }
+    // زمايل + ليدر بورد اليوم
+    var cr = mulberry32((s.seed || 1) + s.day * 101);
+    var mates = [
+      { n: 'هشام', score: 62 + Math.floor(cr() * 30) },
+      { n: 'نيرة', score: 66 + Math.floor(cr() * 28) },
+      { n: 'أ. سامح', score: 70 + Math.floor(cr() * 25) }
+    ];
+    var board = mates.concat([{ n: 'أنت', score: score, me: true }]).sort(function (a, b) { return b.score - a.score; });
+    rep.board = board;
+    rep.rank = 1 + board.findIndex(function (x) { return x.me; });
+    rep.prevScore = s.prevScore || null;
+    s.prevScore = score;
+    rep.mission = mission;
+    rep.skills = s.skills || null;
+    var LV = ['موظف جديد', 'موظف', 'موظف أول', 'مسؤول فريق'];
+    if (score >= 78 && s.level < 4) { s.level++; rep.promoted = LV[s.level - 1]; }
+    rep.level = s.level;
+    rep.levelName = LV[s.level - 1];
+    if (rep.final && s.sat >= 90) { earn += 200; rep.weekBonus = 200; }
+    rep.earn = earn;
+    s.money += earn;
+    s.dayDone = true;
+    s.lastRep = rep;
+    if (s.day >= DAYS.length) s.done = true;
+    return rep;
+  }
+  function nextDay(s) { s.day++; s.startDay = true; s.dayDone = false; return s; }
+  function save(s, store) {
+    try { (store || window.localStorage).setItem(KEY, JSON.stringify(s)); return true; }
+    catch (e) { return false; }
+  }
+  function load(store) {
+    try {
+      var raw = (store || window.localStorage).getItem(KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || s.v !== 1 || typeof s.day !== 'number') return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function clear(store) {
+    try { (store || window.localStorage).removeItem(KEY); } catch (e) {}
+  }
+  return {
+    KEY: KEY, BASE: BASE, newState: newState, buildQueue: buildQueue, startDay: startDay,
+    current: current, applyChoice: applyChoice, timeout: timeout, isDayOver: isDayOver,
+    LEVELS: ['موظف جديد', 'موظف', 'موظف أول', 'مسؤول فريق'], toneAdj: toneAdj, MISSIONS: MISSIONS, step: step, kindOf: kindOf, finishDay: finishDay, nextDay: nextDay, save: save, load: load, clear: clear, clamp: clamp, rate: rate
+  };
+})();
+if (typeof module !== 'undefined') module.exports = MOW;
+</script>
+<script>/* واجهة موظف ويز — نسخة ٢ (من الصفر) */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function toAr(v) { return String(v).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function signed(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + toAr(Math.abs(v)); }
+  function hash(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 997; return h; }
+
+  var s = null, muted = false, audioEl = null, tone = 'calm';
+  var DAYMETA = (typeof DAYS !== 'undefined') ? DAYS : [];
+  var tab = 'data', thread = [], threadIdx = -1, mode = 'cc';
+
+  function show(id) {
+    var all = document.querySelectorAll('.screen');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('on');
+    $(id).classList.add('on');
+  }
+
+  /* ---------- صوت ---------- */
+  function stopSound() {
+    try { if (audioEl) audioEl.pause(); } catch (e) {}
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  }
+  function tts(text, lineEl) {
+    if (muted || !window.speechSynthesis || !text) return;
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-EG'; u.rate = 0.95; u.pitch = 0.95;
+      var ws = lineEl ? lineEl.querySelectorAll('.w') : [];
+      if (ws.length) {
+        u.onboundary = function (ev) {
+          if (ev.name && ev.name !== 'word') return;
+          var idx = Math.min(ws.length - 1, Math.round((ev.charIndex / text.length) * ws.length));
+          for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i <= idx);
+        };
+      }
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function play(file, fallbackText, lineEl) {
+    if (muted) return;
+    stopSound();
+    audioEl = new Audio(file);
+    var ws = lineEl ? lineEl.querySelectorAll('.w') : [];
+    audioEl.onerror = function () { tts(fallbackText, lineEl); };
+    audioEl.ontimeupdate = function () {
+      if (!ws.length || !audioEl.duration) return;
+      var idx = Math.min(ws.length - 1, Math.floor((audioEl.currentTime / audioEl.duration) * ws.length));
+      for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i <= idx);
+    };
+    audioEl.onended = function () {
+      for (var i = 0; i < ws.length; i++) ws[i].classList.remove('on');
+    };
+    var p = audioEl.play();
+    if (p && p.catch) p.catch(function () { tts(fallbackText, lineEl); });
+  }
+  function sayCustomer(text, item, turn) {
+    play('audio/' + item.id + '.mp3', text);
+  }
+  function sayReply(item, idx) {
+    play('../audio/r-' + item.id + '-' + (idx + 1) + '.mp3', '');
+  }
+
+  /* ---------- كارت الموظف ---------- */
+  function emp() { try { return JSON.parse(localStorage.getItem('mow_emp2') || '{}') || {}; } catch (e) { return {}; } }
+  function setEmp(v) { try { localStorage.setItem('mow_emp2', JSON.stringify(v)); } catch (e) {} }
+  function empName() { var e = emp(); return e.n || 'موظف جديد'; }
+
+  /* ---------- البداية ---------- */
+  function home() {
+    var saved = MOW.load();
+    var nc = $('note-cc'), nb = $('note-br');
+    if (nc) nc.textContent = saved && !saved.done && saved.mode !== 'branch' ? 'في تقدّم — يوم ' + toAr(saved.day) : 'لسه مبأتش المسار ده';
+    if (nb) nb.textContent = saved && !saved.done && saved.mode === 'branch' ? 'في تقدّم — يوم ' + toAr(saved.day) : 'لسه مبأتش المسار ده';
+    show('sc-home');
+  }
+
+  /* ---------- العقد ---------- */
+  function openContract(m) {
+    mode = m || 'cc';
+    var e = emp();
+    $('ct-name').value = e.n || '';
+    var gs = $('ct-gender').querySelectorAll('button');
+    for (var i = 0; i < gs.length; i++) {
+      gs[i].classList.toggle('on', (gs[i].getAttribute('data-g') || 'm') === (e.g || 'm'));
+      gs[i].onclick = function () {
+        var all = $('ct-gender').querySelectorAll('button');
+        for (var j = 0; j < all.length; j++) all[j].classList.remove('on');
+        this.classList.add('on');
+      };
+    }
+    kv($('ct-rows'), [
+      ['المسمى', mode === 'branch' ? 'موظف شباك' : 'موظف كول سنتر'],
+      ['القسم', mode === 'branch' ? 'مسار الفرع' : 'مسار خدمة العملاء'],
+      ['المرتب الأساسي', toAr(1800) + ' ج + بونص'],
+      ['الوردية', '٩ الصبح — ٥ العصر']
+    ]);
+    show('sc-contract');
+  }
+  function kv(box, rows) {
+    box.innerHTML = '';
+    rows.forEach(function (r) {
+      var d = document.createElement('div');
+      d.className = 'row';
+      d.innerHTML = '<span></span><b></b>';
+      d.querySelector('span').textContent = r[0];
+      d.querySelector('b').textContent = r[1];
+      box.appendChild(d);
+    });
+  }
+
+  /* ---------- المذكرة ---------- */
+  function openMemo() {
+    var d = DAYMETA[s.day - 1] || DAYMETA[0];
+    $('mm-to').textContent = empName();
+    $('mm-day').textContent = 'اليوم ' + toAr(s.day) + ' — ' + (s.mode === 'branch' ? 'مسار الفرع' : 'مسار الكول سنتر');
+    $('mm-text').textContent = d.brief;
+    var rows = [['مكالمات النهاردة', toAr(s.queue.length) + (s.mode === 'branch' ? ' حالة' : ' مكالمة')],
+                ['هدف الرضا', toAr(80) + ' من ١٠٠'],
+                ['مكافأة اليوم', 'حسب تقييم المدير']];
+    if (s.mission) rows.push(['مهمة اليوم', s.mission.text + ' (+' + toAr(s.mission.bonus) + ' ج)']);
+    kv($('mm-rows'), rows);
+    var Q = ['الشغل مش صعب، بس العميل اللي مصمم يزعّلك بيخلي اليوم طويل.',
+             'القاعدة الأولى: اسمع للآخر. التانية: متوعدش بحاجة مش مكتوبة في السيستم.',
+             'المدير بيسمع المكالمات. خلّي ضميرك مرتاح.',
+             'كل شكوى بتتحل النهاردة، بتوفر عشر مكالمات بكرة.'];
+    $('mm-quote').textContent = '«' + Q[(s.day - 1) % Q.length] + '»';
+    show('sc-memo');
+  }
+
+  /* ---------- حقائق السيستم ---------- */
+  function facts(it) {
+    if (it.crm && it.crm.length) return it.crm;
+    var h = hash(it.id);
+    if (s.mode === 'branch') return [
+      'الاسم في السجل: ' + it.n,
+      'الرقم القومي: ٢٩' + (100000 + h % 899999) + '٠' + (10 + h % 89),
+      'العنوان: طنطا — ' + ['شارع البحر', 'شارع الجيش', 'شارع سعيد', 'حي الجامعة'][h % 4],
+      'معاملات آخر ٣ شهور: ' + toAr(1 + h % 5),
+      'شكاوى مفتوحة: ' + toAr(it.tier > 2 ? 2 : h % 2)
+    ];
+    return [
+      'الاسم في السجل: ' + it.n,
+      'الرقم: ٠١' + (h % 3) + '·' + (20000000 + h * 7919 % 79999999),
+      'نوع الحساب: ' + (it.tag || 'خط أرضي'),
+      'الباقة: ' + ['الإنترنت المنزلي ٢٠٠ جيجا', 'باقة الموبايل ١٥٠', 'الخط الأرضي + النت'][h % 3],
+      'تاريخ التفعيل: ٢٠' + (10 + h % 15) + '/' + (1 + h % 12),
+      'آخر دفع: ' + (['متأخر سداد', 'مدفوع', 'مدفوع'][h % 3]) + ' — ' + toAr(1 + h % 28) + ' يوم',
+      'طريقة الدفع: ' + ['كارت', 'فوري', 'محفظة'][h % 3],
+      'الاستهلاك الشهر ده: ' + toAr(30 + h % 65) + '%',
+      'رصيد الباقة: ' + toAr(h % 40) + ' جيجا',
+      'آخر فاتورة: ' + toAr(180 + h % 300) + ' ج',
+      'شكاوى مفتوحة: ' + toAr(h % 3)
+    ];
+  }
+  function sysTab(name) {
+    tab = name;
+    var btns = $('sys-tabs').querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-tab') === name);
+    renderSys();
+  }
+  function renderSys() {
+    var c = s && MOW.current(s);
+    var box = $('sys-body');
+    if (!c) { box.innerHTML = '<div class="snote">مفيش مكالمة شغالة.</div>'; return; }
+    var it = c.item, f = facts(it);
+    var pick = [];
+    if (tab === 'data') pick = [f[0], f[1], f[2]];
+    else if (tab === 'line') pick = [f[3], f[4], f[2]];
+    else if (tab === 'use') pick = [f[7], f[8], f[6]];
+    else if (tab === 'bill') pick = [f[9], f[5], f[6]];
+    else pick = ['الشكوى المسجلة: ' + (it.said || '').slice(0, 70), 'الأولوية: ' + (it.tier >= 3 ? 'عالية' : it.tier === 2 ? 'متوسطة' : 'عادية'),
+                 'رقم التذكرة: ' + toAr(1000 + s.idx * 13 + s.day), 'القسم: ' + (s.mode === 'branch' ? 'شباك الفرع' : 'خدمة عملاء')];
+    box.innerHTML = '';
+    pick.forEach(function (line) {
+      var k = line.indexOf(':');
+      var d = document.createElement('div');
+      d.className = 'srow';
+      d.innerHTML = '<span></span><b></b>';
+      d.querySelector('span').textContent = k > 0 ? line.slice(0, k) : '—';
+      d.querySelector('b').textContent = k > 0 ? line.slice(k + 1).trim() : line;
+      box.appendChild(d);
+    });
+    if (tab === 'data') {
+      var extra = document.createElement('div');
+      extra.className = 'snote';
+      extra.textContent = 'كل ما تسأل العميل وتتأكد، سجّل في الشكوى قبل ما تقفل.';
+      box.appendChild(extra);
+    }
+  }
+
+  /* ---------- الوردية ---------- */
+  function begin(m) {
+    mode = m || 'cc';
+    var saved = MOW.load();
+    if (saved && !saved.done && (saved.mode || 'cc') === mode) s = saved;
+    else { s = MOW.newState(); s.mode = mode; MOW.startDay(s); MOW.save(s); }
+    if (MOW.isDayOver(s)) { report(); return; }
+    thread = []; threadIdx = -1;
+    show('sc-shift');
+    renderCall();
+  }
+
+  function hud() {
+    $('st-day').textContent = 'اليوم ' + toAr(s.day);
+    $('st-calls').textContent = toAr(Math.min(s.idx + 1, s.queue.length)) + ' من ' + toAr(s.queue.length);
+    $('st-cash').textContent = signed(s.dayCash) + ' ج';
+    $('bar-sat').style.width = s.sat + '%';
+    $('bar-mgr').style.width = s.mgr + '%';
+    $('v-sat').textContent = toAr(s.sat);
+    $('v-mgr').textContent = toAr(s.mgr);
+    $('flavor').textContent = (s.mode === 'branch' ? 'شباك الفرع' : 'قسم الكول سنتر') + ' — كابينة ' + toAr(1 + s.idx % 4) +
+      ' — تذكرة #' + toAr(101 + s.idx * 7 + s.day);
+  }
+
+  function bubble(text, who) {
+    var d = document.createElement('div');
+    d.className = 'tbub';
+    var ln = document.createElement('span');
+    ln.className = 'tline';
+    text.split(/\s+/).forEach(function (w, i) {
+      if (i) ln.appendChild(document.createTextNode(' '));
+      var sp = document.createElement('span');
+      sp.className = 'w';
+      sp.textContent = w;
+      ln.appendChild(sp);
+    });
+    var sm = document.createElement('small');
+    sm.textContent = who;
+    d.appendChild(ln); d.appendChild(sm);
+    return d;
+  }
+
+  function renderCall() {
+    var c = MOW.current(s);
+    if (!c) { report(); return; }
+    var st = MOW.step(s), it = c.item;
+    hud();
+    if (threadIdx !== s.idx) { thread = []; threadIdx = s.idx; }
+    $('c-name').textContent = it.n;
+    $('c-line').textContent = (it.tag || 'خط أرضي') + ' · ' + (s.mode === 'branch' ? 'عميل الشباك' : 'عميل');
+    if (!thread.length || thread[thread.length - 1].text !== st.line) thread.push({ text: st.line, who: it.n });
+    var t = $('thread');
+    t.innerHTML = '';
+    thread.forEach(function (m) { t.appendChild(bubble(m.text, m.who)); });
+    t.scrollTop = t.scrollHeight;
+
+    renderSys();
+
+    var box = $('opts');
+    box.innerHTML = '';
+    var order = shuffle(st.opts.length);
+    order.forEach(function (k, i) {
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = '<span class="num"></span><span class="txt"></span>';
+      b.querySelector('.num').textContent = toAr(i + 1);
+      b.querySelector('.txt').textContent = st.opts[k].t;
+      b.addEventListener('click', function () { pick(k); });
+      box.appendChild(b);
+    });
+    $('after').classList.add('hidden');
+    box.classList.remove('hidden');
+    var lastB = t.lastElementChild ? t.lastElementChild.querySelector('.tline') : null;
+    sayCustomer(st.line, it, lastB);
+  }
+
+  function shuffle(n) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+
+  function pick(k) {
+    var c = MOW.current(s);
+    var it = c.item;
+    var st = MOW.step(s);
+    var chosen = st.opts[k];
+    var r = MOW.applyChoice(s, k, tone);
+    MOW.save(s);
+    thread.push({ text: chosen.t, who: 'الموظف' });
+    var t = $('thread');
+    t.innerHTML = '';
+    thread.forEach(function (m) { t.appendChild(bubble(m.text, m.who)); });
+    t.scrollTop = t.scrollHeight;
+    sayReply(it, k, t.lastElementChild ? t.lastElementChild.querySelector('.tline') : null);
+    $('opts').classList.add('hidden');
+    var d = $('deltas');
+    d.innerHTML = '';
+    [['رضا', r.s], ['مدير', r.m], ['فلوس', r.c]].forEach(function (p) {
+      var i = document.createElement('i');
+      i.className = p[1] >= 0 ? 'up' : 'dn';
+      i.textContent = p[0] + ' ' + signed(p[1]);
+      d.appendChild(i);
+    });
+    var nx = $('btn-next');
+    nx.textContent = MOW.isDayOver(s) ? 'خلص اليوم — شوف التقرير' : 'المكالمة اللي بعدها';
+    nx.onclick = function () { if (MOW.isDayOver(s)) report(); else renderCall(); };
+    $('after').classList.remove('hidden');
+    hud();
+  }
+
+  /* ---------- التقرير ---------- */
+  function report() {
+    var rep = MOW.finishDay(s);
+    MOW.save(s);
+    $('rp-title').textContent = rep.final ? 'تقرير الأسبوع' : 'تقرير اليوم ' + toAr(rep.day);
+    $('rp-sub').textContent = rep.final ? 'خلصت ' + toAr(DAYMETA.length) + ' أيام شغل' : 'شيفت ' + toAr(rep.calls) + (rep.mode === 'branch' ? ' حالة خلص' : ' مكالمة خلص');
+    var grade = rep.score >= 85 ? 'ممتاز' : rep.score >= 70 ? 'جيد جداً' : rep.score >= 50 ? 'مقبول' : 'ضعيف';
+    var rows = [
+      ['رضا العملاء', toAr(rep.sat) + ' من ١٠٠'],
+      ['تقييم المدير', toAr(rep.mgr) + ' من ١٠٠'],
+      ['التقييم العام', toAr(rep.score) + ' من ١٠٠ — ' + grade],
+      ['المرتب بعد الأداء', toAr(rep.basePay) + ' ج'],
+      ['بونص / خصم', signed(rep.bonus) + ' ج'],
+      ['كسبت النهاردة', toAr(rep.earn) + ' ج'],
+      ['إجمالي فلوسك', toAr(s.money) + ' ج']
+    ];
+    if (rep.mission) rows.push(['مهمة اليوم', rep.mission.met ? 'تمت +' + toAr(rep.mission.bonus) + ' ج' : 'فايتة']);
+    kv($('rp-rows'), rows);
+    $('rp-msg').textContent = (rep.promoted ? '🎉 مبروك! اترقّيت لـ' + rep.promoted + '. ' : '') + (rep.final ? (typeof FINALE !== 'undefined' ? FINALE[rep.tier] : 'خلصت الأسبوع.') : rep.msg);
+    $('rp-note').textContent = rep.board ? 'ترتيبك النهاردة ' + toAr(rep.rank) + ' من ' + toAr(rep.board.length) : '';
+    $('rp-next').textContent = rep.final ? 'ابدأ من الأول' : 'ابدأ اليوم اللي بعده';
+    $('rp-next').onclick = function () {
+      if (rep.final) { MOW.clear(); home(); return; }
+      MOW.nextDay(s); MOW.save(s); thread = []; threadIdx = -1; show('sc-shift'); renderCall();
+    };
+    $('rp-again').classList.add('hidden');
+    show('sc-report');
+  }
+
+  /* ---------- ربط ---------- */
+  function boot() {
+    $('w-start').onclick = home;
+    $('sc-welcome').onclick = home;
+    var pb = document.querySelectorAll('.path-btn');
+    for (var i = 0; i < pb.length; i++) pb[i].onclick = function () { openContract(this.getAttribute('data-mode')); };
+    $('ct-go').onclick = function () {
+      var nm = ($('ct-name').value || '').trim().slice(0, 18) || 'موظف جديد';
+      var on = $('ct-gender').querySelector('button.on');
+      setEmp({ n: nm, g: on ? on.getAttribute('data-g') : 'm' });
+      var saved = MOW.load();
+      if (saved && !saved.done && (saved.mode || 'cc') === mode) { s = saved; if (!MOW.isDayOver(s)) { thread = []; threadIdx = -1; show('sc-shift'); renderCall(); return; } }
+      s = MOW.newState(); s.mode = mode; MOW.startDay(s); MOW.save(s);
+      openMemo();
+    };
+    $('mm-go').onclick = function () { thread = []; threadIdx = -1; show('sc-shift'); renderCall(); };
+    $('c-hear').onclick = function () {
+      var c = MOW.current(s); if (!c) return;
+      var tb = $('thread').lastElementChild;
+      sayCustomer(MOW.step(s).line, c.item, tb ? tb.querySelector('.tline') : null);
+    };
+    $('st-sound').onclick = function () {
+      muted = !muted;
+      $('st-sound').textContent = muted ? '🔇' : '🔊';
+      if (muted) stopSound();
+    };
+    var tb = $('sys-tabs').querySelectorAll('button');
+    for (var j = 0; j < tb.length; j++) tb[j].onclick = function () { sysTab(this.getAttribute('data-tab')); };
+    $('h-ach').onclick = function () { modal('الإنجازات', achievements()); };
+    $('h-set').onclick = function () { modal('الإعدادات', settingsHtml()); };
+    $('md-close').onclick = function () { $('md').classList.add('hidden'); };
+    home();
+  }
+
+  function modal(title, html) {
+    $('md-title').textContent = title;
+    $('md-body').innerHTML = html;
+    $('md').classList.remove('hidden');
+  }
+  function achievements() {
+    var b = null;
+    try { b = JSON.parse(localStorage.getItem('mow_best2') || 'null'); } catch (e) {}
+    var saved = MOW.load();
+    var h = '<div class="kv">';
+    h += '<div class="row"><span>أحسن يوم</span><b>' + (b ? toAr(b.score) + ' من ١٠٠' : 'لسه مفيش') + '</b></div>';
+    h += '<div class="row"><span>فلوسك الحالية</span><b>' + toAr(saved ? saved.money : 0) + ' ج</b></div>';
+    h += '<div class="row"><span>مستواك</span><b>' + (saved && saved.level ? saved.level : 'موظف جديد') + '</b></div>';
+    h += '</div>';
+    return h;
+  }
+  function settingsHtml() {
+    return '<div class="kv"><div class="row"><span>الصوت</span><b>' + (muted ? 'مقفول' : 'شغال') + '</b></div>' +
+      '<div class="row"><span>الحفظ التلقائي</span><b>شغال</b></div>' +
+      '<div class="row"><span>الإصدار</span><b>نسخة ٢</b></div></div>' +
+      '<p class="fine">اللعبة شغالة أوفلاين بعد أول تحميل.</p>';
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
