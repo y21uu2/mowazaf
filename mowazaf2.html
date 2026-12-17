@@ -261,6 +261,38 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .sticky{font-size:7.5px;padding:4px 5px}
   .desk-art{font-size:16px}
 }
+
+/* البداية في اللاندسكيب: مكوّمة عشان تدخل في ٣٦٠ بكسل ارتفاع */
+@media (orientation:landscape) and (max-height:560px){
+  #sc-home{padding:4px 5px 5px}
+  .papers{padding:6px 4px 4px;margin-bottom:2px}
+  .title-block{padding:6px 6px 8px}
+  .title-block h1{font-size:26px;text-shadow:0 2px 0 #2b1a0c,1px 0 0 #2b1a0c,-1px 0 0 #2b1a0c,0 1px 0 #2b1a0c,0 -1px 0 #2b1a0c}
+  .title-block .en{font-size:10px}
+  .title-block .tag{font-size:8.5px;margin:2px 0 0}
+  .seal{width:28px;height:28px;font-size:14px}
+  .paths{gap:6px}
+  .path-head{font-size:10px;padding:5px 4px}
+  .path-body{padding:6px 6px 4px}
+  .path-ico{width:32px;height:24px;font-size:15px;margin-bottom:4px}
+  .path-body p{font-size:8.5px;line-height:1.55}
+  .path-note{font-size:7.5px;padding:0 5px 4px}
+  .path-btn{font-size:10px;padding:7px 4px}
+  .bottom-row .btn-wood{font-size:11px;padding:8px 6px}
+  .bottom-row{margin-top:5px;gap:6px}
+  .paper-head{font-size:11px;padding:6px 10px}
+  .paper-body{padding:7px 9px 2px}
+  .kv .row{font-size:10px;padding:3px 0}
+  .inp{font-size:13px;padding:7px 10px;margin-bottom:6px}
+  .seg button{font-size:11px;padding:6px}
+  .lbl{font-size:10px}
+  .btn-green{font-size:12px;padding:9px;margin:7px 9px 9px;width:calc(100% - 18px)}
+  .fine{font-size:9px;line-height:1.55;margin:5px 0 2px}
+  .memo-text{font-size:11px;line-height:1.6;margin:0 0 5px}
+  .badge{padding:5px;margin-bottom:6px}
+  .badge-seal{width:26px;height:26px;font-size:13px}
+  .badge-lines{height:14px}
+}
 </style>
 </head>
 <body>
@@ -2486,7 +2518,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
       var on = $('ct-gender').querySelector('button.on');
       setEmp({ n: nm, g: on ? on.getAttribute('data-g') : 'm' });
       var saved = MOW.load();
-      if (saved && !saved.done && (saved.mode || 'cc') === mode) { s = saved; if (!MOW.isDayOver(s)) { thread = []; threadIdx = -1; show('sc-shift'); renderCall(); return; } }
+      if (saved && !saved.done && (saved.mode || 'cc') === mode) { s = saved; if (!MOW.isDayOver(s)) { thread = []; threadIdx = -1; openMemo(); return; } }
       s = MOW.newState(); s.mode = mode; MOW.startDay(s); MOW.save(s);
       openMemo();
     };
