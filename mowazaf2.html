@@ -488,15 +488,32 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .prog-meta{font-size:7.5px}
   .path-restart{font-size:7px;padding:1px 8px}
 }
-@media (orientation:landscape) and (max-height:560px){
-  .caller{padding:4px 7px;gap:7px}
-  .caller .ava{width:28px;height:28px;font-size:14px}
-  .caller .who{line-height:1.25;min-width:0}
-  .caller .who b{font-size:11px}
-  .caller .who span{font-size:8px}
-  .caller .who #c-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .caller .stars{font-size:8.5px;letter-spacing:.5px}
-  .caller .mini{font-size:8px;padding:3px 6px}
+.caller .who{min-width:0}
+.caller .who #c-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* proportions pass: home + path cards at the original's scale */
+@media (min-width:640px){
+  #sc-home{padding:0 0 14px;justify-content:flex-start}
+  .papers{padding:8px 0 0;margin-bottom:0}
+  .title-block{padding:clamp(8px,1.4vw,18px) 10px clamp(10px,1.6vw,22px)}
+  .title-block h1{font-size:clamp(30px,3.2vw,46px)}
+  .title-block .en{font-size:clamp(12px,1.1vw,16px)}
+  .title-block .tag{font-size:clamp(11px,1vw,15px)}
+  .seal{width:clamp(38px,3.2vw,52px);height:clamp(38px,3.2vw,52px);font-size:clamp(16px,1.6vw,24px)}
+  .paths{flex:0 0 auto;width:min(94vw,980px);margin:clamp(8px,1.6vw,22px) auto 0;gap:clamp(12px,2vw,30px);align-items:stretch}
+  .path-card{height:clamp(220px,26vw,350px)}
+  .path-head{font-size:clamp(13px,1.35vw,20px);padding:clamp(6px,.9vw,11px) 6px}
+  .path-body{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(8px,1.4vw,18px);padding:clamp(8px,1.2vw,16px)}
+  .path-ico{flex:0 0 auto;width:clamp(52px,5.4vw,84px);height:clamp(44px,4.6vw,68px);font-size:clamp(20px,2.2vw,34px);margin:0}
+  .path-body p{font-size:clamp(11px,1.15vw,16px);line-height:1.7;text-align:right}
+  .path-prog{margin:0 clamp(8px,1.2vw,16px) clamp(6px,1vw,14px);padding:clamp(5px,.9vw,10px) clamp(8px,1.2vw,14px)}
+  .prog-line{font-size:clamp(11px,1.15vw,17px)}
+  .prog-meta{font-size:clamp(9px,.95vw,14px);margin-top:clamp(1px,.3vw,4px)}
+  .path-note{font-size:clamp(10px,1vw,15px);padding:0 8px clamp(6px,1vw,14px)}
+  .path-btn{font-size:clamp(13px,1.35vw,19px);padding:clamp(9px,1.1vw,16px) 4px}
+  .path-restart{font-size:clamp(9px,.85vw,13px);padding:clamp(3px,.5vw,6px) 16px;margin-top:clamp(4px,.6vw,8px)}
+  .bottom-row{width:min(94vw,620px);margin:clamp(8px,1.4vw,20px) auto 0;gap:clamp(8px,1.4vw,20px)}
+  .bottom-row .btn-wood{font-size:clamp(12px,1.2vw,17px);padding:clamp(8px,1vw,14px) 6px}
 }
 </style>
 </head>
