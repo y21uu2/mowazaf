@@ -2285,8 +2285,24 @@ if (typeof module !== 'undefined') module.exports = MOW;
   function sayCustomer(text, item, turn) {
     play('audio/' + item.id + '.mp3', text);
   }
-  function sayReply(item, idx) {
-    play('audio/r-' + item.id + '-' + (idx + 1) + '.mp3', '');
+  function sayReply(item, idx, lineEl) {
+    play('audio/r-' + item.id + '-' + (idx + 1) + '.mp3', '', lineEl);
+  }
+  var actx = null;
+  function beep(bad) {
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      if (!actx) actx = new C();
+      if (actx.state === 'suspended') actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine';
+      o.frequency.value = bad ? 220 : 560;
+      g.gain.value = 0.07;
+      o.connect(g); g.connect(actx.destination);
+      o.start();
+      o.stop(actx.currentTime + (bad ? 0.24 : 0.12));
+    } catch (e) {}
   }
 
   /* ---------- كارت الموظف ---------- */
