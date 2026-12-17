@@ -366,6 +366,9 @@ body{
   color:#3b2a12;border-bottom:1px solid rgba(107,77,38,.16);padding:3px 0}
 .mc-rows i b{color:#2c1f0c;font-weight:700;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mc-open{display:block;font-size:10.5px;color:#6a5330;padding:3px 9px 6px}
+.thread{max-height:30vh}
+.mini-crm{margin-top:0}
+@media (max-height:700px){.thread{max-height:24vh}}
 
 </style>
 </head>
@@ -2617,6 +2620,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
     chosen = false;
     hud();
     if (threadKey !== s.idx) { thread = []; threadKey = s.idx; }
+    if (thread.length && thread[thread.length - 1].text === st.line && thread[thread.length - 1].who === it.n) thread.pop();
     var bf = $('brief');
     if (s.idx === 0 && c.turn === 0) {
       bf.textContent = 'المدير بيقول: ' + d.brief + (s.mission ? ' · مهمة اليوم: ' + s.mission.text + ' (بونص ' + toAr(s.mission.bonus) + ' ج)' : '');
