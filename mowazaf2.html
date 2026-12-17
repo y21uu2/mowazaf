@@ -197,6 +197,49 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .title-block h1{font-size:32px}
 }
 .tline .w.on{background:rgba(232,179,60,.45);border-radius:2px;box-shadow:0 0 0 1px rgba(232,179,60,.25)}
+
+/* ---------- لاندسكيب: نفس شكل الأصل (مكالمة شمال / سيستم يمين) ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .status{padding:3px 8px}
+  .status span{font-size:9px;padding:2px 6px}
+  .meters{padding:3px 8px}
+  .flavor{padding:3px 9px;font-size:9.5px}
+  .work{flex-direction:row;gap:6px;padding:5px 6px 0}
+  .pane-call{flex:1.08;min-width:0}
+  .pane-sys{flex:.92;min-width:0}
+  .thread{max-height:none;flex:1;min-height:36px;padding:4px}
+  .tbub{padding:4px 6px;margin-bottom:4px}
+  .tbub .tline{font-size:11px}
+  .opts{gap:4px;padding:4px 5px 5px}
+  .opt{font-size:10.5px;padding:6px 7px}
+  .caller{padding:4px 6px}
+  .ava{width:26px;height:26px;font-size:13px}
+  .who b{font-size:11px}
+  .who span{font-size:8.5px}
+  .mini{font-size:9px;padding:5px 7px}
+  .sys-head{font-size:9.5px;padding:4px 8px}
+  .sys-tabs button{font-size:8.5px;padding:4px 5px}
+  .sys-body .srow{font-size:9.5px;padding:3px 5px}
+  .paper-card{max-height:calc(100% - 10px)}
+  .title-block h1{font-size:26px}
+  .title-block{padding:8px 8px 10px}
+  .seal{width:34px;height:34px;font-size:16px}
+  .path-body p{font-size:9.5px;line-height:1.6}
+  .bottom-row{margin-top:6px}
+  #sc-home{padding:5px 6px 6px}
+}
+
+.opt.bad{background:linear-gradient(180deg,#f7d2d2,#e3a8a8);border-color:#8c2f2f;box-shadow:0 3px 0 #5a1414}
+.opt.good{background:linear-gradient(180deg,#d8f0d8,#a8d8a8);border-color:#2f6b3f;box-shadow:0 3px 0 #17401f}
+.opt .mark{margin-inline-start:auto;font-weight:900;font-size:14px}
+.opt.bad .mark{color:#a01c1c}
+.opt.good .mark{color:#1c6b2f}
+.caller.bad{background:linear-gradient(180deg,#4a1414,#2a0a0a);border-bottom-color:#a01c1c}
+.caller.good{background:linear-gradient(180deg,#123a1c,#0a2410);border-bottom-color:#2f8a4f}
+.flash{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:0}
+.flash.on-bad{background:radial-gradient(circle,rgba(200,30,30,.35),rgba(200,30,30,0) 70%);animation:fl .55s ease}
+.flash.on-good{background:radial-gradient(circle,rgba(40,180,80,.30),rgba(40,180,80,0) 70%);animation:fl .55s ease}
+@keyframes fl{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -311,6 +354,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
           <button class="mini" id="c-hear">🔊 اسمع</button>
         </div>
         <div class="thread" id="thread"></div>
+    <div class="opts" id="opts"></div>
+        <div class="after hidden" id="after">
+          <div class="deltas" id="deltas"></div>
+          <button class="btn-wood wide" id="btn-next">المكالمة اللي بعدها</button>
+        </div>
       </div>
 
       <div class="pane-sys">
@@ -326,11 +374,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
       </div>
     </div>
 
-    <div class="opts" id="opts"></div>
-    <div class="after hidden" id="after">
-      <div class="deltas" id="deltas"></div>
-      <button class="btn-wood wide" id="btn-next">المكالمة اللي بعدها</button>
-    </div>
   </section>
 
   <!-- ٦. تقرير اليوم -->
@@ -348,6 +391,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   </section>
 
   <!-- منبثقات -->
+  <div class="flash" id="flash"></div>
   <div class="modal hidden" id="md">
     <div class="paper-card">
       <div class="paper-head"><span id="md-title">—</span></div>
@@ -2316,7 +2360,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
       b.innerHTML = '<span class="num"></span><span class="txt"></span>';
       b.querySelector('.num').textContent = toAr(i + 1);
       b.querySelector('.txt').textContent = st.opts[k].t;
-      b.addEventListener('click', function () { pick(k); });
+      b.addEventListener('click', function () { pick(k, this); });
       box.appendChild(b);
     });
     $('after').classList.add('hidden');
@@ -2331,11 +2375,24 @@ if (typeof module !== 'undefined') module.exports = MOW;
     return a;
   }
 
-  function pick(k) {
+  function pick(k, btn) {
     var c = MOW.current(s);
     var it = c.item;
     var st = MOW.step(s);
     var chosen = st.opts[k];
+    var bad = (chosen.s + 0) < 0;
+    if (btn) {
+      btn.classList.add(bad ? 'bad' : 'good');
+      var mk = document.createElement('span');
+      mk.className = 'mark';
+      mk.textContent = bad ? '✗' : '✓';
+      btn.appendChild(mk);
+    }
+    beep(bad);
+    var strip = document.querySelector('.caller');
+    if (strip) { strip.classList.add(bad ? 'bad' : 'good'); setTimeout(function () { strip.classList.remove('bad', 'good'); }, 900); }
+    var fl = document.getElementById('flash');
+    if (fl) { fl.className = 'flash ' + (bad ? 'on-bad' : 'on-good'); setTimeout(function () { fl.className = 'flash'; }, 600); }
     var r = MOW.applyChoice(s, k, tone);
     MOW.save(s);
     thread.push({ text: chosen.t, who: 'الموظف' });
@@ -2344,7 +2401,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
     thread.forEach(function (m) { t.appendChild(bubble(m.text, m.who)); });
     t.scrollTop = t.scrollHeight;
     sayReply(it, k, t.lastElementChild ? t.lastElementChild.querySelector('.tline') : null);
-    $('opts').classList.add('hidden');
+    setTimeout(function(){ $('opts').classList.add('hidden'); }, 700);
     var d = $('deltas');
     d.innerHTML = '';
     [['رضا', r.s], ['مدير', r.m], ['فلوس', r.c]].forEach(function (p) {
