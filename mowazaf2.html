@@ -557,6 +557,16 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .bottom-row{margin-top:5px!important;gap:6px!important;width:min(94vw,520px)!important}
   .bottom-row .btn-wood{font-size:clamp(10px,1.2vw,14px)!important;padding:6px!important}
 }
+/* short landscape: the answer options must never run past the bottom edge */
+@media (max-height:560px){
+  .work{padding:4px 6px 0!important;gap:4px!important}
+  .pane-call{display:flex!important;flex-direction:column!important;min-height:0!important}
+  .thread{flex:0 1 auto!important;min-height:36px!important;max-height:24vh!important;padding:3px 4px!important}
+  .opts-head{font-size:8px!important;padding:2px 6px!important}
+  .opts{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;gap:3px!important;padding:3px 4px 4px!important}
+  .opt{font-size:9.5px!important;padding:4px 6px!important}
+  .end-day{flex:0 0 auto!important;margin:0 4px 3px!important;padding:5px 0!important;font-size:9.5px!important}
+}
 </style>
 </head>
 <body>
