@@ -472,6 +472,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   #md .ach-card b{font-size:9px}
   #md .ach-card small{font-size:7.5px}
 }
+.btn-purple{background:linear-gradient(#7b4bb5,#5a2f92);color:#fff;border:1px solid #3f1f6b;border-radius:4px;padding:9px 0;font-size:13px;font-weight:700;margin:0 9px 8px;cursor:pointer;box-shadow:0 2px 0 #33174f}
+#md.wide .paper-card{width:min(96vw,900px);max-height:94vh;display:flex;flex-direction:column}
+#md.wide .paper-body{overflow-y:auto;min-height:0}
+#md.wide .paper-head{font-size:16px;padding:10px}
 </style>
 </head>
 <body>
@@ -670,7 +674,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
     <div class="paper-card">
       <div class="paper-head"><span id="md-title">—</span></div>
       <div class="paper-body" id="md-body"></div>
-      <button class="btn-green" id="md-close">قافل</button>
+      <button class="btn-purple" id="md-close">رجوع</button>
     </div>
   </div>
 </div>
@@ -2823,6 +2827,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
   function modal(title, html) {
     $('md-title').textContent = title;
     $('md-body').innerHTML = html;
+    $('md').classList.toggle('wide', title === 'الإنجازات');
     $('md').classList.remove('hidden');
   }
   var ACH = [
