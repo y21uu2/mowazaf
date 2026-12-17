@@ -75,9 +75,10 @@ h1{font-size:40px;line-height:1.1}
   font-size:14px;font-weight:800;color:var(--amber);border:2px solid rgba(242,181,68,.45);flex:none}
 .timer.low{color:var(--red);border-color:rgba(242,104,92,.7);animation:pulse .9s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
+.brief{background:rgba(91,143,249,.10);border:1px solid rgba(91,143,249,.28);border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.7;color:#c3d3f7;margin-bottom:10px}
 .bubble{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;
   padding:14px 15px;font-size:16px;line-height:1.85;margin-bottom:12px;min-height:76px}
-.opts{display:flex;flex-direction:column;gap:9px}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:4px}
 .opt{display:flex;align-items:flex-start;gap:10px;text-align:right;background:var(--card2);color:var(--txt);
   border:1px solid var(--line);border-radius:14px;padding:14px 13px;font-size:14.5px;line-height:1.6;
   font-family:inherit;min-height:58px;cursor:pointer}
@@ -85,7 +86,7 @@ h1{font-size:40px;line-height:1.1}
 .opt .num{flex:none;width:22px;height:22px;border-radius:7px;background:#2b3646;color:var(--dim);
   font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .opt .txt{flex:1}
-.after{margin-top:4px}
+.after{margin-top:auto;padding-top:4px}
 .react{font-size:15px;line-height:1.8;padding:13px 14px;border-radius:14px;margin-bottom:10px;
   background:var(--card);border-right:3px solid var(--dim)}
 .react.good{border-color:var(--green);background:rgba(62,207,142,.07)}
@@ -148,6 +149,8 @@ h1{font-size:40px;line-height:1.1}
       </div>
       <div class="clock"><i id="clock-fill"></i></div>
     </header>
+
+    <div class="brief hidden" id="brief"></div>
 
     <div id="callarea">
       <div class="caller">
@@ -356,11 +359,11 @@ var EVENTS = [
 ];
 
 var DAYS = [
- { n:1, calls:5, secs:16, brief:'أول يوم ليك. خد نفسك، وكلّم العميل زي ما بتحب حد يكلمك.' },
- { n:2, calls:6, secs:15, brief:'العملاء بقوا يعرفوك. متوعدش بحاجة مش هتعملها.' },
- { n:3, calls:6, secs:14, brief:'النهاردة في مكالمات غريبة. سامح بيسمع. خليك محترم وذكي.' },
- { n:4, calls:7, secs:12, brief:'الشيفت طويل، والضغط عالي. خد قراراتك بسرعة وبأدب.' },
- { n:5, calls:7, secs:11, brief:'آخر يوم في الأسبوع. اللي هيحصل النهاردة هيتحسب في التقييم النهائي.' }
+ { n:1, calls:5, secs:20, brief:'أول يوم ليك. خد نفسك، وكلّم العميل زي ما بتحب حد يكلمك.' },
+ { n:2, calls:6, secs:18, brief:'العملاء بقوا يعرفوك. متوعدش بحاجة مش هتعملها.' },
+ { n:3, calls:6, secs:17, brief:'النهاردة في مكالمات غريبة. سامح بيسمع. خليك محترم وذكي.' },
+ { n:4, calls:7, secs:15, brief:'الشيفت طويل، والضغط عالي. خد قراراتك بسرعة وبأدب.' },
+ { n:5, calls:7, secs:13, brief:'آخر يوم في الأسبوع. اللي هيحصل النهاردة هيتحسب في التقييم النهائي.' }
 ];
 
 var MSG = {
@@ -586,8 +589,8 @@ if (typeof module !== 'undefined') module.exports = MOW;
   function hud() {
     var d = DAYS[s.day - 1];
     $('chip-day').textContent = 'اليوم ' + toAr(s.day);
-    $('chip-calls').textContent = 'مكالمة ' + toAr(Math.min(s.idx + 1, s.queue.length)) + '/' + toAr(s.queue.length);
-    $('chip-money').textContent = toAr(s.money) + ' ج';
+    $('chip-calls').textContent = 'مكالمة ' + toAr(Math.min(s.idx + 1, s.queue.length)) + ' من ' + toAr(s.queue.length);
+    $('chip-money').textContent = 'بونص ' + signed(s.dayCash) + ' ج';
     $('bar-sat').style.width = s.sat + '%';
     $('bar-mgr').style.width = s.mgr + '%';
     $('val-sat').textContent = toAr(s.sat);
@@ -602,6 +605,9 @@ if (typeof module !== 'undefined') module.exports = MOW;
     hud();
     $('after').classList.add('hidden');
     $('opts').classList.remove('hidden');
+    var bf = $('brief');
+    if (s.idx === 0) { bf.textContent = 'كلام المدير: ' + d.brief; bf.classList.remove('hidden'); }
+    else bf.classList.add('hidden');
     var icon = it.kind === 'event' ? '⚠' : it.tag === 'واتساب' ? '💬' : it.tag === 'موبايل' ? '📱' : '☎';
     $('avatar').textContent = icon;
     $('avatar').className = 'avatar' + (it.kind === 'event' ? ' alert' : '');
@@ -669,9 +675,9 @@ if (typeof module !== 'undefined') module.exports = MOW;
     $('rep-sub').textContent = rep.final ? 'خلصت ' + toAr(DAYS.length) + ' أيام شغل — ده اللي حصل' : 'شيفت ' + toAr(rep.calls) + ' مكالمات خلص';
     var grade = rep.score >= 85 ? 'ممتاز' : rep.score >= 70 ? 'جيد جداً' : rep.score >= 50 ? 'مقبول' : 'ضعيف';
     var rows = [
-      ['رضا العملاء', toAr(rep.sat) + '/١٠٠'],
-      ['تقييم المدير', toAr(rep.mgr) + '/١٠٠'],
-      ['التقييم العام', toAr(rep.score) + '/١٠٠ — ' + grade],
+      ['رضا العملاء', toAr(rep.sat) + ' من ١٠٠'],
+      ['تقييم المدير', toAr(rep.mgr) + ' من ١٠٠'],
+      ['التقييم العام', toAr(rep.score) + ' من ١٠٠ — ' + grade],
       ['المرتب بعد الأداء', toAr(rep.basePay) + ' ج'],
       ['بونص / خصم', (rep.bonus >= 0 ? '+' : '−') + toAr(Math.abs(rep.bonus)) + ' ج'],
       ['كسبت النهاردة', toAr(rep.earn) + ' ج'],
