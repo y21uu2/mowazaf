@@ -369,6 +369,17 @@ body{
 .thread{max-height:30vh}
 .mini-crm{margin-top:0}
 @media (max-height:700px){.thread{max-height:24vh}}
+/* تقرير اليوم على ورقة بهيدر بنفسجي زي الأصل */
+#s-report{padding:10px 8px 14px;justify-content:center}
+.rep-doc{padding-bottom:8px}
+.doc-head small{display:block;font-weight:600;font-size:11px;opacity:.85;margin-top:3px}
+#s-report .rep-grid{background:transparent;border:0;box-shadow:none;border-radius:0;margin:8px 12px 0;padding:0}
+#s-report .rep-grid .row{border-bottom:1px solid rgba(107,77,38,.2);font-size:12.5px;color:#3b2a12;padding:6px 0}
+#s-report .rep-msg{margin:10px 12px 4px;background:#f2e9ff;border:1px solid #a98cd0;border-right:3px solid #5a2a83;
+  border-radius:4px;color:#3a2158;font-size:12.5px;line-height:1.8;padding:9px}
+#s-report .rep-note{color:#6a5330;font-size:11.5px;margin:4px 12px 0}
+#s-report .big-btn{margin:10px 12px 4px;width:auto;border-radius:4px}
+#s-report .ghost-btn{margin:0 12px 10px}
 
 </style>
 </head>
@@ -531,15 +542,17 @@ body{
   </section>
 
   <section id="s-report" class="screen">
-    <div class="rep-head">
-      <h2 id="rep-title">تقرير اليوم</h2>
-      <p id="rep-sub">—</p>
-    </div>
+    <div class="doc-card rep-doc">
+      <div class="doc-head">
+        <span id="rep-title">تقرير اليوم</span>
+        <small id="rep-sub">—</small>
+      </div>
     <div class="card rep-grid" id="rep-grid"></div>
     <div class="rep-msg" id="rep-msg">—</div>
     <div class="rep-note" id="rep-note"></div>
     <button id="btn-continue" class="big-btn">اليوم اللي بعده</button>
     <button id="btn-again" class="ghost-btn hidden">ابدأ الأسبوع من الأول</button>
+    </div>
   </section>
 
 </div>
