@@ -2705,7 +2705,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
     $('h-ach').onclick = function () { modal('الإنجازات', achievements()); };
     $('h-set').onclick = function () { modal('الإعدادات', settingsHtml()); };
     $('md-close').onclick = function () { $('md').classList.add('hidden'); };
-    home();
+    show('sc-welcome');
   }
 
   function modal(title, html) {
