@@ -264,16 +264,16 @@ body{
 .path-card{display:flex;flex-direction:column;text-align:center;padding:0;font-family:inherit;cursor:pointer;
   border:1px solid #4a3118;border-radius:5px;overflow:hidden;background:linear-gradient(180deg,#f2e7cb,#e4d3ab);
   box-shadow:0 3px 0 #3a2615,0 10px 18px rgba(0,0,0,.35);color:#2b2219}
-.pc-head{display:block;padding:7px 5px;font-size:12.5px;font-weight:800;color:#fff;
+.path-head{display:block;padding:7px 5px;font-size:12.5px;font-weight:800;color:#fff;
   background:linear-gradient(180deg,#4472b0,#2c5488);text-shadow:0 1px 0 rgba(0,0,0,.4)}
-.path-card.br .pc-head{background:linear-gradient(180deg,#74549f,#4a2a72)}
-.pc-body{display:block;padding:9px 7px 5px}
-.pc-ico{display:block;font-size:26px;margin-bottom:6px}
-.pc-txt{display:block;font-size:11px;line-height:1.75;color:#3a2c1c}
-.pc-note{display:block;font-size:9.5px;color:#8a7554;padding:2px 6px 7px}
-.pc-btn{display:block;margin:0 7px 9px;padding:10px 4px;border-radius:4px;font-size:12.5px;font-weight:800;color:#fff;
+.path-card.br .path-head{background:linear-gradient(180deg,#74549f,#4a2a72)}
+.path-body{display:block;padding:9px 7px 5px}
+.path-ico{display:block;font-size:26px;margin-bottom:6px}
+.path-txt{display:block;font-size:11px;line-height:1.75;color:#3a2c1c}
+.path-note{display:block;font-size:9.5px;color:#8a7554;padding:2px 6px 7px}
+.path-btn{display:block;margin:0 7px 9px;padding:10px 4px;border-radius:4px;font-size:12.5px;font-weight:800;color:#fff;
   background:linear-gradient(180deg,#4472b0,#2c5488);box-shadow:0 3px 0 #1e3a60}
-.path-card.br .pc-btn{background:linear-gradient(180deg,#74549f,#4a2a72);box-shadow:0 3px 0 #33184e}
+.path-card.br .path-btn{background:linear-gradient(180deg,#74549f,#4a2a72);box-shadow:0 3px 0 #33184e}
 .path-card:active{transform:translateY(2px);box-shadow:none}
 
 .home-bottom{display:flex;gap:8px;margin-top:12px}
@@ -338,16 +338,16 @@ body{
     </div>
     <div class="paths">
       <button class="path-card cc" id="btn-path-cc">
-        <span class="pc-head">مسار خدمة العملاء</span>
-        <span class="pc-body"><span class="pc-ico">🎧</span><span class="pc-txt">سماعة وطابور مكالمات. اقرا شخصية العميل، دوّر على الدليل في السيستم، وصلّح المشكلة على الهوا.</span></span>
-        <span class="pc-note" id="note-cc">لسه مبأتش المسار ده</span>
-        <span class="pc-btn">ابدأ المسار</span>
+        <span class="path-head">مسار خدمة العملاء</span>
+        <span class="path-body"><span class="path-ico">🎧</span><span class="path-txt">سماعة وطابور مكالمات. اقرا شخصية العميل، دوّر على الدليل في السيستم، وصلّح المشكلة على الهوا.</span></span>
+        <span class="path-note" id="note-cc">لسه مبأتش المسار ده</span>
+        <span class="path-btn">ابدأ المسار</span>
       </button>
       <button class="path-card br" id="btn-path-br">
-        <span class="pc-head">مسار الفرع</span>
-        <span class="pc-body"><span class="pc-ico">🖥️</span><span class="pc-txt">شباك في فرع نور تليكوم: بطاقات، توكيلات، فلوس، وكشف التزوير.</span></span>
-        <span class="pc-note" id="note-br">لسه مبأتش المسار ده</span>
-        <span class="pc-btn">ابدأ المسار</span>
+        <span class="path-head">مسار الفرع</span>
+        <span class="path-body"><span class="path-ico">🖥️</span><span class="path-txt">شباك في فرع نور تليكوم: بطاقات، توكيلات، فلوس، وكشف التزوير.</span></span>
+        <span class="path-note" id="note-br">لسه مبأتش المسار ده</span>
+        <span class="path-btn">ابدأ المسار</span>
       </button>
     </div>
     <button id="btn-resume" class="big-btn hidden">كمّل الشيفت</button>
@@ -438,7 +438,7 @@ body{
         <button class="pc-tab" data-tab="hist">سجل المكالمات</button>
         <button class="pc-tab" data-tab="state">حالة الطلب</button>
       </div>
-      <div class="pc-body" id="pc-body"></div>
+      <div class="path-body" id="path-body"></div>
       <div class="pc-foot"><span id="pc-foot-l">مستخدم: آدم · كابينة ٣</span><span id="pc-foot-r">● متصل</span></div>
     </div>
   </section>
