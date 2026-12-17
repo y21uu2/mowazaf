@@ -91,8 +91,8 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
 .voice-btn{flex:none;border:1px solid #a58754;background:#fbf3df;color:#5a2a83;border-radius:10px;
   font-size:12px;padding:8px 10px;font-family:inherit;min-height:40px}
 .bubble{background:#fffdf5;border:1px solid #cdb68c;border-radius:10px 10px 10px 3px;
-  padding:12px 13px;font-size:15.5px;line-height:1.9;margin-bottom:11px;min-height:70px;color:#241c13}
-.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:2px}
+  padding:12px 13px;font-size:clamp(15.5px,4.4vw,18px);line-height:1.9;margin-bottom:11px;min-height:70px;color:#241c13;flex:1}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:12px}
 .opt{display:flex;align-items:center;gap:10px;text-align:right;background:linear-gradient(180deg,#f8eed6,#ecd9b6);
   color:#241c13;border:1px solid #b18f5c;border-radius:12px;padding:16px 14px;font-size:clamp(15px,4.3vw,17px);line-height:1.65;
   font-family:inherit;min-height:64px;width:100%;cursor:pointer;box-shadow:0 3px 0 #a3854f}
@@ -100,7 +100,7 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
 .opt .num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--purple);color:#fff;
   font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .opt .txt{flex:1}
-.after{margin-top:12px;padding-top:2px}
+.after{margin-top:auto;padding-top:12px}
 .react{font-size:14.5px;line-height:1.85;padding:12px 13px;border-radius:10px;margin-bottom:9px;
   background:#fffdf5;border:1px solid #cdb68c;border-right:4px solid #a3854f}
 .react.good{border-right-color:var(--green);background:#f3fbf4}
