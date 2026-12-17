@@ -152,6 +152,33 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
 .crm b{display:block;font-size:12px;color:#3c4a6b;margin-bottom:4px}
 .crm .line{border-top:1px dashed #b9c5dd;padding-top:4px;margin-top:4px}
 
+/* التليفون الداخلي */
+.phone{background:#0f1218;border:1px solid #2a3140;border-radius:18px;padding:10px 10px 12px;display:flex;flex-direction:column;
+  min-height:78vh;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.ph-top{display:flex;justify-content:space-between;align-items:center;color:#9fb0c8;font-size:11px;padding:2px 4px 8px}
+.ph-top b{color:#e8eef7;font-size:12.5px}
+.ph-tabs{display:flex;gap:5px;margin-bottom:8px}
+.ph-tab{flex:1;background:#1b2230;border:1px solid #2a3140;color:#9fb0c8;border-radius:8px;padding:7px 0;
+  font-size:11.5px;font-family:inherit}
+.ph-tab.on{background:#2b3550;color:#fff;border-color:#4a5a80;font-weight:700}
+.ph-body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:2px}
+.bub{max-width:86%;padding:9px 11px;border-radius:12px;font-size:12.5px;line-height:1.7;background:#1b2230;color:#e6ecf5;border:1px solid #2a3140}
+.bub.me{align-self:flex-start;background:#2f3f63;border-color:#3d4f77}
+.bub.other{align-self:flex-end}
+.bub small{display:block;font-size:10px;color:#8fa0b8;margin-top:3px}
+.ph-row{display:flex;justify-content:space-between;background:#1b2230;border:1px solid #2a3140;border-radius:9px;
+  padding:9px 11px;font-size:12px;color:#dbe4f0}
+.ph-row b{color:#fff}
+.ph-row.neg b{color:#ff9b90}
+.ph-row.pos b{color:#8fe0b4}
+.ph-note{font-size:11px;color:#8fa0b8;line-height:1.7;padding:2px 4px}
+.ph-photo{background:#1b2230;border:1px solid #2a3140;border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center}
+.ph-photo i{font-size:22px}
+.ph-photo span{font-size:12px;color:#cfd9e8;line-height:1.6}
+.ph-photo b{display:block;font-size:12.5px;color:#fff}
+.ph-close{margin-top:8px;background:#1b2230;border:1px solid #2a3140;color:#cfd9e8;border-radius:9px;
+  padding:11px;font-family:inherit;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -193,6 +220,7 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
         <div class="chip" id="chip-day">اليوم ١</div>
         <div class="chip" id="chip-calls">مكالمة ١ من ٦</div>
         <div class="chip money" id="chip-money">بونص ٠ ج</div>
+        <button class="mute" id="btn-phone" aria-label="التليفون">📱</button>
         <button class="mute" id="btn-mute" aria-label="الصوت">🔊</button>
       </div>
       <div class="meters">
@@ -230,6 +258,24 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
         <div class="deltas" id="deltas"></div>
         <button id="btn-next" class="big-btn">المكالمة اللي بعدها</button>
       </div>
+    </div>
+  </section>
+
+  <section id="s-phone" class="screen">
+    <div class="phone">
+      <div class="ph-top">
+        <span id="ph-clock">١٠:٤٢</span>
+        <b>تليفون الشغل</b>
+        <span id="ph-signal">📶 🔋</span>
+      </div>
+      <div class="ph-tabs" id="ph-tabs">
+        <button class="ph-tab on" data-app="chat">شات</button>
+        <button class="ph-tab" data-app="bank">بنك</button>
+        <button class="ph-tab" data-app="cal">تقويم</button>
+        <button class="ph-tab" data-app="album">ألبوم</button>
+      </div>
+      <div class="ph-body" id="ph-body"></div>
+      <button class="ph-close" id="ph-close">رجوع للمكالمة</button>
     </div>
   </section>
 
@@ -526,6 +572,47 @@ var BRANCH = [
   {t:'هكلم المدير يجي يكلمك', s:0, m:-3, c:0, r:'جيب المدير، أنا مش خايف.'}
 ]}
 ];
+
+/* التليفون الداخلي: شات، بنك، تقويم، ألبوم */
+var PHONE = {
+  chat: function (s) {
+    var good = s.sat >= 75, bad = s.sat < 50;
+    var msgs = [];
+    msgs.push({ who: 'هشام (زميل)', side: 'other', t: 'يا آدم، إنت نمت امبارح ولا إيه؟ الشيفت النهاردة طويل.', time: '٩:٠٢' });
+    msgs.push({ who: 'أنا', side: 'me', t: good ? 'الحمد لله، اليوم ماشي تمام.' : bad ? 'تعبان… النهاردة يوم صعب.' : 'ماشي حالها يا هشام.', time: '٩:٠٥' });
+    if (s.day >= 2) msgs.push({ who: 'نيرة (زميلة)', side: 'other', t: 'سمعت إن في شكاوى على القسم. خد بالك من المدير النهاردة.', time: '٩:١٤' });
+    if (s.day >= 3) msgs.push({ who: 'أ. سامح (المدير)', side: 'other', t: good ? 'آدم، شغلك واضح في التقرير. كمّل.' : 'آدم، عايز أشوف تحسن في التقييم بكرة.', time: '٩:٢٠' });
+    if (s.day >= 4) msgs.push({ who: 'هشام (زميل)', side: 'other', t: 'فيه اجتماع الساعة ٤، متتأخرش عشان سامح بيعصب.', time: '٩:٢٦' });
+    msgs.push({ who: 'أنا', side: 'me', t: 'تمام، هخلص الشيفت وأجهز التقرير.', time: '٩:٣٠' });
+    return msgs;
+  },
+  bank: function (s) {
+    var rent = 2500, food = 60 * s.day, transport = 20 * s.day, net = 3800, phone = 250;
+    return [
+      { label: 'المرتب الأساسي (٣٨٠٠ ج)', v: '+' + net, cls: 'pos' },
+      { label: 'اللي كسبته من الشغل', v: '+' + s.money, cls: 'pos' },
+      { label: 'إيجار الشقة (الشهر)', v: '−' + rent, cls: 'neg' },
+      { label: 'أكل ومواصلات (' + s.day + ' أيام)', v: '−' + (food + transport), cls: 'neg' },
+      { label: 'رصيد التليفون', v: '−' + phone, cls: 'neg' },
+      { label: 'المتبقي في الحساب', v: (net + s.money - rent - food - transport - phone) + '', cls: 'pos' }
+    ];
+  },
+  cal: [
+    { d: 1, items: ['٩:٠٠ — تدريب الموظفين الجدد', '٤:٠٠ — تسليم تقرير اليوم'] },
+    { d: 2, items: ['١١:٠٠ — مراجعة جودة المكالمات', '٤:٠٠ — اجتماع فريق خدمة العملاء'] },
+    { d: 3, items: ['١٠:٣٠ — تدقيق على شكاوى الأسبوع', '٥:٠٠ — وردية مسائية اختيارية'] },
+    { d: 4, items: ['١٢:٠٠ — مقابلة ترقية (لو تقييمك عالي)', '٤:٠٠ — اجتماع مع أ. سامح'] },
+    { d: 5, items: ['٩:٣٠ — تقييم الأسبوع', '٣:٠٠ — إعلان نتيجة الترقية'] }
+  ],
+  album: function (s) {
+    var a = [{ i: '☎', b: 'أول مكالمة', t: 'كابينة ٣ — أول عميل رديت عليه' }];
+    if (s.day >= 2) a.push({ i: '📄', b: 'أول توكيل', t: 'شباك الفرع — ورق وتوقيعات' });
+    if (s.sat >= 70) a.push({ i: '🏅', b: 'تقييم حلو', t: 'رضا العملاء فوق ٧٠' });
+    if (s.day >= 4) a.push({ i: '👔', b: 'قبل المقابلة', t: 'أ. سامح قال لي «جهز نفسك»' });
+    a.push({ i: '🌙', b: 'آخر الشيفت', t: 'الأنوار بتطفي والكراسي بتترتب' });
+    return a;
+  }
+};
 
 </script>
 <script>
@@ -960,6 +1047,72 @@ if (typeof module !== 'undefined') module.exports = MOW;
       this.classList.add('on');
     });
   }
+  /* ---------- التليفون الداخلي ---------- */
+  var phApp = 'chat';
+  function renderPhone() {
+    var body = $('ph-body');
+    body.innerHTML = '';
+    $('ph-clock').textContent = ['١٠:٤٢','١١:١٥','١٢:٤٠','٢:٢٠','٣:٥٥'][Math.min((s ? s.day : 1) - 1, 4)];
+    if (!s) return;
+    if (phApp === 'chat') {
+      PHONE.chat(s).forEach(function (m) {
+        var d = document.createElement('div');
+        d.className = 'bub ' + (m.side === 'me' ? 'me' : 'other');
+        d.innerHTML = '<span></span><small></small>';
+        d.querySelector('span').textContent = m.t;
+        d.querySelector('small').textContent = m.who + ' · ' + m.time;
+        body.appendChild(d);
+      });
+    } else if (phApp === 'bank') {
+      PHONE.bank(s).forEach(function (r) {
+        var d = document.createElement('div');
+        d.className = 'ph-row ' + (r.cls || '');
+        d.innerHTML = '<span></span><b></b>';
+        d.querySelector('span').textContent = r.label;
+        d.querySelector('b').textContent = r.v;
+        body.appendChild(d);
+      });
+      var n = document.createElement('div');
+      n.className = 'ph-note';
+      n.textContent = 'الأرقام دي تقديرية للشهر الحالي — المرتب بيتحسب على التقييم.';
+      body.appendChild(n);
+    } else if (phApp === 'cal') {
+      var day = PHONE.cal[Math.min((s.day || 1) - 1, 4)];
+      day.items.forEach(function (t) {
+        var d = document.createElement('div');
+        d.className = 'ph-row';
+        d.innerHTML = '<span></span><b>📅</b>';
+        d.querySelector('span').textContent = t;
+        body.appendChild(d);
+      });
+      var nn = document.createElement('div');
+      nn.className = 'ph-note';
+      nn.textContent = 'اليوم ' + toAr(day.d) + ' من الشيفت — المواعيد بتتغير حسب أداءك.';
+      body.appendChild(nn);
+    } else {
+      PHONE.album(s).forEach(function (p) {
+        var d = document.createElement('div');
+        d.className = 'ph-photo';
+        d.innerHTML = '<i></i><span><b></b><span></span></span>';
+        d.querySelector('i').textContent = p.i;
+        d.querySelector('b').textContent = p.b;
+        d.querySelectorAll('span span')[0].textContent = p.t;
+        body.appendChild(d);
+      });
+    }
+  }
+  var tabs = document.querySelectorAll('.ph-tab');
+  for (var pi = 0; pi < tabs.length; pi++) {
+    tabs[pi].addEventListener('click', function () {
+      phApp = this.getAttribute('data-app');
+      for (var k = 0; k < tabs.length; k++) tabs[k].classList.remove('on');
+      this.classList.add('on');
+      renderPhone();
+    });
+  }
+  $('btn-phone').addEventListener('click', function () { renderPhone(); show('s-phone'); });
+  $('ph-close').addEventListener('click', function () { show('s-shift'); });
+
   $('btn-path-cc').addEventListener('click', function () { begin('cc'); });
   $('btn-path-br').addEventListener('click', function () { begin('branch'); });
   $('btn-reset').addEventListener('click', function () { MOW.clear(); home(); });
