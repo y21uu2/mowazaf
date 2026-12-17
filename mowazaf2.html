@@ -477,6 +477,27 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 #md.wide .paper-body{overflow-y:auto;min-height:0}
 #md.wide .paper-head{font-size:16px;padding:10px}
 #md.wide .paper-card{width:min(96vw,940px)!important;max-width:min(96vw,940px)!important}
+.path-prog{background:linear-gradient(#fdf7e6,#f2e7cb);border:1px solid #b99657;border-radius:3px;margin:0 8px 6px;padding:4px 7px;text-align:right}
+.prog-line{font-size:10px;font-weight:800;color:#3a2a17}
+.prog-meta{font-size:8.5px;color:#6a5330;margin-top:1px}
+.path-btn.green{background:linear-gradient(#3f9d4a,#2c7a37);border-color:#1e5c27;box-shadow:0 2px 0 #17471e}
+.path-restart{font-family:inherit;font-size:8px;color:#f0e2c4;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:3px;margin:4px auto 0;padding:2px 10px;display:block;cursor:pointer}
+@media (orientation:landscape) and (max-height:560px){
+  .path-prog{margin:0 5px 4px;padding:3px 5px}
+  .prog-line{font-size:8.5px}
+  .prog-meta{font-size:7.5px}
+  .path-restart{font-size:7px;padding:1px 8px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .caller{padding:4px 7px;gap:7px}
+  .caller .ava{width:28px;height:28px;font-size:14px}
+  .caller .who{line-height:1.25;min-width:0}
+  .caller .who b{font-size:11px}
+  .caller .who span{font-size:8px}
+  .caller .who #c-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .caller .stars{font-size:8.5px;letter-spacing:.5px}
+  .caller .mini{font-size:8px;padding:3px 6px}
+}
 </style>
 </head>
 <body>
@@ -2464,9 +2485,34 @@ if (typeof module !== 'undefined') module.exports = MOW;
   /* ---------- البداية ---------- */
   function home() {
     var saved = MOW.load();
-    var nc = $('note-cc'), nb = $('note-br');
-    if (nc) nc.textContent = saved && !saved.done && saved.mode !== 'branch' ? 'في تقدّم — يوم ' + toAr(saved.day) : 'لسه مبأتش المسار ده';
-    if (nb) nb.textContent = saved && !saved.done && saved.mode === 'branch' ? 'في تقدّم — يوم ' + toAr(saved.day) : 'لسه مبأتش المسار ده';
+    var e1 = emp();
+    [['cc', 'note-cc'], ['branch', 'note-br']].forEach(function (p) {
+      var m = p[0], el = $(p[1]);
+      if (!el) return;
+      var card = el.parentNode;
+      var btn = card.querySelector('.path-btn');
+      var inProg = saved && !saved.done && (saved.mode || 'cc') === m;
+      if (inProg) {
+        var rate = saved.rating != null ? saved.rating : Math.round(((saved.sat || 0) + (saved.mgr || 0)) / 2 * 10);
+        el.className = 'path-prog';
+        el.innerHTML = '<div class="prog-line">اليوم ' + toAr(saved.day || 1) + ' — ' + ((e1 && e1.n) || 'موظف جديد') + '</div>' +
+          '<div class="prog-meta">موظف تحت التدريب — ' + toAr(saved.money || 0) + ' ج — ★' + toAr(rate) + '</div>';
+        if (btn) { btn.textContent = 'استكمال'; btn.classList.add('green'); }
+        if (!card.querySelector('.path-restart')) {
+          var r = document.createElement('button');
+          r.className = 'path-restart';
+          r.textContent = 'ابدأ المسار من الأول';
+          r.onclick = function (ev) { ev.stopPropagation(); try { MOW.clear(); } catch (er) {} home(); };
+          if (btn) card.insertBefore(r, btn.nextSibling); else card.appendChild(r);
+        }
+      } else {
+        el.className = 'path-note';
+        el.textContent = 'لسه مبأتش المسار ده';
+        if (btn) { btn.textContent = 'ابدأ المسار'; btn.classList.remove('green'); }
+        var rr = card.querySelector('.path-restart');
+        if (rr) rr.remove();
+      }
+    });
     show('sc-home');
   }
 
