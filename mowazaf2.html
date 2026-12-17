@@ -391,6 +391,29 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .w-card{padding:7px 8px}
   .w-btn{width:86%}
 }
+
+/* كارت العميل زي الأصل */
+.caller{background:linear-gradient(180deg,#fffaf0,#efe0c2);border:1px solid #a5844f;border-radius:5px;
+  padding:6px 8px;gap:9px;box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(0,0,0,.18)}
+.caller .ava{width:34px;height:34px;font-size:17px;background:linear-gradient(180deg,#7b4fc0,#4a2380);
+  border:1px solid #2e1550;color:#fff;border-radius:5px}
+.caller .who b{font-size:12.5px}
+.caller .who span{font-size:9.5px;color:#5d4423}
+.caller .stars{color:#d79a15;font-size:10px;letter-spacing:1px}
+.caller .stars i{color:#7a5a20;font-style:normal;font-size:9px}
+.caller .mini{font-size:9px;padding:4px 8px}
+/* الردود: نقطة زي الأصل */
+.opt .dot{color:#7b4fc0;font-size:15px;line-height:1;width:10px;text-align:center}
+.opt .num{font-size:9px;color:#6b4d26;background:#eadcc0;border:1px solid #bda072;border-radius:9px;
+  min-width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center}
+@media (orientation:landscape) and (max-height:560px){
+  .caller{padding:4px 6px;gap:7px}
+  .caller .ava{width:28px;height:28px;font-size:14px}
+  .caller .who b{font-size:10.5px}
+  .caller .who span{font-size:8px}
+  .caller .stars{font-size:8.5px}
+  .opt .dot{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -528,7 +551,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
       <div class="pane-call">
         <div class="caller">
           <div class="ava" id="ava">☎</div>
-          <div class="who"><b id="c-name">—</b><span id="c-line">—</span><span id="c-sub">صاحب الخط: هو · المحافظة: الغربية · حالة الخط: نشط</span></div>
+          <div class="who"><b id="c-name">—</b><span id="c-line">—</span><span id="c-sub">صاحب الخط: هو · المحافظة: الغربية · حالة الخط: نشط</span>
+            <span class="stars" id="c-stars">★★★★☆ <i id="c-score">٤٫٢</i></span></div>
           <button class="mini" id="c-hear">🔊 اسمع</button>
         </div>
         <div class="thread" id="thread"></div>
@@ -2570,9 +2594,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
     order.forEach(function (k, i) {
       var b = document.createElement('button');
       b.className = 'opt';
-      b.innerHTML = '<span class="emo"></span><span class="num"></span><span class="txt"></span>';
-      var EMO = ['🧑\u200d💼', '🙂', '🗣️', '⚡'];
-      b.querySelector('.emo').textContent = EMO[k % EMO.length];
+      b.innerHTML = '<span class="dot">•</span><span class="num"></span><span class="txt"></span>';
       b.querySelector('.num').textContent = toAr(i + 1);
       b.querySelector('.txt').textContent = st.opts[k].t;
       b.addEventListener('click', function () { pick(k, this); });
