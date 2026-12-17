@@ -182,6 +182,9 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
 .rep-grid .row.board{font-size:12.5px;color:#6b5b47;padding:6px 0}
 .rep-grid .row.board.me{color:#3d1c5c;font-weight:800}
 
+.ad{margin:12px 2px 0;padding:7px 10px;border:1px dashed #8d6f42;border-radius:8px;background:rgba(255,246,224,.06);
+  color:#c8b190;font-size:10.5px;text-align:center;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -255,6 +258,7 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
         <button class="tone" data-tone="firm">حاسم</button>
         <button class="tone" data-tone="play">مطنطن</button>
       </div>
+      <div class="ad" id="ad">—</div>
       <div class="opts" id="opts"></div>
       <div class="after hidden" id="after">
         <div class="react" id="react"></div>
@@ -1680,6 +1684,7 @@ var MOW = (function () {
     return {
       v: 1, mode: 'cc', day: 1, money: 0, sat: 70, mgr: 70,
       totalCalls: 0, totalCash: 0, dayCash: 0, dayBest: 0, dayWorst: 0,
+      skills: { persuade: 20, listen: 20, solve: 20 },
       rSum: 0, mSum: 0, rN: 0, seed: Math.floor(Math.random() * 1e9), mission: null,
       queue: [], idx: 0, done: false, dayDone: false, history: []
     };
@@ -1750,6 +1755,11 @@ var MOW = (function () {
     o = { s: o.s + t.s, m: o.m + t.m, c: o.c, r: o.r, t: tone || 'calm' };
     var r = rate(o);
     s.rSum += r.sat; s.mSum += r.mgr; s.rN++;
+    if (s.skills) {
+      s.skills.persuade = clamp(s.skills.persuade + Math.round(Math.max(0, o.s) / 3), 0, 100);
+      s.skills.listen = clamp(s.skills.listen + (o.m > 0 ? 1 : 0), 0, 100);
+      s.skills.solve = clamp(s.skills.solve + (r.sat >= 70 ? 1 : 0), 0, 100);
+    }
     s.sat = Math.round(s.rSum / s.rN);
     s.mgr = Math.round(s.mSum / s.rN);
     s.money += o.c; s.dayCash += o.c; s.totalCash += o.c;
@@ -1806,6 +1816,7 @@ var MOW = (function () {
     rep.prevScore = s.prevScore || null;
     s.prevScore = score;
     rep.mission = mission;
+    rep.skills = s.skills || null;
     if (rep.final && s.sat >= 90) { earn += 200; rep.weekBonus = 200; }
     rep.earn = earn;
     s.money += earn;
@@ -2034,6 +2045,12 @@ if (typeof module !== 'undefined') module.exports = MOW;
     mEl.textContent = 'مزاج: ' + md[0];
     $('caller-line').appendChild(mEl);
     $('flavor').textContent = flavorLine();
+    var ads = s.sat >= 75
+      ? ['إعلان الشركة: نور تليكوم — الأسرع في الدلتا', 'إعلان الشركة: عرض الألياف — ٦ شهور بنص السعر', 'إعلان الشركة: خدمة العملاء شغالة ٢٤ ساعة']
+      : s.sat >= 50
+        ? ['إعلان الشركة: نور تليكوم — معاك على طول', 'إعلان الشركة: باقات جديدة للبيت والشغل']
+        : ['إعلان الشركة: شكراً لصبركم — بنحسّن الخدمة', 'إعلان الشركة: رأيك بيهمنا، قوله في الاستبيان'];
+    $('ad').textContent = ads[(s.idx + (s.day || 1)) % ads.length];
     $('bubble').textContent = it.said;
     $('btn-voice').onclick = function () { say(it); };
     renderCrm(it);
@@ -2133,6 +2150,13 @@ if (typeof module !== 'undefined') module.exports = MOW;
       var d = rep.score - rep.prevScore;
       cmpr.querySelector('b').textContent = (d > 0 ? '↑ +' : d < 0 ? '↓ −' : '=') + toAr(Math.abs(d));
       g.appendChild(cmpr);
+    }
+    if (rep.skills) {
+      var sk = document.createElement('div');
+      sk.className = 'row between';
+      sk.innerHTML = '<span>مهاراتك</span><b></b>';
+      sk.querySelector('b').textContent = 'إقناع ' + toAr(rep.skills.persuade) + ' · سماع ' + toAr(rep.skills.listen) + ' · حل ' + toAr(rep.skills.solve);
+      g.appendChild(sk);
     }
     if (rep.weekBonus) {
       var wb = document.createElement('div');
