@@ -2833,5 +2833,6 @@ if (typeof module !== 'undefined') module.exports = MOW;
   else boot();
 })();
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){if(r.active)r.active.postMessage({type:'prefetch'})}).catch(function(){})})}</script>
 </body>
 </html>
