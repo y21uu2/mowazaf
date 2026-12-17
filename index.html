@@ -185,6 +185,17 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
 .ad{margin:12px 2px 0;padding:7px 10px;border:1px dashed #8d6f42;border-radius:8px;background:rgba(255,246,224,.06);
   color:#c8b190;font-size:10.5px;text-align:center;line-height:1.6}
 
+/* المحادثة */
+.thread{display:flex;flex-direction:column;gap:6px;max-height:38vh;overflow:auto;padding:2px 0 4px}
+.tbub{max-width:88%;padding:9px 11px;border-radius:12px;font-size:14px;line-height:1.75;background:#fffdf5;
+  border:1px solid #cdb68c;color:#241c13}
+.tbub.them{align-self:flex-start;border-radius:12px 12px 12px 4px}
+.tbub.me{align-self:flex-end;background:#efe0f8;border-color:#c3a8dd;border-radius:12px 12px 4px 12px;color:#33204a}
+.tbub small{display:block;font-size:9.5px;color:#8a7a63;margin-top:2px}
+.tbub.me small{color:#7a5f93}
+.tbub .w{transition:background .12s}
+.tbub .w.on{background:#ffe9a8;border-radius:3px}
+
 </style>
 </head>
 <body>
@@ -249,7 +260,7 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
           <button class="voice-btn" id="btn-voice">🔊 اسمع</button>
           <button class="voice-btn" id="btn-crm">🗂 السيستم</button>
         </div>
-        <div class="bubble" id="bubble">—</div>
+        <div class="thread" id="thread"></div>
       </div>
       <div class="crm hidden" id="crm"></div>
       <div class="tonebar" id="tonebar">
@@ -1655,6 +1666,91 @@ CUSTOMERS.push(
 ]}
 );
 
+/* أنواع المشاكل: بتحدد دور تاني وتالت في المكالمة */
+var KINDS = {
+  billing: {
+    follow: ['وبعدين يعني؟ الفاتورة هتتظبط امتى؟', 'طيب والفلوس اللي دفعتها زيادة دي هترجع إزاي؟', 'أنا مش فاضي أدور على حاجة مش غلطتي.'],
+    opts: [
+      { t: 'هفتح لك تفصيل الفاتورة بند بند وأوريك الزيادة فين', s: 8, m: 6, c: 6, r: 'تمام، وريني.' },
+      { t: 'هعمل لك تعديل فوري وأشيل البند الغلط من الحساب', s: 9, m: 7, c: 4, r: 'كده ينفع.' },
+      { t: 'الزيادة دي استخدام فعلي، مش هنرجعها', s: -9, m: -5, c: -4, r: 'استخدام إيه؟ أنا مش بستخدم!' }
+    ],
+    close: [
+      { t: 'أنا هبعتلك تأكيد مكتوب بالتعديل ورقم متابعة', s: 8, m: 7, c: 4, r: 'كده أنا مطمن، شكراً.' },
+      { t: 'لو عايز تقدم شكوى رسمية أنا هسجلها لك دلوقتي', s: 5, m: 4, c: 0, r: 'طيب، سجلها.' }
+    ]
+  },
+  outage: {
+    follow: ['والفني هييجي امتى بالظبط؟ أنا مش قادر أستنى أسبوع.', 'أنا شغال من البيت، كل ساعة من غير نت بتكلفني.', 'يعني المشكلة عندكم ولا في جهازي؟'],
+    opts: [
+      { t: 'هفتح طلب صيانة بأولوية وأقولك نافذة الوصول بالساعة', s: 9, m: 7, c: 6, r: 'تمام، مستني.' },
+      { t: 'هشخّص الخط عن بعد دلوقتي ونشوف لو ينفع نحلها من غير زيارة', s: 8, m: 6, c: 4, r: 'لو ينفع يبقى أحسن.' },
+      { t: 'الفني بييجي في أي وقت، مفيش مواعيد', s: -10, m: -6, c: -4, r: 'أستنى يوم كامل؟!' }
+    ],
+    close: [
+      { t: 'هخليك على متابعة شخصية وأتصل بك بعد الإصلاح', s: 8, m: 7, c: 4, r: 'كده أنا مرتاح.' },
+      { t: 'هخصم أيام الانقطاع من فاتورة الشهر', s: 7, m: 5, c: -20, r: 'على الأقل حاجة.' }
+    ]
+  },
+  package: {
+    follow: ['والباقة دي أحسن من اللي عندي إزاي بالظبط؟', 'أنا مش عايز أدفع أكتر وأنا مش حاسس بفرق.', 'طيب لو جربتها ومش عاجبتني؟'],
+    opts: [
+      { t: 'هقارن الباقتين على استخدامك الفعلي بالأرقام', s: 9, m: 6, c: 4, r: 'كده أنا فاهم.' },
+      { t: 'هجربها معاك شهر، ولو مش عاجبتك ترجع لباقتك القديمة', s: 8, m: 7, c: 0, r: 'كده مفيش خسارة.' },
+      { t: 'الأعلى دايمًا أحسن، خدها وخلاص', s: -8, m: -5, c: 0, r: 'على إيه بالظبط؟' }
+    ],
+    close: [
+      { t: 'هبعتلك مقارنة مكتوبة قبل ما توافق', s: 8, m: 6, c: 0, r: 'تمام.' },
+      { t: 'هفعّلها لك من بكرة لو موافق', s: 7, m: 6, c: 10, r: 'ماشي.' }
+    ]
+  },
+  complaint: {
+    follow: ['وإيه الضمان إن ده مش هيتكرر؟', 'أنا مش عايز اعتذار، أنا عايز حل.', 'الموظف ده بيتعامل مع الناس كده على طول؟'],
+    opts: [
+      { t: 'هفتح شكوى رسمية بالاسم وهتابعها بنفسي وأرد عليك', s: 9, m: 8, c: 4, r: 'كده أنا مطمن.' },
+      { t: 'هبلغ المشرف حالاً وأخليك تكلمه لو تحب', s: 7, m: 6, c: 0, r: 'تمام، وصلني.' },
+      { t: 'الموظف كان بيعمل شغله، مفيش مشكلة', s: -11, m: -8, c: -4, r: 'شغله إنه يزعّق؟' }
+    ],
+    close: [
+      { t: 'هبعتلك نتيجة التحقيق في مكالمة متابعة', s: 8, m: 7, c: 0, r: 'تمام.' },
+      { t: 'هعملك تعويض رمزي على inconvenience', s: 6, m: 2, c: -30, r: 'مش ده المهم، بس شكراً.' }
+    ]
+  },
+  docs: {
+    follow: ['والورق الناقص ده بيجيبوه منين؟', 'أنا جاي من بعيد، مفيش طريقة تخلص النهاردة؟', 'وممكن يتأخر قد إيه؟'],
+    opts: [
+      { t: 'هقولك المستند المطلوب ومكانه بالظبط، وأجهز باقي الملف دلوقتي', s: 9, m: 7, c: 4, r: 'تمام، كده واضح.' },
+      { t: 'ممكن نمشيها بإقرار بدل المستند لحد ما تجيبه', s: 6, m: 4, c: 0, r: 'ده هيسهل عليّا.' },
+      { t: 'مفيش استثناءات، لازم الورق كامل', s: -8, m: -3, c: 0, r: 'وأنا أجيبها إزاي؟' }
+    ],
+    close: [
+      { t: 'هحجزلك ميعاد وأبعتلك قائمة الورق رسالة', s: 8, m: 7, c: 4, r: 'شكراً.' },
+      { t: 'هخلي زميلي يتابع معاك لحد ما تخلص', s: 7, m: 5, c: 0, r: 'تمام.' }
+    ]
+  },
+  fraud: {
+    follow: ['إنت بتتهمني؟ أنا مش حرامي.', 'طب لو مش هتعملها، مين هيعملها؟', 'أنا محتاج الخدمة دي، مش عايز محاضرات.'],
+    opts: [
+      { t: 'أنا مش باتهمك، بس الإجراء ده بيحميك إنت قبل أي حد', s: 8, m: 9, c: 0, r: 'طيب… فهمت.' },
+      { t: 'مش هقدر أمشيها، وأنا هبلغ المشرف لو حاولت تاني', s: 5, m: 8, c: 0, r: 'خلاص، خلاص.' },
+      { t: 'خلاص مش هسأل، هعملها وأنا ساكت', s: -6, m: -12, c: 0, r: 'أهو ده الكلام.' }
+    ],
+    close: [
+      { t: 'لو جبت الورق الصح أنا هخلصلك كل حاجة في نفس اليوم', s: 8, m: 8, c: 0, r: 'تمام، هجيبه.' },
+      { t: 'هسجل المحاولة في النظام وأمشيها بالقانون', s: 4, m: 9, c: 0, r: 'طيب.' }
+    ]
+  }
+};
+function kindOf(item) {
+  var t = (item.tag || '') + ' ' + (item.n || '');
+  if (/تزوير|توقيع|بيانات|رشوة|كارت|دفع بكارت|تسريب|ميراث|وكيل|إمضاء/.test(t)) return 'fraud';
+  if (/فاتورة|دفع|خصم|استهلاك|حساب|قرض|إيصال|تحويل|رصيد|فلوس|معاش|سحب/.test(t)) return 'billing';
+  if (/عطل|نت|خط|تقطيع|راوتر|تغطية|شبكة|كهربا|تكييف|سيستم/.test(t)) return 'outage';
+  if (/باقة|ترقية|عرض|اشتراك|تجوال|باقة رقم/.test(t)) return 'package';
+  if (/شكوى|موظف|انتظار|تأخير|زمالة|شات|تقييم/.test(t)) return 'complaint';
+  return 'docs';
+}
+
 </script>
 <script>
 /*ENGINE_START*/
@@ -1743,6 +1839,24 @@ var MOW = (function () {
     if (s.dayDone || s.idx >= s.queue.length) return null;
     return s.queue[s.idx];
   }
+  function conv(s) {
+    var c = current(s);
+    if (!c) return null;
+    if (!c.ktype) c.ktype = kindOf(c.item);
+    if (typeof c.turn !== 'number') c.turn = 0;
+    return c;
+  }
+  function step(s) {
+    var c = conv(s);
+    if (!c) return null;
+    var K = KINDS[c.ktype] || KINDS.docs;
+    if (c.turn === 0) return { line: c.item.said, opts: c.item.opts, phase: 'open', who: c.item.n };
+    if (c.turn === 1) {
+      var f = K.follow[(c.item.id.length + c.item.id.charCodeAt(1)) % K.follow.length];
+      return { line: (c.lastR ? c.lastR + ' ' : '') + f, opts: K.opts, phase: 'middle', who: c.item.n };
+    }
+    return { line: (c.lastR ? c.lastR + ' ' : '') + 'طيب… وإيه اللي هيحصل دلوقتي بالظبط؟', opts: K.close, phase: 'close', who: c.item.n };
+  }
   function toneAdj(tone, item) {
     var hard = item.kind === 'event' || item.tier >= 2;
     if (tone === 'firm') return { s: hard ? 3 : -2, m: hard ? 1 : -3 };
@@ -1750,8 +1864,10 @@ var MOW = (function () {
     return { s: hard ? 1 : 2, m: 2 };
   }
   function applyChoice(s, choice, tone) {
-    var o = current(s).item.opts[choice];
-    var t = toneAdj(tone || 'calm', current(s).item);
+    var c = conv(s);
+    var st = step(s);
+    var o = st.opts[choice];
+    var t = toneAdj(tone || 'calm', c.item);
     o = { s: o.s + t.s, m: o.m + t.m, c: o.c, r: o.r, t: tone || 'calm' };
     var r = rate(o);
     s.rSum += r.sat; s.mSum += r.mgr; s.rN++;
@@ -1766,9 +1882,11 @@ var MOW = (function () {
     s.totalCalls++;
     if (o.s > s.dayBest) s.dayBest = o.s;
     if (o.s < s.dayWorst) s.dayWorst = o.s;
-    s.history.push({ day: s.day, n: current(s).item.n, s: o.s, m: o.m, c: o.c });
-    s.idx++;
-    return { s: o.s, m: o.m, c: o.c, r: o.r, t: o.t };
+    s.history.push({ day: s.day, n: c.item.n, s: o.s, m: o.m, c: o.c, turn: c.turn });
+    c.lastR = o.r;
+    if (c.turn >= 2) { s.idx++; }
+    else { c.turn++; }
+    return { s: o.s, m: o.m, c: o.c, r: o.r, t: o.t, turn: c.turn - 1, convDone: c.turn >= 3 };
   }
   function timeout(s) {
     var it = current(s).item;
@@ -1845,7 +1963,7 @@ var MOW = (function () {
   return {
     KEY: KEY, BASE: BASE, newState: newState, buildQueue: buildQueue, startDay: startDay,
     current: current, applyChoice: applyChoice, timeout: timeout, isDayOver: isDayOver,
-    toneAdj: toneAdj, MISSIONS: MISSIONS, finishDay: finishDay, nextDay: nextDay, save: save, load: load, clear: clear, clamp: clamp, rate: rate
+    toneAdj: toneAdj, MISSIONS: MISSIONS, step: step, kindOf: kindOf, finishDay: finishDay, nextDay: nextDay, save: save, load: load, clear: clear, clamp: clamp, rate: rate
   };
 })();
 if (typeof module !== 'undefined') module.exports = MOW;
@@ -1887,7 +2005,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
       speechSynthesis.speak(u);
     } catch (e) {}
   }
-  function speakText(text, seed) {
+  function speakText(text, seed, lineEl) {
     if (muted || !window.speechSynthesis) return;
     try {
       var u = new SpeechSynthesisUtterance(text);
@@ -1895,6 +2013,15 @@ if (typeof module !== 'undefined') module.exports = MOW;
       var h = hash(seed || text);
       u.rate = 0.95 + (h % 4) * 0.03;
       u.pitch = 0.9;
+      if (lineEl) {
+        var ws = splitWords(lineEl);
+        u.onboundary = function (ev) {
+          if (ev.name && ev.name !== 'word') return;
+          var idx = Math.min(ws.length - 1, Math.round((ev.charIndex / text.length) * ws.length));
+          highlightWords(lineEl, idx);
+        };
+        u.onend = function () { highlightWords(lineEl, ws.length); };
+      }
       speechSynthesis.speak(u);
     } catch (e) {}
   }
@@ -1906,6 +2033,50 @@ if (typeof module !== 'undefined') module.exports = MOW;
     a.src = 'audio/' + id + '.mp3';
     var p = a.play();
     if (p && p.catch) p.catch(function () { speakText(it.opts[real].t, id); });
+  }
+  function highlightWords(el, upto) {
+    if (!el) return;
+    var ws = el.querySelectorAll('.w');
+    for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i <= upto);
+  }
+  function splitWords(el) {
+    if (!el || el.dataset.split) return el ? el.querySelectorAll('.w') : [];
+    var text = el.textContent;
+    el.textContent = '';
+    text.split(/\s+/).forEach(function (w, i) {
+      var sp = document.createElement('span');
+      sp.className = 'w';
+      sp.textContent = w;
+      el.appendChild(sp);
+      el.appendChild(document.createTextNode(' '));
+    });
+    el.dataset.split = '1';
+    return el.querySelectorAll('.w');
+  }
+  function sayLine(text, item, turn) {
+    if (muted) return;
+    stopSound();
+    var bubbles = document.querySelectorAll('#thread .tbub');
+    var last = bubbles[bubbles.length - 2] || bubbles[bubbles.length - 1];
+    var lineEl = last ? last.querySelector('.tline') : null;
+    if (turn === 0) {
+      var a = new Audio();
+      a.onerror = function () { speakText(text, item.id); };
+      a.src = 'audio/' + item.id + '.mp3';
+      if (lineEl) {
+        splitWords(lineEl);
+        a.ontimeupdate = function () {
+          if (!a.duration) return;
+          var n = lineEl.querySelectorAll('.w').length;
+          highlightWords(lineEl, Math.floor((a.currentTime / a.duration) * n));
+        };
+      }
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { speakText(text, item.id); });
+      audio = a;
+      return;
+    }
+    speakText(text, item.id + turn, lineEl);
   }
   function say(it) {
     if (!it) return;
@@ -2016,20 +2187,34 @@ if (typeof module !== 'undefined') module.exports = MOW;
     $('val-mgr').textContent = toAr(s.mgr);
   }
 
+  var thread = [], threadKey = -1;
+  function bubble(text, who, cls) {
+    var d = document.createElement('div');
+    d.className = 'tbub ' + (cls || '');
+    d.innerHTML = '<span class="tline"></span><small></small>';
+    d.querySelector('.tline').textContent = text;
+    d.querySelector('small').textContent = who;
+    return d;
+  }
+  function renderThread() {
+    var t = $('thread');
+    t.innerHTML = '';
+    thread.forEach(function (m) { t.appendChild(bubble(m.text, m.who, m.cls)); });
+    t.scrollTop = t.scrollHeight;
+  }
   function renderCall() {
     var c = MOW.current(s);
     if (!c) { endOfDay(); return; }
+    var st = MOW.step(s);
     var it = c.item, d = DAYS[s.day - 1];
     chosen = false;
     hud();
-    $('after').classList.add('hidden');
-    $('opts').classList.remove('hidden');
+    if (threadKey !== s.idx) { thread = []; threadKey = s.idx; }
     var bf = $('brief');
-    if (s.idx === 0) {
+    if (s.idx === 0 && c.turn === 0) {
       bf.textContent = 'المدير بيقول: ' + d.brief + (s.mission ? ' · مهمة اليوم: ' + s.mission.text + ' (بونص ' + toAr(s.mission.bonus) + ' ج)' : '');
       bf.classList.remove('hidden');
-    }
-    else bf.classList.add('hidden');
+    } else bf.classList.add('hidden');
     var icon;
     if (it.kind === 'event') icon = '⚠';
     else if (s.mode === 'branch') icon = /بطاقة/.test(it.tag) ? '🪪' : /توكيل/.test(it.tag) ? '📄' : /فلوس|حساب/.test(it.tag) ? '💸' : /قرض/.test(it.tag) ? '🏦' : /زمالة/.test(it.tag) ? '👔' : '🗂';
@@ -2046,42 +2231,55 @@ if (typeof module !== 'undefined') module.exports = MOW;
     $('caller-line').appendChild(mEl);
     $('flavor').textContent = flavorLine();
     var ads = s.sat >= 75
-      ? ['إعلان الشركة: نور تليكوم — الأسرع في الدلتا', 'إعلان الشركة: عرض الألياف — ٦ شهور بنص السعر', 'إعلان الشركة: خدمة العملاء شغالة ٢٤ ساعة']
+      ? ['إعلان الشركة: نور تليكوم — الأسرع في الدلتا', 'إعلان الشركة: عرض الألياف — ٦ شهور بنص السعر']
       : s.sat >= 50
         ? ['إعلان الشركة: نور تليكوم — معاك على طول', 'إعلان الشركة: باقات جديدة للبيت والشغل']
         : ['إعلان الشركة: شكراً لصبركم — بنحسّن الخدمة', 'إعلان الشركة: رأيك بيهمنا، قوله في الاستبيان'];
     $('ad').textContent = ads[(s.idx + (s.day || 1)) % ads.length];
-    $('bubble').textContent = it.said;
-    $('btn-voice').onclick = function () { say(it); };
+    thread.push({ text: st.line, who: it.n, cls: 'them' });
+    renderThread();
     renderCrm(it);
     $('crm').classList.add('hidden');
     $('btn-crm').onclick = function () { $('crm').classList.toggle('hidden'); };
+    $('btn-voice').onclick = function () { sayLine(st.line, it, c.turn); };
     var box = $('opts'); box.innerHTML = '';
-    (c.order || [0, 1, 2, 3]).forEach(function (real, disp) {
-      var o = it.opts[real];
+    var order = (c.turn === 0 && c.order) ? c.order : shuffleIdx(st.opts.length);
+    st.opts.forEach(function (o, k) {
+      var real = order[k];
       var b = document.createElement('button');
       b.className = 'opt';
-      b.innerHTML = '<span class="num">' + toAr(disp + 1) + '</span><span class="txt"></span>';
-      b.querySelector('.txt').textContent = o.t;
+      b.innerHTML = '<span class="num">' + toAr(k + 1) + '</span><span class="txt"></span>';
+      b.querySelector('.txt').textContent = st.opts[real].t;
       b.addEventListener('click', function () { pick(real); });
       box.appendChild(b);
     });
-    say(it);
+    $('after').classList.add('hidden');
+    $('opts').classList.remove('hidden');
+    sayLine(st.line, it, c.turn);
+  }
+  function shuffleIdx(n) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
   }
 
   function pick(real) {
     if (chosen) return;
     chosen = true;
     stopSound();
+    var c = MOW.current(s);
+    var st = MOW.step(s);
+    var myText = st.opts[real].t;
     var res = MOW.applyChoice(s, real, tone);
     MOW.save(s);
     if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
-    setTimeout(function () { sayReply(MOW.current(s) ? s.queue[s.idx - 1].item : null, real); }, 350);
+    thread.push({ text: myText, who: 'أنا', cls: 'me' });
+    thread.push({ text: res.r, who: c.item.n, cls: 'them' });
+    renderThread();
     $('opts').classList.add('hidden');
     var after = $('after');
     after.classList.remove('hidden');
-    $('react').textContent = res.r;
-    $('react').className = 'react ' + (res.s > 0 ? 'good' : res.s < 0 ? 'bad' : 'meh');
+    $('react').classList.add('hidden');
     var dl = $('deltas'); dl.innerHTML = '';
     [['نبرة ' + TONE_NAME[res.t || tone], 0], ['رضا', res.s], ['مدير', res.m], ['ج', res.c]].forEach(function (p) {
       var el = document.createElement('span');
@@ -2089,9 +2287,15 @@ if (typeof module !== 'undefined') module.exports = MOW;
       el.textContent = p[0] + ' ' + signed(p[1]);
       dl.appendChild(el);
     });
+    sayReply(c.item, real);
     var nxt = $('btn-next');
-    nxt.textContent = MOW.isDayOver(s) ? 'شوف تقرير اليوم' : 'المكالمة اللي بعدها';
-    nxt.onclick = function () { if (MOW.isDayOver(s)) endOfDay(); else renderCall(); };
+    if (!res.convDone) {
+      nxt.textContent = 'كمّل المكالمة';
+      nxt.onclick = function () { renderCall(); };
+    } else {
+      nxt.textContent = MOW.isDayOver(s) ? 'شوف تقرير اليوم' : 'المكالمة اللي بعدها';
+      nxt.onclick = function () { if (MOW.isDayOver(s)) endOfDay(); else renderCall(); };
+    }
     hud();
   }
 
