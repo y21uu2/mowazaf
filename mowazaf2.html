@@ -418,6 +418,26 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 .caller .who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .caller .stars{display:block;white-space:nowrap;overflow:visible}
 .caller .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* شريط الحالة زي الأصل */
+.status{background:linear-gradient(180deg,#2a1a10,#150c06);border-bottom:1px solid #000;color:#f2e6cf;
+  display:flex;align-items:center;gap:8px;padding:3px 8px;font-size:10px}
+.status .st-day{font-weight:800;color:#ffe6a8}
+.status .st-clock{font-weight:700;color:#fff}
+.status .shiftbar{flex:0 0 90px;height:7px;background:#3a2415;border:1px solid #000;border-radius:2px;overflow:hidden}
+.status .shiftbar i{display:block;height:100%;background:linear-gradient(180deg,#f0c46a,#c08b1e);width:0}
+.status .st-rate{color:#ffd76a;letter-spacing:1px}
+.status .st-score,.status .st-calls{color:#e8dcc4}
+.status .st-cash{color:#8fe08f;font-weight:800}
+.statline{display:flex;gap:14px;justify-content:flex-end;background:#0f0904;color:#d8c9ae;
+  font-size:9px;padding:2px 8px;border-bottom:1px solid #000}
+.sys-head{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.sys-head .sys-clock{color:#f0e2c4;font-size:9px;font-weight:700;margin-inline-end:auto}
+@media (orientation:landscape) and (max-height:560px){
+  .status{font-size:8.5px;gap:6px;padding:2px 6px}
+  .status .shiftbar{flex:0 0 60px;height:6px}
+  .statline{font-size:7.5px;padding:1px 6px}
+}
 </style>
 </head>
 <body>
@@ -541,9 +561,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   <section class="screen" id="sc-shift">
     <div class="status">
       <span class="st-day" id="st-day">اليوم ١</span>
-      <span class="st-calls" id="st-calls">١ من ٦</span>
-      <span class="st-cash" id="st-cash">+٠ ج</span>
+      <span class="st-clock" id="st-clock">٩:٠٠ ص</span>
+      <div class="shiftbar"><i id="bar-shift"></i></div>
+      <span class="st-rate" id="st-rate">التقييم ★★★☆☆</span>
+      <span class="st-score" id="st-score">النتيجة: ٠</span>
+      <span class="st-calls" id="st-calls">مكالمات: ١/٦</span>
+      <span class="st-cash" id="st-cash">٠ ج</span>
       <button class="ic" id="st-sound">🔊</button>
+    </div>
+    <div class="statline">
+      <span id="st-solved">🎯 مكالمات انحلت صح (٠/٠)</span>
+      <span id="st-errs">📄 أخطاء (٠)</span>
     </div>
     <div class="meters">
       <div class="mtr"><span>رضا العملاء</span><div class="track"><i id="bar-sat"></i></div><b id="v-sat">٧٠</b></div>
@@ -570,13 +598,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
       </div>
 
       <div class="pane-sys">
-        <div class="sys-head">السيستم — بيانات العميل</div>
+        <div class="sys-head"><span class="sys-clock" id="sys-clock">٩:٠٠ ص</span>السيستم — بيانات العميل</div>
         <div class="sys-tabs" id="sys-tabs">
           <button class="on" data-tab="data">البيانات</button>
           <button data-tab="line">الخط والباقة</button>
           <button data-tab="use">الاستهلاك والخدمات</button>
           <button data-tab="bill">الفواتير</button>
-          <button data-tab="comp">الشكوى</button>
+          <button data-tab="comp">الشبكة</button>
         </div>
         <div class="sys-body" id="sys-body"></div>
         <div class="desk-strip">
@@ -2510,8 +2538,10 @@ if (typeof module !== 'undefined') module.exports = MOW;
     else if (tab === 'line') pick = [f[3], f[4], f[2]];
     else if (tab === 'use') pick = [f[7], f[8], f[6]];
     else if (tab === 'bill') pick = [f[9], f[5], f[6]];
-    else pick = ['الشكوى المسجلة: ' + (it.said || '').slice(0, 70), 'الأولوية: ' + (it.tier >= 3 ? 'عالية' : it.tier === 2 ? 'متوسطة' : 'عادية'),
-                 'رقم التذكرة: ' + toAr(1000 + s.idx * 13 + s.day), 'القسم: ' + (s.mode === 'branch' ? 'شباك الفرع' : 'خدمة عملاء')];
+    else pick = ['حالة الشبكة: ' + (it.tag === 'موبايل' ? '٤G — تغطية جيدة' : 'خط أرضي — كابل نحاس'),
+                 'البرج / السنترال: ' + (it.tag === 'موبايل' ? 'برج طنطا ٣ — ٤٠٠ متر' : 'سنترال البحر — كابينة ١٢'),
+                 'آخر انقطاع مسجّل: ' + (it.tier >= 3 ? 'امبارح ٩ م — ٢٥ دقيقة' : 'مفيش'),
+                 'الشكوى المفتوحة: ' + (it.said || '').slice(0, 60)];
     box.innerHTML = '';
     var hd = document.createElement('div');
     hd.className = 'shead';
@@ -2548,8 +2578,22 @@ if (typeof module !== 'undefined') module.exports = MOW;
 
   function hud() {
     $('st-day').textContent = 'اليوم ' + toAr(s.day);
-    $('st-calls').textContent = toAr(Math.min(s.idx + 1, s.queue.length)) + ' من ' + toAr(s.queue.length);
-    $('st-cash').textContent = signed(s.dayCash) + ' ج';
+    $('st-calls').textContent = 'مكالمات: ' + toAr(Math.min(s.idx + 1, s.queue.length)) + '/' + toAr(s.queue.length);
+    $('st-cash').textContent = toAr(s.dayCash) + ' ج';
+    var mins = 9 * 60 + Math.round((s.idx / Math.max(1, s.queue.length)) * 480);
+    var hh = Math.floor(mins / 60), mm = mins % 60;
+    var clock = toAr(hh % 12 || 12) + ':' + toAr(mm < 10 ? '0' + mm : mm) + ' ' + (hh < 12 ? 'ص' : 'م');
+    if ($('st-clock')) $('st-clock').textContent = clock;
+    if ($('sys-clock')) $('sys-clock').textContent = clock;
+    if ($('bar-shift')) $('bar-shift').style.width = Math.round((s.idx / Math.max(1, s.queue.length)) * 100) + '%';
+    var stars = Math.max(0, Math.min(5, Math.round((s.sat + s.mgr) / 40)));
+    if ($('st-rate')) $('st-rate').textContent = 'التقييم ' + '★'.repeat(stars) + '☆'.repeat(5 - stars);
+    if ($('st-score')) $('st-score').textContent = 'النتيجة: ' + toAr(Math.round((s.sat + s.mgr) / 2));
+    var hist = s.history || [];
+    var solvedN = hist.filter(function (x) { return x.s >= 0; }).length;
+    var errsN = hist.filter(function (x) { return x.s < 0; }).length;
+    if ($('st-solved')) $('st-solved').textContent = '🎯 مكالمات انحلت صح (' + toAr(solvedN) + '/' + toAr(s.queue.length) + ')';
+    if ($('st-errs')) $('st-errs').textContent = '📄 أخطاء (' + toAr(errsN) + ')';
     $('bar-sat').style.width = s.sat + '%';
     $('bar-mgr').style.width = s.mgr + '%';
     $('v-sat').textContent = toAr(s.sat);
