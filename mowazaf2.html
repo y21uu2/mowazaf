@@ -536,6 +536,27 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .caller .stars{font-size:clamp(10px,1.05vw,15px)}
   .caller .mini{font-size:clamp(9px,1vw,13px);padding:clamp(4px,.6vw,8px) clamp(8px,1vw,14px)}
 }
+/* short-viewport guard: keeps the home screen inside a 360px-tall landscape phone */
+@media (max-height:560px){
+  .papers{min-height:clamp(80px,11vw,112px)!important}
+  .title-block h1{font-size:clamp(17px,2.1vw,24px)!important}
+  .title-block .en{font-size:clamp(8px,.95vw,11px)!important}
+  .title-block .tag{font-size:clamp(8px,.9vw,11px)!important}
+  .seal{width:clamp(24px,2.3vw,32px)!important;height:clamp(24px,2.3vw,32px)!important;font-size:clamp(11px,1.2vw,15px)!important}
+  .paths{margin-top:5px!important;gap:clamp(8px,1.8vw,18px)!important}
+  .path-card{height:clamp(140px,24vw,196px)!important}
+  .path-head{font-size:clamp(10px,1.35vw,14px)!important;padding:4px!important}
+  .path-body{padding:5px 6px!important;gap:6px!important}
+  .path-body p{font-size:clamp(8.5px,1.1vw,11px)!important;line-height:1.5!important}
+  .path-ico{width:clamp(36px,5vw,56px)!important;height:clamp(30px,4.2vw,46px)!important;font-size:clamp(14px,2vw,22px)!important}
+  .prog-line{font-size:clamp(9px,1.1vw,12px)!important}
+  .prog-meta{font-size:clamp(7.5px,.9vw,10px)!important}
+  .path-prog{margin:0 6px 4px!important;padding:3px 6px!important}
+  .path-btn{font-size:clamp(10px,1.3vw,14px)!important;padding:6px 4px!important}
+  .path-restart{font-size:clamp(7px,.8vw,10px)!important;padding:2px 10px!important;margin-top:3px!important}
+  .bottom-row{margin-top:5px!important;gap:6px!important;width:min(94vw,520px)!important}
+  .bottom-row .btn-wood{font-size:clamp(10px,1.2vw,14px)!important;padding:6px!important}
+}
 </style>
 </head>
 <body>
