@@ -438,6 +438,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .status .shiftbar{flex:0 0 60px;height:6px}
   .statline{font-size:7.5px;padding:1px 6px}
 }
+@media (orientation:landscape) and (max-height:560px){
+  .statline{font-size:7px;padding:1px 6px;line-height:1.2}
+  .meters{padding:2px 8px;gap:6px}
+  .mtr{font-size:8px;gap:4px}
+  .mtr .track{height:5px}
+  .mtr b{font-size:8.5px}
+  .flavor{font-size:8px;padding:2px 8px}
+  .caller .who b{font-size:10px}
+  .caller .who span{font-size:7.5px;line-height:1.15}
+  .caller .stars{font-size:7.5px}
+}
 </style>
 </head>
 <body>
