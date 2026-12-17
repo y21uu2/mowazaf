@@ -449,6 +449,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   .caller .who span{font-size:7.5px;line-height:1.15}
   .caller .stars{font-size:7.5px}
 }
+@media (orientation:landscape) and (max-height:560px){
+  #sc-report .paper-card{max-height:100%;display:flex;flex-direction:column}
+  #sc-report .paper-body{overflow-y:auto;min-height:0;padding:5px 9px;gap:4px}
+  #sc-report .paper-head{padding:5px 10px;font-size:11px}
+  #sc-report .kv .row{font-size:9px;padding:2px 0}
+  #sc-report .msg-box{font-size:8.5px;padding:5px 7px;line-height:1.5}
+  #sc-report .fine{font-size:8px}
+  #sc-report .btn-green{margin:0 9px 7px;padding:7px 0;font-size:11px}
+}
 </style>
 </head>
 <body>
