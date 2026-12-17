@@ -235,38 +235,128 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .pc,.phone{animation:scr .22s ease both}
 
+/* ================= مطابقة شكل اللعبة الأصلية (خشب/ورق/بنفسجي) ================= */
+html,body{background:#4a3120}
+body{
+  background-image:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.30) 0 2px,rgba(255,255,255,.035) 2px 4px,transparent 4px 64px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 26px,rgba(0,0,0,.05) 26px 64px),
+    linear-gradient(180deg,#5c3f28,#3a2615)}
+#app{padding:calc(6px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
+
+/* --- شاشة البداية --- */
+.home-stack{position:relative;padding:10px 0 4px;text-align:center;margin-bottom:6px}
+.sheetpaper{position:absolute;left:26px;right:26px;top:14px;height:112px;border-radius:2px;
+  background:linear-gradient(180deg,#f4ead0,#e6d6b0);box-shadow:0 10px 22px rgba(0,0,0,.4);
+  transform:rotate(-3.5deg);border:1px solid #cbb98f}
+.sheetpaper.b{transform:rotate(3deg);top:18px;left:34px;right:34px;background:linear-gradient(180deg,#eee2c4,#dfcda4)}
+.home-title{position:relative;z-index:2;padding:26px 0 6px}
+.seal{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:19px;color:#f3e6ff;background:radial-gradient(circle at 36% 30%,#a077d6,#5a2a83 70%);
+  border:2px solid #3d1c5c;box-shadow:0 5px 12px rgba(0,0,0,.45),inset 0 2px 6px rgba(255,255,255,.25)}
+.home-title h1{font-size:42px;color:#fff;letter-spacing:1px;
+  text-shadow:0 2px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000,0 8px 16px rgba(0,0,0,.6)}
+.home-title .en{margin:2px 0 4px;font-size:12px;color:#e8c66a;font-weight:800;letter-spacing:2px;
+  text-shadow:0 2px 0 #2a1a0a}
+.home-title .tag{margin:0;color:#e2cfae;font-size:11.5px;text-shadow:0 1px 0 #2a1a0a}
+
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 0}
+.path-card{display:flex;flex-direction:column;text-align:center;padding:0;font-family:inherit;cursor:pointer;
+  border:1px solid #4a3118;border-radius:5px;overflow:hidden;background:linear-gradient(180deg,#f2e7cb,#e4d3ab);
+  box-shadow:0 3px 0 #3a2615,0 10px 18px rgba(0,0,0,.35);color:#2b2219}
+.pc-head{display:block;padding:7px 5px;font-size:12.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#4472b0,#2c5488);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.path-card.br .pc-head{background:linear-gradient(180deg,#74549f,#4a2a72)}
+.pc-body{display:block;padding:9px 7px 5px}
+.pc-ico{display:block;font-size:26px;margin-bottom:6px}
+.pc-txt{display:block;font-size:11px;line-height:1.75;color:#3a2c1c}
+.pc-note{display:block;font-size:9.5px;color:#8a7554;padding:2px 6px 7px}
+.pc-btn{display:block;margin:0 7px 9px;padding:10px 4px;border-radius:4px;font-size:12.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#4472b0,#2c5488);box-shadow:0 3px 0 #1e3a60}
+.path-card.br .pc-btn{background:linear-gradient(180deg,#74549f,#4a2a72);box-shadow:0 3px 0 #33184e}
+.path-card:active{transform:translateY(2px);box-shadow:none}
+
+.home-bottom{display:flex;gap:8px;margin-top:12px}
+.hb{flex:1;font-family:inherit;font-weight:800;font-size:13px;color:#f6e9d2;padding:12px 4px;cursor:pointer;
+  border:1px solid #4a3118;border-radius:5px;background:linear-gradient(180deg,#8a6a45,#6b4f33);
+  box-shadow:0 3px 0 #33200f}
+.hb.red{background:linear-gradient(180deg,#b04a35,#8a2f20);box-shadow:0 3px 0 #5c1c11}
+.hb:active{transform:translateY(2px);box-shadow:none}
+
+/* --- شريط الحالة العلوي زي الأصل --- */
+.topbar{background:linear-gradient(180deg,#2b2015,#171009);border:1px solid #4a3118;border-radius:5px;
+  box-shadow:0 3px 0 #2a1a0a,0 8px 16px rgba(0,0,0,.45);padding:8px 9px 7px}
+.chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:3px;
+  color:#f4e9d6;font-size:11px}
+.chip.money{color:#ffd86a;border-color:#7a5a1e;background:rgba(255,216,106,.10)}
+.mute{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:3px;color:#f4e9d6}
+.meter{color:#e6d8bd}
+.bar{background:rgba(0,0,0,.5);border:1px solid #4a3118}
+.bar i{background:linear-gradient(90deg,#5aa86f,#8fe0a8)}
+.bar.mgr i{background:linear-gradient(90deg,#c9a13a,#ffe08a)}
+
+/* --- عنوان المكالمة البنفسجي --- */
+.flavor{background:linear-gradient(180deg,#74549f,#4a2a72);color:#f2e9ff;font-size:11px;text-align:right;
+  padding:8px 10px;border-radius:5px 5px 0 0;margin:0;border:1px solid #33184e;border-bottom:0;
+  box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.callarea>.card{border-radius:0 0 5px 5px;border-top:0}
+.caller{background:linear-gradient(180deg,#3a3024,#241d14);border:1px solid #4a3118;border-radius:5px;
+  padding:8px 9px;margin:0 0 9px;color:#f2e6cf}
+.who b{color:#fdf4e0}
+.who span{color:#c8b190}
+.avatar{background:linear-gradient(160deg,#e8d3a8,#c8ab77);border-color:#8a6a3a}
+.voice-btn{background:linear-gradient(180deg,#8a6a45,#6b4f33);border-color:#4a3118;color:#f6e9d2;border-radius:4px}
+.bubble{background:#f6ecd2;border-color:#c2a877;border-radius:4px}
+.opts .opt{background:linear-gradient(180deg,#f7eed6,#ecdcb8);border:1px solid #6b4d26;border-radius:4px;
+  box-shadow:0 3px 0 #4a3118}
+.opt .num{background:linear-gradient(180deg,#8a6a45,#6b4f33);border-radius:4px}
+.tonebar{color:#e2cfae;background:rgba(0,0,0,.22);border:1px solid #4a3118;border-radius:4px;padding:6px 8px}
+.tone{background:linear-gradient(180deg,#8a6a45,#6b4f33);border-color:#4a3118;color:#f6e9d2;border-radius:4px}
+.tone.on{background:linear-gradient(180deg,#74549f,#4a2a72);border-color:#33184e}
+.ad{color:#c8b190;border-color:#6b4d26}
+.big-btn{background:linear-gradient(180deg,#4f8a5c,#2f6b3f);box-shadow:0 4px 0 #1c4626}
+.best{background:rgba(255,216,106,.10);border-color:#7a5a1e;color:#ffd86a}
+.hint{color:#c0a884}
+.sheet{background:linear-gradient(180deg,#f4ead0,#e9d9b6);border-color:#8a6a3a;box-shadow:0 3px 0 #4a3118}
+.rep-msg{background:#f2e9ff;border-color:#a98cd0;border-right-color:#5a2a83}
+
 </style>
 </head>
 <body>
 <div id="app">
 
   <section id="s-home" class="screen on">
-    <div class="home-top">
-      <div class="logo">☎</div>
-      <h1>موظف</h1>
-      <p class="sub">محاكي موظف كول سنتر مصري</p>
-      <p class="tag">شركة «نور تليكوم» — قسم خدمة العملاء</p>
+    <div class="home-stack">
+      <div class="sheetpaper a"></div>
+      <div class="sheetpaper b"></div>
+      <div class="home-title">
+        <div class="seal">☎</div>
+        <h1>موظف</h1>
+        <p class="en">Employee Simulator</p>
+        <p class="tag">«نور تليكوم» — محاكي موظف كول سنتر مصري</p>
+      </div>
     </div>
-    <div class="sheet">
-      <div class="row between"><span>الوظيفة</span><b>موظف كول سنتر</b></div>
-      <div class="row between"><span>المرتب الأساسي</span><b>٣٠٠ ج / يوم</b></div>
-      <div class="row between"><span>المدير</span><b>أ. سامح</b></div>
-      <div class="row between"><span>أيام الشغل</span><b>٥ أيام</b></div>
-      <div class="row between"><span>الصوت</span><b>كل عميل بيتكلم</b></div>
-    </div>
-    <div id="home-best" class="best hidden"></div>
-    <button id="btn-resume" class="big-btn hidden">كمّل الشيفت</button>
     <div class="paths">
-      <button class="path-card" id="btn-path-cc">
-        <b>مسار الكول سنتر</b>
-        <span>سماعة ومكالمات — اقرا مزاج العميل وحل على الهوا</span>
+      <button class="path-card cc" id="btn-path-cc">
+        <span class="pc-head">مسار خدمة العملاء</span>
+        <span class="pc-body"><span class="pc-ico">🎧</span><span class="pc-txt">سماعة وطابور مكالمات. اقرا شخصية العميل، دوّر على الدليل في السيستم، وصلّح المشكلة على الهوا.</span></span>
+        <span class="pc-note" id="note-cc">لسه مبأتش المسار ده</span>
+        <span class="pc-btn">ابدأ المسار</span>
       </button>
-      <button class="path-card branch" id="btn-path-br">
-        <b>مسار الفرع</b>
-        <span>شباك وورق — بطاقات، توكيلات، فلوس، وكشف التزوير</span>
+      <button class="path-card br" id="btn-path-br">
+        <span class="pc-head">مسار الفرع</span>
+        <span class="pc-body"><span class="pc-ico">🖥️</span><span class="pc-txt">شباك في فرع نور تليكوم: بطاقات، توكيلات، فلوس، وكشف التزوير.</span></span>
+        <span class="pc-note" id="note-br">لسه مبأتش المسار ده</span>
+        <span class="pc-btn">ابدأ المسار</span>
       </button>
     </div>
-    <button id="btn-reset" class="ghost-btn hidden">امسح التقدّم وابدأ من الأول</button>
+    <button id="btn-resume" class="big-btn hidden">كمّل الشيفت</button>
+    <div id="home-best" class="best hidden"></div>
+    <div class="home-bottom">
+      <button class="hb red" id="btn-reset">خروج</button>
+      <button class="hb" id="btn-ach">الإنجازات</button>
+      <button class="hb" id="btn-set">الإعدادات</button>
+    </div>
     <p class="hint">كل مكالمة: اسمع العميل، واختار ردك. كل ما الشغل يمشي، العملاء بيبقوا أغرب.</p>
   </section>
 
@@ -2295,6 +2385,9 @@ if (typeof module !== 'undefined') module.exports = MOW;
   function home() {
     var saved = MOW.load();
     var res = $('btn-resume'), rst = $('btn-reset'), best = $('home-best');
+    var nc = $('note-cc'), nb = $('note-br');
+    if (nc) nc.textContent = saved && !saved.done && saved.mode !== 'branch' ? ('في تقدّم — يوم ' + toAr(saved.day)) : 'لسه مبأتش المسار ده';
+    if (nb) nb.textContent = saved && !saved.done && saved.mode === 'branch' ? ('في تقدّم — يوم ' + toAr(saved.day)) : 'لسه مبأتش المسار ده';
     if (saved && !saved.done) {
       res.textContent = 'كمّل يوم ' + toAr(saved.day) + ' — ' + pathName(saved.mode);
       res.classList.remove('hidden');
@@ -2676,6 +2769,12 @@ if (typeof module !== 'undefined') module.exports = MOW;
   $('btn-path-cc').addEventListener('click', function () { begin('cc'); });
   $('btn-path-br').addEventListener('click', function () { begin('branch'); });
   $('btn-reset').addEventListener('click', function () { MOW.clear(); home(); });
+  var ach = $('btn-ach'); if (ach) ach.addEventListener('click', function () {
+    var b = bestRec(), el = $('home-best');
+    el.textContent = b ? ('أحسن أسبوع ليك: ' + toAr(b.money) + ' ج — تقييم ' + toAr(b.score) + ' من ١٠٠') : 'لسه مفيش إنجازات — ابدأ مسار الأول.';
+    el.classList.remove('hidden');
+  });
+  var st = $('btn-set'); if (st) st.addEventListener('click', function () { setMute(!muted); st.textContent = muted ? 'الصوت: مقفول' : 'الإعدادات'; });
   home();
 })();
 
