@@ -240,6 +240,24 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 .flash.on-bad{background:radial-gradient(circle,rgba(200,30,30,.35),rgba(200,30,30,0) 70%);animation:fl .55s ease}
 .flash.on-good{background:radial-gradient(circle,rgba(40,180,80,.30),rgba(40,180,80,0) 70%);animation:fl .55s ease}
 @keyframes fl{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+
+/* عنوان الخيارات + إيموجي كل رد + الستيكي نوت والمكتب + زرار إنهاء اليوم */
+.opts-head{font-size:10px;font-weight:800;color:#f2e6d2;background:linear-gradient(180deg,#7a5a9e,#4a2a72);
+  border-top:1px solid #33184e;padding:4px 8px;text-align:center;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .emo{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;
+  background:linear-gradient(180deg,#fffdf6,#e8d9b7);border:1px solid #a98a5c}
+.desk-strip{display:flex;align-items:flex-end;gap:6px;padding:4px 6px 6px;flex:0 0 auto;background:#e6d6b3;border-top:1px solid #b39a6c}
+.sticky{flex:1;background:linear-gradient(180deg,#fff3a8,#f2dd75);border:1px solid #c9a92e;border-radius:2px;
+  box-shadow:1px 2px 4px rgba(0,0,0,.3);transform:rotate(-1.5deg);padding:5px 7px;font-size:8.5px;line-height:1.55;color:#4a3a08}
+.desk-art{font-size:20px;line-height:1;opacity:.9}
+.end-day{font-family:inherit;font-size:10px;font-weight:800;color:#f6e9d2;background:linear-gradient(180deg,#8a5a30,#5f3a1c);
+  border:1px solid #35200f;border-radius:4px;box-shadow:0 3px 0 #2a1809;padding:7px 8px;margin:0 6px 4px;flex:0 0 auto;align-self:flex-start}
+@media (orientation:landscape) and (max-height:560px){
+  .opts-head{font-size:9px;padding:3px 6px}
+  .end-day{font-size:9px;padding:5px 7px}
+  .sticky{font-size:7.5px;padding:4px 5px}
+  .desk-art{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -354,7 +372,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
           <button class="mini" id="c-hear">🔊 اسمع</button>
         </div>
         <div class="thread" id="thread"></div>
+        <div class="opts-head" id="opts-head">رد على العميل بالأساليب — كل عميل يحب أسلوب: جُرّب وأتعلّم</div>
     <div class="opts" id="opts"></div>
+        <button class="end-day" id="end-day">إنهاء اليوم</button>
         <div class="after hidden" id="after">
           <div class="deltas" id="deltas"></div>
           <button class="btn-wood wide" id="btn-next">المكالمة اللي بعدها</button>
@@ -371,6 +391,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
           <button data-tab="comp">الشكوى</button>
         </div>
         <div class="sys-body" id="sys-body"></div>
+        <div class="desk-strip">
+          <div class="sticky" id="sticky">أعطال النهاردة:<br><span id="sticky-txt">مفيش (لحد دلوقتي)</span><br><br>دوّر على السطر العربي<br>ودوس عليه ←</div>
+          <div class="desk-art">☎️ 🖥️</div>
+        </div>
       </div>
     </div>
 
@@ -2357,7 +2381,9 @@ if (typeof module !== 'undefined') module.exports = MOW;
     order.forEach(function (k, i) {
       var b = document.createElement('button');
       b.className = 'opt';
-      b.innerHTML = '<span class="num"></span><span class="txt"></span>';
+      b.innerHTML = '<span class="emo"></span><span class="num"></span><span class="txt"></span>';
+      var EMO = ['🧑\u200d💼', '🙂', '🗣️', '⚡'];
+      b.querySelector('.emo').textContent = EMO[k % EMO.length];
       b.querySelector('.num').textContent = toAr(i + 1);
       b.querySelector('.txt').textContent = st.opts[k].t;
       b.addEventListener('click', function () { pick(k, this); });
@@ -2462,6 +2488,14 @@ if (typeof module !== 'undefined') module.exports = MOW;
       openMemo();
     };
     $('mm-go').onclick = function () { thread = []; threadIdx = -1; show('sc-shift'); renderCall(); };
+    var ed = $('end-day');
+    if (ed) ed.onclick = function () {
+      var c = MOW.current(s);
+      if (!c) { report(); return; }
+      if (!window.confirm('تقفل اليوم وتشوف التقرير؟')) return;
+      while (!MOW.isDayOver(s)) { MOW.applyChoice(s, 0, tone); }
+      MOW.save(s); report();
+    };
     $('c-hear').onclick = function () {
       var c = MOW.current(s); if (!c) return;
       var tb = $('thread').lastElementChild;
