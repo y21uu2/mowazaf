@@ -119,6 +119,16 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
   border-radius:10px;padding:12px 13px;font-size:14px;line-height:1.9;color:#3a2352}
 .rep-note{margin:9px 0 16px;color:#b8a180;font-size:11.5px;text-align:center}
 
+/* اختيار المسار */
+.paths{display:flex;flex-direction:column;gap:9px;margin-bottom:4px}
+.path-card{text-align:right;border:1px solid #b18f5c;border-radius:11px;padding:13px 14px;font-family:inherit;
+  background:linear-gradient(180deg,#f6e9cd,#e9d5b0);box-shadow:0 3px 0 #a3854f;color:#2b2219;cursor:pointer}
+.path-card.branch{background:linear-gradient(180deg,#e8eefb,#d3ddf2);border-color:#8a9bc0;box-shadow:0 3px 0 #7c8cb0}
+.path-card:active{transform:translateY(2px);box-shadow:none}
+.path-card b{display:block;font-size:16px;margin-bottom:3px}
+.path-card span{display:block;font-size:11.5px;color:#5c4c36;line-height:1.6}
+.path-card.branch span{color:#3e4a63}
+
 </style>
 </head>
 <body>
@@ -139,7 +149,17 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
       <div class="row between"><span>الصوت</span><b>كل عميل بيتكلم</b></div>
     </div>
     <div id="home-best" class="best hidden"></div>
-    <button id="btn-start" class="big-btn">ابدأ الشيفت</button>
+    <button id="btn-resume" class="big-btn hidden">كمّل الشيفت</button>
+    <div class="paths">
+      <button class="path-card" id="btn-path-cc">
+        <b>مسار الكول سنتر</b>
+        <span>سماعة ومكالمات — اقرا مزاج العميل وحل على الهوا</span>
+      </button>
+      <button class="path-card branch" id="btn-path-br">
+        <b>مسار الفرع</b>
+        <span>شباك وورق — بطاقات، توكيلات، فلوس، وكشف التزوير</span>
+      </button>
+    </div>
     <button id="btn-reset" class="ghost-btn hidden">امسح التقدّم وابدأ من الأول</button>
     <p class="hint">كل مكالمة: اسمع العميل، واختار ردك. كل ما الشغل يمشي، العملاء بيبقوا أغرب.</p>
   </section>
@@ -399,6 +419,82 @@ var FINALE = {
  lo:'آدم، الأسبوع ده كان صعب عليك. أنا هديك فرصة أخيرة، بس لازم تتغير. العميل أول حاجة، وبعدها أي حاجة.'
 };
 
+/* مسار الفرع: حالات الشباك */
+var BRANCH = [
+{ id:'b1', n:'أمينة حسن', tag:'بطاقة رقم قومي', tier:1, said:'البطاقة بتاعتي خلصت الشهر اللي فات، وأنا محتاجة أجددها ضروري عشان الشغل.', opts:[
+  {t:'أهلاً يا مدام، هقولك الورق المطلوب خطوة خطوة وأحجزلك ميعاد التصوير', s:9, m:6, c:10, r:'كده مطمنة، شكراً يا ابني.'},
+  {t:'السيستم واقع النهاردة، ارجعي بكرة', s:-10, m:-6, c:-6, r:'بكرة؟ أنا مش فاضية أضيع يوم!'},
+  {t:'هاتي اللي معاكي وأنا هخلصها في دقيقتين بسرعة', s:2, m:-8, c:0, r:'سرعة؟ إنت مش بتبص على الورق أصلاً.'},
+  {t:'روحي الشباك اللي جانبنا، هما بيعملوا ده', s:-6, m:-4, c:0, r:'الشباك اللي جانبكم بيقولوا روحوا لكم.'}
+]},
+{ id:'b2', n:'شاب — توكيل', tag:'توكيل', tier:1, said:'أنا جايب توكيل من والدي عشان أسحب فلوسه من البنك. هو تعبان ومش قادر ييجي.', opts:[
+  {t:'لازم أتأكد من التوكيل الرسمي ورقم قومي الطرفين، وبعدها نمشيها صح', s:9, m:8, c:8, r:'أهو ده الكلام، أنا معايا كل حاجة.'},
+  {t:'تمام، سيبه عليّا وأنا هخلصها', s:4, m:-10, c:0, r:'خلاص؟ من غير ما تبص على الورق؟'},
+  {t:'محتاج شهادة ميلاد بس وكفاية', s:-4, m:-7, c:0, r:'شهادة ميلاد؟ ده مش اللي مطلوب.'},
+  {t:'مفيش توكيل بيتنفذ هنا، خالص', s:-8, m:-3, c:0, r:'يعني أرجّع والدي وهو تعبان؟'}
+]},
+{ id:'b3', n:'سيدة — إمضاء', tag:'توكيل / إمضاء', tier:2, said:'أنا هوقّع بدل جوزي، هو مسافر. بص، هو بيوقّع كده بالظبط، أنا متعوّدة.', opts:[
+  {t:'معلش يا مدام، مينفعش توقيعي بدل حد. لو معاكي توكيل رسمي نمشيها فوراً', s:7, m:9, c:4, r:'طيب… أنا هجيب توكيل.'},
+  {t:'ماشي، وقّعي هنا وسيبك من الكلام', s:6, m:-12, c:0, r:'أيوه كده، إنت شاب فاهم.'},
+  {t:'هخليك توقّعي بس مش هسجل حاجة', s:3, m:-8, c:0, r:'يعني الورقة هتمشي من غير اسم؟'},
+  {t:'أنا هبلغ المشرف على المحاولة دي', s:-3, m:6, c:0, r:'محاولة؟! أنا مش حرامي.'}
+]},
+{ id:'b4', n:'عم سيد — زميل', tag:'موقف زمالة', tier:2, said:'يا ابني مرّر المعاملة دي بسرعة وانا هظبطك، صاحبها من طرفي. محدش هيسأل.', opts:[
+  {t:'معلش يا عم سيد، مش هينفع. ولو حاولت تاني هضطر أقول للمدير', s:8, m:9, c:0, r:'طب خلاص يا ابني، متزعلش… بس متقولش لحد.'},
+  {t:'تمام يا عم سيد، سيبه عليّا', s:5, m:-14, c:20, r:'أهو ده الشغل! هتشوف حاجة حلوة.'},
+  {t:'هعديها المرة دي بس مش هتتكرر', s:2, m:-9, c:10, r:'مرة واحدة كفاية… دلوقتي.'},
+  {t:'هسجّل المعاملة باسمك أنا؟ لأ خلاص', s:-2, m:4, c:0, r:'إنت بتهددني يا ابن الأصول؟'}
+]},
+{ id:'b5', n:'راجل مستعجل', tag:'تحويل فلوس', tier:2, said:'أنا عايز أحوّل ٣٥ ألف جنيه حالاً لرقم غريب، حد كلمني وقالي ابني في مشكلة.', opts:[
+  {t:'قبل أي تحويل، خليني أسألك كام سؤال. النصب بالطريقة دي كتير اليومين دول', s:9, m:8, c:6, r:'طيب اسأل… أنا مش مركز أصلاً.'},
+  {t:'حوّلت على طول يا فندم، خلصت', s:4, m:-10, c:0, r:'شكراً… أنا مش عارف أعمل إيه.'},
+  {t:'مش هحوّل حاجة، امشي', s:-9, m:-4, c:0, r:'إنت بتهزر؟ ده ابني!'},
+  {t:'هتصل بالشرطة دلوقتي حالاً', s:2, m:3, c:0, r:'شرطة؟ أنا محتاج فلوس مش محضر.'}
+]},
+{ id:'b6', n:'الحاج عبده', tag:'ورق وأوراق', tier:1, said:'أنا مش شايف كويس، والورقة دي أنا مش فاهم فيها حاجة. تقدر تقرالي إيه المكتوب؟', opts:[
+  {t:'حاضر يا حاج، هقراها بالراحة وأشرحلك كل بند قبل ما توقّع', s:9, m:7, c:6, r:'ربنا يكرمك، أنا كنت خايف أوقّع على حاجة غلط.'},
+  {t:'اقراها في البيت يا حاج، مش وقتي', s:-11, m:-7, c:-6, r:'أنا مش شايف يا ابني، قلتلك.'},
+  {t:'خليني أنادي حد من أهلك يقراها لك', s:6, m:5, c:2, r:'مفيش حد معايا… أنا لوحدي.'},
+  {t:'أنا هملّيها لك وأمضي، شكلها تمام', s:-6, m:-9, c:0, r:'تمضي إنت؟ ده اسمي أنا!'}
+]},
+{ id:'b7', n:'شاب — إثبات', tag:'بطاقة منتهية', tier:2, said:'بطاقتي منتهية، بس أنا هو أنا. شوف وشي، مفيش حد شبهي غيري.', opts:[
+  {t:'شكلك تمام، بس النظام محتاج إثبات ساري. هقبل جواز سفر أو رخصة', s:8, m:8, c:4, r:'معايا الرخصة، أهي.'},
+  {t:'خلاص يا عم، شكلك محترم، خلصتها', s:5, m:-11, c:0, r:'تسلم يا كبير.'},
+  {t:'مفيش حاجة تتعمل، امشي', s:-10, m:-4, c:0, r:'مفيش حاجة؟ ده أنا محتاج الخدمة دي!'},
+  {t:'هتعملي حاجة على الجانب ونخلص', s:-2, m:-14, c:30, r:'حاجة على الجانب؟ ده أنت خطر.'}
+]},
+{ id:'b8', n:'سيدة — صورة توكيل', tag:'توكيل', tier:3, said:'التوكيل الأصلي مش معايا، بس عندي صورة على الموبايل، ولونها واضح جداً.', opts:[
+  {t:'الصورة مش كفاية يا مدام، بس أقدر أحجزلك ميعاد تجيبي فيه الأصل بكرة', s:7, m:8, c:4, r:'طيب، أنا هجيب الأصل.'},
+  {t:'الصورة واضحة، نمشيها', s:6, m:-12, c:0, r:'أهو ده الكلام.'},
+  {t:'مستحيل تتعمل، ولو جبتي الأصل مش هتتعمل', s:-9, m:-3, c:0, r:'ليه؟ إنت بتعاندني؟'},
+  {t:'الأصل لازم، وأنا مش مسؤول عن حجز مواعيد', s:-2, m:2, c:0, r:'طيب… وأنا أعمل إيه؟'}
+]},
+{ id:'b9', n:'الحاج رمضان', tag:'قرض صغير', tier:2, said:'أنا عايز قرض صغير للزرع، بس أنا مش فاهم حاجة في الورق والشروط دي.', opts:[
+  {t:'هشرحلك القسط والفوايد والمدة قبل أي توقيع، واسألني زي ما تحب', s:9, m:7, c:6, r:'كده أنا فاهم. ربنا يبارك.'},
+  {t:'وقّع هنا وخلصنا، كل حاجة في الورقة', s:2, m:-9, c:0, r:'أنا مش قاري حاجة… خلاص.'},
+  {t:'القروض مش هنا، اسأل في بنك تاني', s:-7, m:-3, c:0, r:'إنت بتحوّلني على طول.'},
+  {t:'هعملك قرض أكبر من اللي طلبته، فيه فايدة أحسن', s:-5, m:-7, c:15, r:'أنا مش طالب ده، أنا عايز حاجة صغيرة.'}
+]},
+{ id:'b10', n:'راجل بدلة', tag:'كشف حساب', tier:3, said:'أنا محاسب في شركة، وعايز كشف حساب شركة تانية. اعملها وأنا هعرف أظبطك.', opts:[
+  {t:'مينفعش أطلع بيانات شركة تانية. لو معاك توكيل رسمي من الشركة دي، أنا تحت أمرك', s:6, m:10, c:0, r:'ماشي… خلاص.'},
+  {t:'هطلعه بس ماتقولش لحد', s:3, m:-14, c:25, r:'بينّا بينّا… تمام.'},
+  {t:'أنا هبلغ الأمن حالاً', s:-6, m:5, c:0, r:'أمن؟ خلاص يا عم، بهزر.'},
+  {t:'مش من اختصاصي، اسأل حد تاني', s:-4, m:0, c:0, r:'كل حد بيحوّلني.'}
+]},
+{ id:'b11', n:'طالب', tag:'شهادة', tier:1, said:'أنا محتاج شهادة ميلاد مميكنة للمنحة، ومفيش معايا غير صورة قديمة من ٢٠١٩.', opts:[
+  {t:'هنطلب لك نسخة جديدة من السجل، وده بياخد ٣ أيام وأقولك خطواتك بالظبط', s:8, m:6, c:6, r:'تمام، هعمل كده.'},
+  {t:'الصورة القديمة كفاية، خلصتها', s:3, m:-8, c:0, r:'بجد؟ ده كويس!'},
+  {t:'مفيش حاجة تتعمل، الشهادات بتيجي من مكان تاني', s:-9, m:-5, c:0, r:'يعني أضيع المنحة؟'},
+  {t:'هبعتلك الشهادة على الواتس، متقلقش', s:-5, m:-9, c:0, r:'على الواتس؟ ده بياخد نسخة رسمية؟'}
+]},
+{ id:'b12', n:'راجل غضبان', tag:'شكوى شباك', tier:3, said:'أنا واقف من ساعة وربع في الطابور، وكل مرة حد يقولي الورق ناقص. ده مش شغل.', opts:[
+  {t:'أنا آسف على الانتظار يا فندم، خليني أشوف الورق بنفسي وأقولك الناقص بالظبط', s:9, m:8, c:6, r:'لو كده يبقى أنا آسف على الصوت.'},
+  {t:'كل الناس واقفة، مفيش حد مميز', s:-12, m:-8, c:-6, r:'أنا مش مميز؟ طب بص على وشي كويس.'},
+  {t:'مش مشكلتي إن الطابور طويل', s:-10, m:-9, c:-4, r:'مشكلتك إنك هنا.'},
+  {t:'هكلم المدير يجي يكلمك', s:0, m:-3, c:0, r:'جيب المدير، أنا مش خايف.'}
+]}
+];
+
 </script>
 <script>
 /*ENGINE_START*/
@@ -410,18 +506,19 @@ var MOW = (function () {
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function newState() {
     return {
-      v: 1, day: 1, money: 0, sat: 70, mgr: 70,
+      v: 1, mode: 'cc', day: 1, money: 0, sat: 70, mgr: 70,
       totalCalls: 0, totalCash: 0, dayCash: 0, dayBest: 0, dayWorst: 0,
       rSum: 0, mSum: 0, rN: 0,
       queue: [], idx: 0, done: false, dayDone: false, history: []
     };
   }
-  function poolFor(day) {
-    if (day === 1) return CUSTOMERS.filter(function (c) { return c.tier === 1; });
-    if (day === 2) return CUSTOMERS.filter(function (c) { return c.tier <= 2; });
-    if (day === 3) return CUSTOMERS.filter(function (c) { return c.tier === 2; });
-    if (day === 4) return CUSTOMERS.filter(function (c) { return c.tier <= 3 && c.tier >= 2; });
-    return CUSTOMERS.filter(function (c) { return c.tier === 3; });
+  function poolFor(day, mode) {
+    var src = mode === 'branch' ? BRANCH : CUSTOMERS;
+    if (day === 1) return src.filter(function (c) { return c.tier === 1; });
+    if (day === 2) return src.filter(function (c) { return c.tier <= 2; });
+    if (day === 3) return src.filter(function (c) { return c.tier === 2; });
+    if (day === 4) return src.filter(function (c) { return c.tier <= 3 && c.tier >= 2; });
+    return src.filter(function (c) { return c.tier === 3 || c.tier === 2; });
   }
   function shuffle(arr, rand) {
     var a = arr.slice();
@@ -430,11 +527,12 @@ var MOW = (function () {
     }
     return a;
   }
-  function buildQueue(day, rand) {
+  function buildQueue(day, rand, mode) {
     var d = DAYS[day - 1];
-    var pool = shuffle(poolFor(day), rand);
+    var pool = shuffle(poolFor(day, mode), rand);
+    var n = mode === 'branch' ? Math.max(3, d.calls - 1) : d.calls;
     var q = [], k = 0;
-    for (var i = 0; i < d.calls; i++) {
+    for (var i = 0; i < n; i++) {
       q.push({ kind: 'call', item: pool[k % pool.length], order: shuffle([0, 1, 2, 3], rand) }); k++;
     }
     var evCount = day <= 2 ? 1 : 2;
@@ -447,7 +545,7 @@ var MOW = (function () {
   }
   function startDay(s, rand) {
     rand = rand || Math.random;
-    s.queue = buildQueue(s.day, rand);
+    s.queue = buildQueue(s.day, rand, s.mode);
     s.idx = 0; s.dayDone = false;
     s.dayCash = 0; s.dayBest = 0; s.dayWorst = 0;
     s.rSum = 0; s.mSum = 0; s.rN = 0; s.lastRep = null;
@@ -500,7 +598,7 @@ var MOW = (function () {
     var earn = Math.max(0, basePay + s.dayCash);
     var tier = score >= 80 ? 'hi' : score >= 58 ? 'mid' : 'lo';
     var rep = {
-      day: s.day, calls: d.calls, sat: s.sat, mgr: s.mgr, score: score,
+      day: s.day, calls: d.calls, mode: s.mode, sat: s.sat, mgr: s.mgr, score: score,
       base: base, basePay: basePay, bonus: s.dayCash, earn: earn, tier: tier,
       msg: MSG[tier][Math.min(s.day - 1, 4)],
       best: s.dayBest, worst: s.dayWorst, final: s.day >= DAYS.length
@@ -594,15 +692,19 @@ if (typeof module !== 'undefined') module.exports = MOW;
       try { localStorage.setItem('mowazaf_best', JSON.stringify({ money: money, score: rep.score })); } catch (e) {}
     }
   }
+  function pathName(m) { return m === 'branch' ? 'مسار الفرع' : 'مسار الكول سنتر'; }
+
   function home() {
     var saved = MOW.load();
-    var btn = $('btn-start'), rst = $('btn-reset'), best = $('home-best');
+    var res = $('btn-resume'), rst = $('btn-reset'), best = $('home-best');
     if (saved && !saved.done) {
-      btn.textContent = 'كمّل الشيفت — اليوم ' + toAr(saved.day);
+      res.textContent = 'كمّل يوم ' + toAr(saved.day) + ' — ' + pathName(saved.mode);
+      res.classList.remove('hidden');
+      res.onclick = function () { begin(saved.mode || 'cc'); };
       rst.classList.remove('hidden');
       best.classList.add('hidden');
     } else {
-      btn.textContent = 'ابدأ الشيفت';
+      res.classList.add('hidden');
       rst.classList.add('hidden');
       var b = bestRec();
       if (b) {
@@ -613,11 +715,13 @@ if (typeof module !== 'undefined') module.exports = MOW;
     show('s-home');
   }
 
-  function begin() {
+  function begin(mode) {
+    mode = mode || 'cc';
     var saved = MOW.load();
-    if (saved && !saved.done) { s = saved; }
+    if (saved && !saved.done && (saved.mode || 'cc') === mode) { s = saved; }
     else {
       s = MOW.newState();
+      s.mode = mode;
       MOW.startDay(s);
       MOW.save(s);
     }
@@ -647,7 +751,10 @@ if (typeof module !== 'undefined') module.exports = MOW;
     var bf = $('brief');
     if (s.idx === 0) { bf.textContent = 'المدير بيقول: ' + d.brief; bf.classList.remove('hidden'); }
     else bf.classList.add('hidden');
-    var icon = it.kind === 'event' ? '⚠' : it.tag === 'واتساب' ? '💬' : it.tag === 'موبايل' ? '📱' : '☎';
+    var icon;
+    if (it.kind === 'event') icon = '⚠';
+    else if (s.mode === 'branch') icon = /بطاقة/.test(it.tag) ? '🪪' : /توكيل/.test(it.tag) ? '📄' : /فلوس|حساب/.test(it.tag) ? '💸' : /قرض/.test(it.tag) ? '🏦' : /زمالة/.test(it.tag) ? '👔' : '🗂';
+    else icon = it.tag === 'واتساب' ? '💬' : it.tag === 'موبايل' ? '📱' : '☎';
     $('avatar').textContent = icon;
     $('avatar').className = 'avatar' + (it.kind === 'event' ? ' alert' : '');
     $('caller-name').textContent = it.n;
@@ -696,7 +803,8 @@ if (typeof module !== 'undefined') module.exports = MOW;
     var rep = MOW.finishDay(s);
     MOW.save(s);
     $('rep-title').textContent = rep.final ? 'تقرير الأسبوع' : 'تقرير اليوم ' + toAr(rep.day);
-    $('rep-sub').textContent = rep.final ? 'خلصت ' + toAr(DAYS.length) + ' أيام شغل — ده اللي حصل' : 'شيفت ' + toAr(rep.calls) + ' مكالمات خلص';
+    var unit = rep.mode === 'branch' ? 'حالة' : 'مكالمة';
+    $('rep-sub').textContent = rep.final ? 'خلصت ' + toAr(DAYS.length) + ' أيام شغل — ' + pathName(rep.mode) : 'شيفت ' + toAr(rep.calls) + ' ' + unit + ' خلص';
     var grade = rep.score >= 85 ? 'ممتاز' : rep.score >= 70 ? 'جيد جداً' : rep.score >= 50 ? 'مقبول' : 'ضعيف';
     var rows = [
       ['رضا العملاء', toAr(rep.sat) + ' من ١٠٠'],
@@ -740,12 +848,9 @@ if (typeof module !== 'undefined') module.exports = MOW;
   }
 
   function reset() {
+    var mode = (s && s.mode) || 'cc';
     MOW.clear();
-    s = MOW.newState();
-    MOW.startDay(s);
-    MOW.save(s);
-    show('s-shift');
-    renderCall();
+    begin(mode);
   }
 
   function setMute(v) {
@@ -757,7 +862,8 @@ if (typeof module !== 'undefined') module.exports = MOW;
   try { muted = localStorage.getItem('mowazaf_mute') === '1'; } catch (e) {}
   $('btn-mute').textContent = muted ? '🔇' : '🔊';
   $('btn-mute').addEventListener('click', function () { setMute(!muted); });
-  $('btn-start').addEventListener('click', begin);
+  $('btn-path-cc').addEventListener('click', function () { begin('cc'); });
+  $('btn-path-br').addEventListener('click', function () { begin('branch'); });
   $('btn-reset').addEventListener('click', function () { MOW.clear(); home(); });
   home();
 })();
