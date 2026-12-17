@@ -441,7 +441,7 @@ var MOW = (function () {
     s.queue = buildQueue(s.day, rand);
     s.idx = 0; s.dayDone = false;
     s.dayCash = 0; s.dayBest = 0; s.dayWorst = 0;
-    s.rSum = 0; s.mSum = 0; s.rN = 0;
+    s.rSum = 0; s.mSum = 0; s.rN = 0; s.lastRep = null;
     s.sat = 70; s.mgr = 70;
     return s;
   }
@@ -483,6 +483,7 @@ var MOW = (function () {
   }
   function isDayOver(s) { return s.idx >= s.queue.length; }
   function finishDay(s) {
+    if (s.dayDone && s.lastRep) return s.lastRep;
     var d = DAYS[s.day - 1];
     var base = BASE + (s.day - 1) * 25;
     var score = Math.round((s.sat * 0.6) + (s.mgr * 0.4));
@@ -497,6 +498,7 @@ var MOW = (function () {
     };
     s.money += earn;
     s.dayDone = true;
+    s.lastRep = rep;
     if (s.day >= DAYS.length) s.done = true;
     return rep;
   }
