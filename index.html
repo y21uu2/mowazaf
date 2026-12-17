@@ -129,6 +129,13 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
 .path-card span{display:block;font-size:11.5px;color:#5c4c36;line-height:1.6}
 .path-card.branch span{color:#3e4a63}
 
+/* تفاصيل المكان والمزاج */
+.flavor{font-size:10.5px;color:#c8b190;text-align:center;margin:-2px 0 8px;letter-spacing:.2px}
+.mood{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;margin-inline-start:6px;border:1px solid}
+.mood.calm{color:#1f7a4d;background:#e6f6ec;border-color:#9dd3b3}
+.mood.upset{color:#8a5a12;background:#fdf3df;border-color:#e0c184}
+.mood.angry{color:#8d2a23;background:#fbeae7;border-color:#e0b0a8}
+
 </style>
 </head>
 <body>
@@ -178,6 +185,7 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
       </div>
     </header>
 
+    <div class="flavor" id="flavor">—</div>
     <div class="brief hidden" id="brief"></div>
 
     <div id="callarea" class="callarea">
@@ -693,6 +701,17 @@ if (typeof module !== 'undefined') module.exports = MOW;
     }
   }
   function pathName(m) { return m === 'branch' ? 'مسار الفرع' : 'مسار الكول سنتر'; }
+  function moodOf(it) {
+    if (it.kind === 'event') return ['محتدم', 'angry'];
+    if (it.tier === 3) return ['مش متحمّل', 'angry'];
+    if (it.tier === 2) return ['متضايق', 'upset'];
+    return ['هادي', 'calm'];
+  }
+  function flavorLine() {
+    var n = s.idx;
+    if (s.mode === 'branch') return 'فرع طنطا — شارع البحر · شباك ' + toAr(1 + n % 3) + ' · تذكرة #' + toAr(2000 + n * 17);
+    return 'قسم الكول سنتر — الدور التالت · كابينة ' + toAr(3 + n % 5) + ' · تذكرة #' + toAr(1000 + n * 13);
+  }
 
   function home() {
     var saved = MOW.load();
@@ -758,7 +777,14 @@ if (typeof module !== 'undefined') module.exports = MOW;
     $('avatar').textContent = icon;
     $('avatar').className = 'avatar' + (it.kind === 'event' ? ' alert' : '');
     $('caller-name').textContent = it.n;
-    $('caller-line').textContent = it.kind === 'event' ? it.tag : it.tag + ' · عميل';
+    var md = moodOf(it);
+    $('caller-line').innerHTML = '';
+    $('caller-line').appendChild(document.createTextNode((it.kind === 'event' ? it.tag : it.tag + ' · عميل')));
+    var mEl = document.createElement('span');
+    mEl.className = 'mood ' + md[1];
+    mEl.textContent = 'مزاج: ' + md[0];
+    $('caller-line').appendChild(mEl);
+    $('flavor').textContent = flavorLine();
     $('bubble').textContent = it.said;
     $('btn-voice').onclick = function () { say(it); };
     var box = $('opts'); box.innerHTML = '';
