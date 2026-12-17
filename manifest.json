@@ -1,0 +1,18 @@
+{
+  "name": "موظف — محاكي كول سنتر",
+  "short_name": "موظف",
+  "description": "محاكي موظف كول سنتر مصري: مكالمات، فرع، ومدير بيراقب.",
+  "lang": "ar-EG",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3a2718",
+  "theme_color": "#3a2718",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
