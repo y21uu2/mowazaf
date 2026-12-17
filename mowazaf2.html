@@ -65,8 +65,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 .w-note{color:#d8c09a;font-size:11.5px;margin:0}
 
 /* ٢. البداية */
-#sc-home{padding:8px 8px 10px;overflow-y:auto}
-.papers{position:relative;padding:14px 6px 6px;text-align:center;margin-bottom:6px}
+#sc-home{padding:8px 8px 10px;overflow:hidden;justify-content:space-between}
+.papers{position:relative;padding:16px 6px 8px;text-align:center;margin-bottom:6px;flex:0 0 auto}
 .sheet{position:absolute;background:linear-gradient(180deg,#f8efd8,#eadcbb);border:1px solid #8a6a3a;
   box-shadow:0 4px 8px rgba(0,0,0,.35)}
 .sheet.a{left:6%;right:6%;top:6px;height:78%;transform:rotate(-2deg)}
@@ -80,20 +80,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 .seal{width:44px;height:44px;border-radius:50%;margin:0 auto;
   background:radial-gradient(circle at 35% 30%,#8b5cc0,#4a2a72 70%);border:2px solid #2f1750;
   display:grid;place-items:center;font-size:20px;color:#f7ecd6}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:2}
-.path-card{background:linear-gradient(180deg,#f7efd9,#efe1c0);border:1px solid #6b4d26;border-radius:5px;
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:2;flex:1;min-height:0;align-items:stretch}
+.path-card{height:100%;background:linear-gradient(180deg,#f7efd9,#efe1c0);border:1px solid #6b4d26;border-radius:5px;
   box-shadow:0 4px 0 #3d2712,0 8px 14px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
 .path-head{color:#fdf7e8;font-size:11.5px;font-weight:800;text-align:center;padding:7px 4px;border-bottom:1px solid rgba(0,0,0,.25)}
 .path-head.blue{background:linear-gradient(180deg,#3f74c4,#24488a)}
 .path-head.purple{background:linear-gradient(180deg,#7a5a9e,#4a2a72)}
 .path-body{padding:9px 8px 6px;flex:1}
 .path-ico{font-size:24px;text-align:center;margin-bottom:6px}
-.path-body p{margin:0;font-size:10.5px;line-height:1.75;color:#3b2a12}
+.path-body p{margin:0;font-size:11px;line-height:1.8;color:#3b2a12}
 .path-note{font-size:9.5px;color:#7a5a2a;padding:0 8px 6px;text-align:center}
 .path-btn{font-family:inherit;font-size:12px;font-weight:800;color:#fdf7e8;cursor:pointer;
   background:linear-gradient(180deg,#7a5a9e,#4a2a72);border:0;border-top:1px solid #33184e;padding:10px 4px}
 .path-btn:active{filter:brightness(.9)}
-.bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;position:relative;z-index:2}
+.bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;position:relative;z-index:2;flex:0 0 auto}
 
 /* ورق عام */
 .paper-card{background:linear-gradient(180deg,#f7efd9,#efe1c0);border:1px solid #6b4d26;border-radius:5px;
