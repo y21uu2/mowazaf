@@ -327,6 +327,7 @@ h1{font-size:38px;color:#fdf4e0;text-shadow:0 2px 0 #2a1a0a,0 6px 14px rgba(0,0,
         <button class="ph-tab on" data-app="chat">شات</button>
         <button class="ph-tab" data-app="bank">بنك</button>
         <button class="ph-tab" data-app="cal">تقويم</button>
+        <button class="ph-tab" data-app="shop">سوق</button>
         <button class="ph-tab" data-app="album">ألبوم</button>
       </div>
       <div class="ph-body" id="ph-body"></div>
@@ -670,6 +671,11 @@ var PHONE = {
       { label: 'المتبقي في الحساب', v: (net + s.money - rent - food - transport - phone) + '', cls: 'pos' }
     ];
   },
+  shop: [
+    { id: 'coffee', n: 'قهوة تركي', p: 25, d: 'تركيز أعلى: +٣ رضا في المكالمة الجاية' },
+    { id: 'headset', n: 'سماعة أحسن', p: 180, d: 'دوشة أقل: +٣ تقييم مدير في المكالمة الجاية' },
+    { id: 'snack', n: 'ساندوتش فول', p: 15, d: 'طاقة: +١ في الرضا والمدير' }
+  ],
   cal: [
     { d: 1, items: ['٩:٠٠ — تدريب الموظفين الجدد', '٤:٠٠ — تسليم تقرير اليوم'] },
     { d: 2, items: ['١١:٠٠ — مراجعة جودة المكالمات', '٤:٠٠ — اجتماع فريق خدمة العملاء'] },
@@ -1835,7 +1841,7 @@ var MOW = (function () {
     return {
       v: 1, mode: 'cc', day: 1, money: 0, sat: 70, mgr: 70,
       totalCalls: 0, totalCash: 0, dayCash: 0, dayBest: 0, dayWorst: 0,
-      skills: { persuade: 20, listen: 20, solve: 20 },
+      skills: { persuade: 20, listen: 20, solve: 20 }, level: 1,
       rSum: 0, mSum: 0, rN: 0, seed: Math.floor(Math.random() * 1e9), mission: null,
       queue: [], idx: 0, done: false, dayDone: false, history: []
     };
@@ -1923,6 +1929,7 @@ var MOW = (function () {
     var st = step(s);
     var o = st.opts[choice];
     var t = toneAdj(tone || 'calm', c.item);
+    if (s.buff) { t = { s: t.s + (s.buff.sat || 0), m: t.m + (s.buff.mgr || 0) }; s.buff = null; }
     o = { s: o.s + t.s, m: o.m + t.m, c: o.c, r: o.r, t: tone || 'calm' };
     var r = rate(o);
     s.rSum += r.sat; s.mSum += r.mgr; s.rN++;
@@ -1990,6 +1997,10 @@ var MOW = (function () {
     s.prevScore = score;
     rep.mission = mission;
     rep.skills = s.skills || null;
+    var LV = ['موظف جديد', 'موظف', 'موظف أول', 'مسؤول فريق'];
+    if (score >= 78 && s.level < 4) { s.level++; rep.promoted = LV[s.level - 1]; }
+    rep.level = s.level;
+    rep.levelName = LV[s.level - 1];
     if (rep.final && s.sat >= 90) { earn += 200; rep.weekBonus = 200; }
     rep.earn = earn;
     s.money += earn;
@@ -2018,7 +2029,7 @@ var MOW = (function () {
   return {
     KEY: KEY, BASE: BASE, newState: newState, buildQueue: buildQueue, startDay: startDay,
     current: current, applyChoice: applyChoice, timeout: timeout, isDayOver: isDayOver,
-    toneAdj: toneAdj, MISSIONS: MISSIONS, step: step, kindOf: kindOf, finishDay: finishDay, nextDay: nextDay, save: save, load: load, clear: clear, clamp: clamp, rate: rate
+    LEVELS: ['موظف جديد', 'موظف', 'موظف أول', 'مسؤول فريق'], toneAdj: toneAdj, MISSIONS: MISSIONS, step: step, kindOf: kindOf, finishDay: finishDay, nextDay: nextDay, save: save, load: load, clear: clear, clamp: clamp, rate: rate
   };
 })();
 if (typeof module !== 'undefined') module.exports = MOW;
@@ -2428,7 +2439,7 @@ if (typeof module !== 'undefined') module.exports = MOW;
       row.querySelector('b').textContent = r[1];
       g.appendChild(row);
     });
-    $('rep-msg').textContent = rep.final ? FINALE[rep.tier] : rep.msg;
+    $('rep-msg').textContent = (rep.promoted ? '🎉 مبروك! اترقّيت لـ' + rep.promoted + '. ' : '') + (rep.final ? FINALE[rep.tier] : rep.msg);
     if (rep.mission) {
       var mm = document.createElement('div');
       mm.className = 'row between';
@@ -2458,6 +2469,13 @@ if (typeof module !== 'undefined') module.exports = MOW;
       var d = rep.score - rep.prevScore;
       cmpr.querySelector('b').textContent = (d > 0 ? '↑ +' : d < 0 ? '↓ −' : '=') + toAr(Math.abs(d));
       g.appendChild(cmpr);
+    }
+    if (rep.levelName) {
+      var lv = document.createElement('div');
+      lv.className = 'row between';
+      lv.innerHTML = '<span>درجتك</span><b></b>';
+      lv.querySelector('b').textContent = rep.levelName + (rep.promoted ? ' — ترقية!' : '');
+      g.appendChild(lv);
     }
     if (rep.skills) {
       var sk = document.createElement('div');
@@ -2559,6 +2577,34 @@ if (typeof module !== 'undefined') module.exports = MOW;
       nn.className = 'ph-note';
       nn.textContent = 'اليوم ' + toAr(day.d) + ' من الشيفت — المواعيد بتتغير حسب أداءك.';
       body.appendChild(nn);
+    } else if (phApp === 'shop') {
+      PHONE.shop.forEach(function (it) {
+        var d = document.createElement('div');
+        d.className = 'ph-row';
+        d.innerHTML = '<span></span><b></b>';
+        d.querySelector('span').textContent = it.n + ' — ' + it.d;
+        d.querySelector('b').textContent = toAr(it.p) + ' ج';
+        d.style.cursor = 'pointer';
+        d.onclick = function () {
+          if (s.money < it.p) { d.classList.add('neg'); return; }
+          s.money -= it.p;
+          s.buff = s.buff || {};
+          if (it.id === 'coffee') s.buff.sat = (s.buff.sat || 0) + 3;
+          if (it.id === 'headset') s.buff.mgr = (s.buff.mgr || 0) + 3;
+          if (it.id === 'snack') { s.buff.sat = (s.buff.sat || 0) + 1; s.buff.mgr = (s.buff.mgr || 0) + 1; }
+          MOW.save(s);
+          d.style.opacity = '0.55';
+          var nn = document.createElement('div');
+          nn.className = 'ph-note';
+          nn.textContent = 'اتشترى — هيتحسب في المكالمة الجاية.';
+          body.appendChild(nn);
+        };
+        body.appendChild(d);
+      });
+      var nb = document.createElement('div');
+      nb.className = 'ph-note';
+      nb.textContent = 'فلوسك: ' + toAr(s.money) + ' ج — كل حاجة هنا بتأثر على الشغل.';
+      body.appendChild(nb);
     } else {
       PHONE.album(s).forEach(function (p) {
         var d = document.createElement('div');
